@@ -1,0 +1,9 @@
+A Cloud Function deploying Clingo (https://potassco.org/)
+
+To deploy, run this in the function directory:
+gcloud beta functions deploy clingo \
+    --trigger-http \
+    --stage-bucket=staging.proofdoku-game.appspot.com \
+    --memory=2048MB
+
+example.html shows using the deployed function via jQuery xhr

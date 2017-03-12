@@ -1,0 +1,17 @@
+[
+  {
+    "maxAgeSeconds": 3600,
+    "method": [
+      "GET",
+      "HEAD",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "origin": [
+      "*"
+    ],
+    "responseHeader": [
+      "Content-Type"
+    ]
+  }
+]
