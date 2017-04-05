@@ -1,0 +1,212 @@
+{
+  "Solver": "clingo version 4.2.1",
+  "Input": [
+    "infer.lp","nyt-easy.lp"
+  ],
+  "Call": [
+    {
+      "Witnesses": [
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(8,4)", "flag(5,5)", "flag(3,6)", "flag(7,7)", "flag(4,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(8,4)", "flag(5,5)", "flag(3,6)", "flag(4,7)", "flag(7,7)", "flag(4,8)", "flag(7,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(8,4)", "flag(4,5)", "flag(5,5)", "flag(3,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(4,8)", "flag(7,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(8,4)", "flag(4,5)", "flag(5,5)", "flag(3,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(3,6)", "flag(4,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(5,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(5,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(5,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(7,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(5,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(4,4)", "flag(5,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(1,8)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)", "flag(4,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(1,8)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)", "flag(4,9)", "flag(7,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(1,8)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)", "flag(4,9)", "flag(7,9)", "flag(8,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(1,8)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)", "flag(4,9)", "flag(7,9)", "flag(8,9)", "flag(9,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(1,8)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)", "flag(4,9)", "flag(6,9)", "flag(7,9)", "flag(8,9)", "flag(9,9)"
+          ]
+        },
+        {
+          "Value": [
+            "flag(4,1)", "flag(5,1)", "flag(6,1)", "flag(7,1)", "flag(8,1)", "flag(9,1)", "flag(2,2)", "flag(4,3)", "flag(5,3)", "flag(6,3)", "flag(7,3)", "flag(8,3)", "flag(9,3)", "flag(3,4)", "flag(4,4)", "flag(5,4)", "flag(6,4)", "flag(7,4)", "flag(8,4)", "flag(9,4)", "flag(3,5)", "flag(4,5)", "flag(5,5)", "flag(6,5)", "flag(7,5)", "flag(8,5)", "flag(9,5)", "flag(3,6)", "flag(4,6)", "flag(5,6)", "flag(6,6)", "flag(7,6)", "flag(8,6)", "flag(9,6)", "flag(4,7)", "flag(5,7)", "flag(6,7)", "flag(7,7)", "flag(8,7)", "flag(9,7)", "flag(1,8)", "flag(4,8)", "flag(5,8)", "flag(6,8)", "flag(7,8)", "flag(8,8)", "flag(9,8)", "flag(1,9)", "flag(4,9)", "flag(5,9)", "flag(6,9)", "flag(7,9)", "flag(8,9)", "flag(9,9)"
+          ]
+        }
+      ]
+    }
+  ],
+  "Result": "SATISFIABLE",
+  "Models": {
+    "Number": 1,
+    "More": "no",
+    "Enumerated": 37,
+    "Brave": "yes"
+  },
+  "Calls": 1,
+  "Time": {
+    "Total": 0.002,
+    "Solve": 0.000,
+    "Model": 0.000,
+    "Unsat": 0.000,
+    "CPU": 0.000
+  }
+}

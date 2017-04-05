@@ -1,0 +1,89 @@
+body{
+	margin-top:5%;
+	background-color: #3c78d8;
+	color: white;
+	font-family: consolas;
+}
+p, h1{
+	color: white;
+	margin: 0 0 0 0;
+	
+}
+
+.left{
+	float: left;
+	width: 25%;
+	margin-left:10%;
+	margin-right: 20px;
+	height: 100%;
+}
+.center{
+	float: left;
+	/*width: 50%;*/
+	display: inline-block;
+	margin: 0 auto;
+}
+.right{
+	float: left;
+	/*width: 25%;*/
+	margin-left: 20px;
+}
+
+table{
+    border: 2px solid white;
+    border-collapse: collapse;
+}
+th, td{
+	border: 1px solid white;
+}
+.lockin_button{
+	border: 2px solid white;
+	height: 2em;
+	width: 100px;
+	text-align: center;
+	vertical-align: middle;
+	margin-top: 100px;
+}
+
+.start_button{
+	border: 2px solid white;
+	height: 2em;
+	width: 100px;
+	text-align: center;
+	vertical-align: middle;
+	margin-top: 100px;
+}
+.cell{
+    width: 2em;
+    height: 2em;
+    /*border: thin solid white;*/
+    text-align: center;
+    font-family: consolas;
+    font-size: 120%;
+    color: #c9daf8;
+    /*background-color: #6d9eeb;*/
+    
+}
+.hint{
+	color:red;
+}
+.cell:hover{
+	color: white;
+	font-weight: bolder;
+}
+.conclusion{
+	border: thick solid white;
+}
+
+.evidence{
+	background-color:#0c343d;
+}
+
+.inferred {
+	background-color: #0c343d;
+}
+.known{
+	color: white;
+	/*background-color: #3c78d8;*/
+	font-weight: bolder;
+}

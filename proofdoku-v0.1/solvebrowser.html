@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript" src="//code.jquery.com/jquery-git.js">
+		</script>
+		<script type="text/asp-core-2" id="solver">
+			num(1..9).
+  
+			cage(I,J, ((((I-1) / 3) * 3) + ((J-1) / 3)) + 1) :- num(I); num(J).
+			  
+			1 { fill(I,J, D): num(D) } 1 :- num(I); num(J). % one per cell
+			1 { fill(I,J, D): num(I) } 1 :- num(D); num(J). % one per row
+			1 { fill(I,J, D): num(J) } 1 :- num(I); num(D). % one per col
+			1 { fill(I,J, D): cage(I,J,C) } 1 :- num(C); num(D). % one per cage
+			  
+			fill(I,J, D) :- clue(I,J, D).
+			
+			#show fill/3.
+		</script>
+		
+		<script type="text/asp-core-2" id="flags">
+			num(1..9).
+			  
+			cage(I,J, ((((I-1) / 3) * 3) + ((J-1) / 3)) + 1) :- num(I); num(J).
+			  
+			1 { fill(I,J, D): num(D) } 1 :- num(I); num(J). % one per cell
+			1 { fill(I,J, D): num(I) } 1 :- num(D); num(J). % one per row
+			1 { fill(I,J, D): num(J) } 1 :- num(I); num(D). % one per col
+			1 { fill(I,J, D): cage(I,J,C) } 1 :- num(C); num(D). % one per cage
+			  
+			fill(I,J, D) :- clue(I,J, D).
+			flag(I,J) :- fill(I,J,V); conclusion_value(V).
+			#show flag/2.
+		</script>
+		
+		<script type="text/javascript">
+			var worker = new Worker('clingo-worker.js');
+			board = [];
+			$(document).ready(function(){
+				for(var i=0; i<81; i++){
+					board[i] = 0;
+				}
+				var puzzle = JSON.parse($("#puzzle").text());
+				var clues = [];
+				var solver = $("#solver").text();
+				var flagger = $("#flags").text();
+				
+				for (var i = 0; i < 81; i++){
+					var v = puzzle[i];
+					if(v > 0){
+						var r = 1 + Math.floor(i/9);
+						var c = 1 + Math.floor(i%9);
+						clues.push("clue("+r+","+c+","+v+").\n");
+					}
+				}
+				
+				var program = solver + clues.join('');
+				var flagProgram = flagger + clues.join('');
+				//console.log(program);
+				var options = "--outf=2 --stats=2 2";
+				var flagOptions = "--outf=2 --project --enum-mode=brave 0";
+				worker.onmessage = workerFinished;
+				
+				$("#button").click(function(e){
+					$("button").text("running");
+					worker.postMessage({'program':program, 'options': options});
+				});
+				
+				//we need to run with less clues
+				$("#flag-button").click(function(e){
+					$("button").text("running");
+					worker.postMessage({'program':flagProgram, 'options': flagOptions});
+				});
+			});
+
+			function workerFinished(msg){
+				console.log(msg.data);
+				var retval = msg.data.retval;
+				var results = JSON.parse(msg.data.output);
+				
+				console.log(JSON.stringify(results));
+				
+				var facts = results["Call"][0]["Witnesses"][0]["Value"];
+				for(var i in facts){
+					// Assumption: string looks like "fill(R,C,V)" with single digit numbers
+					var row = parseInt(facts[i].substring(5,6));
+					var col = parseInt(facts[i].substring(7,8));
+					var value = parseInt(facts[i].substring(9,10));
+					board[(row-1)*9+(col-1)] = value;
+				}
+				$("#solution").text(JSON.stringify(board));
+				console.log("finsihed");
+			};	
+			</script>
+	
+		<title>Hello</title>
+	</head>
+	<body>
+		
+		<button id="button">Run</button>
+		<button id="flag-button">Run Flags</button>
+		<div id="puzzle">
+			[1,0,0,3,2,9,6,0,0,
+			 0,8,9,1,6,0,0,7,0,
+			 6,0,2,0,0,0,4,0,9,
+			 0,7,8,0,1,6,0,0,0,
+			 4,0,0,7,0,0,1,6,0,
+			 3,0,0,0,0,0,0,5,8,
+			 9,0,3,0,0,1,8,0,6,
+			 0,2,1,0,9,0,0,4,0,
+			 0,0,4,2,8,3,0,0,0]
+		</div>
+		<div id="solution">
+			Not computed yet.
+		</div>
+	</body>
+</html>
