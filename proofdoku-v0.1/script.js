@@ -27,8 +27,6 @@ var puzzle = [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
 
-
-var worker = new Worker('clingo-worker.js');
 //change onMessage handler for getHints
 //or make a second one
 
@@ -45,20 +43,33 @@ $(document).ready(function() {
 	$(".lockin_button").click(onLockin);
 	
 });
+function clingo(program, args) {
+	var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
+	var url = endpoint + "?args=" + encodeURIComponent(args);
+	
+	return $.ajax({
+	  type: 'POST',
+	  url: url,
+	  data: program,
+	  processData: false,
+	  contentType: 'text/gringo',
+	  dataType: 'text'
+	});
 
+}
 //takes in puzzle array where known cells have their values and unknown cells are 0.
 //will return fully solved puzzle.
 function solvePuzzle(puzzle, callback){
 	var clue_str = convertPuzzleToClues(puzzle);
-	var message = {"program": inferences_code + clue_str, "options": "--outf=2 --stats=2 2"};
 	console.log("running");
-	
+	var program = inferences_code + clue_str;
+	var options =  "--outf=2 --stats=2 2";
 	//when solver is finished
-	worker.onmessage = function(msg){
+
+	clingo(program, options).then(function(msg){
 		//console.log(msg.data);
 		var s_puzzle=[];
-		var retval = msg.data.retval;
-		var results = JSON.parse(msg.data.output);
+		var results = JSON.parse(msg);
 		
 		console.log(JSON.stringify(results));
 		
@@ -72,25 +83,24 @@ function solvePuzzle(puzzle, callback){
 		}
 		console.log(s_puzzle);
 		callback(s_puzzle);
-	};
+	});
 	
-	worker.postMessage(message);
 }
 
 function computeHints(board, callback){
 	var clues_str = convertPuzzleToClues(puzzle);
 	var fills_str = convertSolvedtoFills(solved_puzzle);
-	var message = {"program": hints_code + clues_str + fills_str, "options": "--project --opt-mode=optN --outf=2 --quiet=1"};
-	
-	worker.onmessage = function(msg){
+	var program = hints_code + clues_str + fills_str;
+	var options = "--project --opt-mode=optN --outf=2 --quiet=1";
+
+	clingo(program, options).then(function(msg){
 		var hint_board = [];
 		
 		for(var i=0; i<81; i++){
 			hint_board[i] = 0;
 		}
 		
-		var retval = msg.data.retval;
-		var results = JSON.parse(msg.data.output);
+		var results = JSON.parse(msg);
 		console.log(msg.data.output);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
@@ -102,8 +112,8 @@ function computeHints(board, callback){
 		}
 		//here we parse result to find cells with least required evidence
 		callback(hint_board);
-	};
-	worker.postMessage(message);
+	});
+
 }
 
 function recomputeHints() {
@@ -129,12 +139,12 @@ function computeInferences(evidence_set, conclusion, callback){
 	var clue_str = convertPuzzleToClues(evidence_set);
 	var inf_board = [];
 	//run clingo solver+clues
-	var message = {"program": inferences_code + clue_str, "options": "--outf=2 --project --enum-mode=brave 0"};
-	
+	var program = inferences_code + clue_str;
+	var options =  "--outf=2 --project --enum-mode=brave 0";
 	//after solver is finished
-	worker.onmessage = function(msg){
-		var retval = msg.data.retval;
-		var results = JSON.parse(msg.data.output);
+	clingo(program, options).then(function(msg){
+		
+		var results = JSON.parse(msg);
 		
 		//build empty inference board (2d array with 81 arrays)
 		for(var i=0; i<81; i++){
@@ -153,9 +163,8 @@ function computeInferences(evidence_set, conclusion, callback){
 		}
 		
 		callback(inf_board);
-	};
+	});
 	
-	worker.postMessage(message);
 	//setTimeout(function() {callback(inf_board);}, 1000);
 }
 
