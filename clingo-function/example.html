@@ -2,23 +2,28 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
 
 <script>
-var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
+function clingo(program, args) {
+	var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
+	var url = endpoint + "?args=" + encodeURIComponent(args);
+	
+	return $.ajax({
+	  type: 'POST',
+	  url: url,
+	  data: program,
+	  processData: false,
+	  contentType: 'text/gringo',
+	  dataType: 'text'
+	});
+
+}
+
 var program = "x. {y}.\n";
 var args = "0 --outf=2";
-var url = endpoint + "?args=" + encodeURIComponent(args);
 
-var xhr = $.ajax({
-  type: 'POST',
-  url: url,
-  data: program,
-  processData: false,
-  contentType: 'text/gringo',
-  dataType: 'text'
-});
-
-xhr.done( (data) => {
+clingo(program, args).then(function(data) {
   document.write(data);
+}).catch(function(error) {
+	alert("request failed");
 });
 
-xhr.fail( () => alert("request failed") );
 </script>
