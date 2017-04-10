@@ -27,6 +27,14 @@ var puzzle = [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
 
+var updateArray = [
+	new Phase(startUpdate, function(){}),
+	new Phase(puzzleSelectUpdate, function(){}),
+	new Phase(strategyUpdate, strategyClick),
+	new Phase(tacticsUpdate, tacticsClick),
+	new Phase(victoryUpdate, function(){})
+];
+
 //change onMessage handler for getHints
 //or make a second one
 
@@ -41,7 +49,6 @@ $(document).ready(function() {
 	$(".start_button").click(onStart);
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
-	
 });
 function clingo(program, args) {
 	var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
@@ -101,7 +108,7 @@ function computeHints(board, callback){
 		}
 		
 		var results = JSON.parse(msg);
-		console.log(msg.data.output);
+		//console.log(msg.data.output);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
 			var witness = witnesses[i];
@@ -213,6 +220,12 @@ function recomputeInferences() {
 	});
 }
 
+//Object for encapsulating game phases
+function Phase(updateFunc, clickFunc){
+	this.update = updateFunc;
+	this.click = clickFunc;
+}
+
 function init(){     
 	//generate table
 	var table = $("<table>");
@@ -242,7 +255,8 @@ function init(){
 	$(".center").append(table);	//append table
 	$(".lockin_button").hide(); //initial hide lockin button
 	//recomputeParScores();
-	updateGame();
+
+	updateArray[phase].update();
 }
 
 //--ON CLICK FUNCTIONS-------------------
@@ -250,7 +264,7 @@ function onStart(){
 	phase = phases.strategy;
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
-		updateGame();
+	updateArray[phase].update();
 	});
 	$(".start_button").hide("slow");
 }
@@ -261,7 +275,7 @@ function onLockin(){
 	phase = phases.strategy;
 	$(".conclusion").addClass("known").removeClass("conclusion");
 	$(".lockin_button").hide("slow");
-	updateGame();
+	updateArray[phase].update();
 }
 
 function onCellClick(){
@@ -275,91 +289,94 @@ function onCellClick(){
 	
 	console.log("phase: "+phase+" cell: ("+row+", "+col+")");
 	
-	//strategy phase
-	if(phase == phases.strategy && !t.hasClass("known")){
+	updateArray[phase].click(t);
+	updateArray[phase].update();
+}
+
+function strategyClick(t){
+	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		//cellPar = t.attr("data-par");
 		phase = phases.tactics;
 	}
-	//tactics phase
-	else if(phase == phases.tactics){
-		
-		//remove conclusion and go back to strat phase
-		if(t.hasClass("conclusion")){
-			t.removeClass("conclusion");
-			score = 0;
-			callPar = 0;
-			phase = phases.strategy;
-		}
-		
-		if(t.hasClass("known")){
-		  	//toggle evidence selection
-		  	if(t.hasClass("evidence")){
-		  		t.removeClass("evidence");
-		  		score--;
-		  	}else{
-		  		t.addClass("evidence");
-		  		score++;
-			}
-			recomputeInferences();
-		}
-	}
-	updateGame();
 }
-
-//--UPDATE GAME FUNCTIONS-------------------------------
-function updateGame(){
-	if(phase==phases.strategy)recomputeHints();
-	updateCells();
-	updateScores();
-}
-//iterates through all cells and updates accordingly
-function updateCells(){
-	var i = 0;
-	$(".cell").each(function(){
-	  	var t = $(this);
-		
-		//PHASE START
-		if(phase == phases.start){
-			if(puzzle[i] != 0){
-     			t.addClass("known");
-     			//t.text(puzzle[i]);
-     		}
-		}
-	  				
-	  	//PHASE STRATEGY
-	  	if(phase == phases.strategy){
-	  		score=0;
-	  		t.text(solved_puzzle[i]); //fill with cell values
-     		if(!t.hasClass("known")){
-     			//t.attr("data-par", 1);
-     		}
-     		t.removeClass("evidence");
-     		t.removeClass("inferred");
-     	
-     	//PHASE TACTICTS	
-	  	}else if(phase == phases.tactics){
-	  		if(!t.hasClass("known") && !t.hasClass("conclusion")){
-	  			t.text("");
-	  		}
-	  	}
-	  	i++;
-	});
-}
-
-function updateScores(){
-	if(phase == phases.strategy){
-		$(".tScore").text("total score: " + totalScore);
-		$(".tParScore").text("total par: "+ totalPar);
-		
-		//$(".lockin_button").hide("slow", function(){});
+function tacticsClick(t){
+	//remove conclusion and go back to strat phase
+	if(t.hasClass("conclusion")){
+		t.removeClass("conclusion");
+		score = 0;
+		callPar = 0;
+		phase = phases.strategy;
 	}
 	
-	//update score
-	$(".evidenceScore").text("evidence: " + score);
-	//$(".parScore").text("par: " + cellPar);
+	if(t.hasClass("known")){
+	  	//toggle evidence selection
+	  	if(t.hasClass("evidence")){
+	  		t.removeClass("evidence");
+	  		score--;
+	  	}else{
+	  		t.addClass("evidence");
+	  		score++;
+		}
+		recomputeInferences();
+	}
 }
 
+//--PHASE UPDATE FUNCTIONS-------------------
+//Start update
+function startUpdate(){
+	var i = 0;
+	$(".cell").each(function(){
+		var t= $(this);
+		if(puzzle[i] != 0){
+			t.addClass("known");
+		}
+		i++;
+	});
+	//update score
+	$(".evidenceScore").text("evidence: " + score);
+}
+//Puzzle-Select update
+function puzzleSelectUpdate(){
+
+}
+//Strategy update
+function strategyUpdate(){
+	recomputeHints();
+	var i = 0;
+	score=0;
+	$(".cell").each(function(){
+		var t = $(this);
+		t.text(solved_puzzle[i]);
+		if(!t.hasClass("known")){
+			//t.attr("data-par", 1);
+		}
+		t.removeClass("evidence");
+		t.removeClass("inferred");
+		i++;
+	});
+	//update score
+	$(".tScore").text("total score: " + totalScore);
+	$(".tParScore").text("total par: "+ totalPar);
+	$(".evidenceScore").text("evidence: " + score);
+}	
+//Tactics update
+function tacticsUpdate(){
+	var i = 0;
+	$(".cell").each(function(){
+		var t = $(this);
+		if(!t.hasClass("known") && !t.hasClass("conclusion")){
+			t.text("");
+		}
+		i++;
+	});
+	//update score
+	$(".evidenceScore").text("evidence: " + score);
+}
+//Victory update
+function victoryUpdate(){
+
+}
 
 //---CONVERSION FUNCTIONS--------------------------------
 //takes array of 81 integers and builds 
