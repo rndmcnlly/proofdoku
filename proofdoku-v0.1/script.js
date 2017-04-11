@@ -46,6 +46,7 @@ $(document).ready(function() {
 	//solved_puzzle = solvePuzzle(puzzle);
 	
 	init();	//generate the table and fill
+	updateArray[phase].update();
 	$(".start_button").click(onStart);
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
@@ -67,7 +68,7 @@ function clingo(program, args) {
 //takes in puzzle array where known cells have their values and unknown cells are 0.
 //will return fully solved puzzle.
 function solvePuzzle(puzzle, callback){
-	var clue_str = convertPuzzleToClues(puzzle);
+	var clue_str = convertPuzzleToFacts(puzzle, "clue");
 	console.log("running");
 	var program = inferences_code + clue_str;
 	var options =  "--outf=2 --stats=2 2";
@@ -95,8 +96,8 @@ function solvePuzzle(puzzle, callback){
 }
 
 function computeHints(board, callback){
-	var clues_str = convertPuzzleToClues(puzzle);
-	var fills_str = convertSolvedtoFills(solved_puzzle);
+	var clues_str = convertPuzzleToFacts(puzzle, "clue");
+	var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
 	var program = hints_code + clues_str + fills_str;
 	var options = "--project --opt-mode=optN --outf=2 --quiet=1";
 
@@ -143,7 +144,7 @@ function recomputeHints() {
 }
 
 function computeInferences(evidence_set, conclusion, callback){
-	var clue_str = convertPuzzleToClues(evidence_set);
+	var clue_str = convertPuzzleToFacts(evidence_set, "clue");
 	var inf_board = [];
 	//run clingo solver+clues
 	var program = inferences_code + clue_str;
@@ -202,13 +203,12 @@ function recomputeInferences() {
 		//go through array to conclusion position. If the number of possibilities is 1(array.length=1), arg is valid
 		for(var i = 0; i<inf_board.length; i++){
 			if(inf_board[i].indexOf(parseInt(conclusion.text())) != -1){
-				//give cell class "inferred"
+				//remove class "inferred" from cells that cannot contain conclusion
 				$(".cell").each(function(){
 					if($(this).attr("index") == i.toString()){
-						$(this).addClass("inferred"); //this is backwards!
+						$(this).removeClass("inferred");
 					};
 				});
-				//console.log(inf_board[i]);
 			}
 		}
 		
@@ -256,7 +256,7 @@ function init(){
 	$(".lockin_button").hide(); //initial hide lockin button
 	//recomputeParScores();
 
-	updateArray[phase].update();
+	// updateArray[phase].update();
 }
 
 //--ON CLICK FUNCTIONS-------------------
@@ -264,7 +264,7 @@ function onStart(){
 	phase = phases.strategy;
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
-	updateArray[phase].update();
+		updateArray[phase].update();
 	});
 	$(".start_button").hide("slow");
 }
@@ -365,9 +365,11 @@ function tacticsUpdate(){
 	var i = 0;
 	$(".cell").each(function(){
 		var t = $(this);
+		t.addClass("inferred") //start with all cells inferred, removed in recomputeInferences
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
 			t.text("");
 		}
+		t.removeClass("hint")
 		i++;
 	});
 	//update score
@@ -379,28 +381,30 @@ function victoryUpdate(){
 }
 
 //---CONVERSION FUNCTIONS--------------------------------
-//takes array of 81 integers and builds 
-//the string of clues for clingo
-function convertPuzzleToClues(puzzle){
-	var clues = [];
+//takes array of 81 integers of unsolved puzzle and builds string for clingo
+//in format clue
+function convertPuzzleToFacts(puzzle, fact){
+	var facts = [];
 	for (var i = 0; i < 81; i++){
 		var v = puzzle[i];
 		if(v > 0){
 			var r = 1 + Math.floor(i/9);
 			var c = 1 + Math.floor(i%9);
-			clues.push("clue("+r+","+c+","+v+").\n");
+			facts.push(fact+"("+r+","+c+","+v+").\n");
 		}
 	}
-	return clues.join('');
+	return facts.join('');
 }
 
+//takes an 81 int array of the solved puzzle and builds the string for clingo
+//in format fill(R,C,V) where row, column, and value.
 function convertSolvedtoFills(solved_puzzle){
 	var fills = [];
 	for (var i = 0; i < 81; i++){
-		var s = solved_puzzle[i];
+		var v = solved_puzzle[i];
 		var r = 1 + Math.floor(i/9);
 		var c = 1 + Math.floor(i%9);
-		fills.push("fill("+r+","+c+","+s+").\n");
+		fills.push("fill("+r+","+c+","+v+").\n");
 	}
 	return fills.join('');
 }
