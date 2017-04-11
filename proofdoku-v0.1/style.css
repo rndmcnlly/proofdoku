@@ -30,7 +30,7 @@ p, h1{
 }
 
 table{
-    border: 2px solid white;
+    border: 3px solid white;
     border-collapse: collapse;
 }
 th, td{
@@ -76,7 +76,7 @@ th, td{
 }
 
 .evidence{
-	background-color:#0c343d;
+	background-color:black;
 }
 
 .inferred {

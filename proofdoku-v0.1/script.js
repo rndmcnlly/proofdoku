@@ -1,5 +1,3 @@
-//phase 1 = 'strategy' picking cell to work on
-//phase 2 = 'tactics' picking evidence
 
 /**TODO
  * remove conclusion class on lock in
@@ -41,9 +39,6 @@ var updateArray = [
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
 	hints_code = $("#hints").text(); //get hints clingo code
-
-	//fails with 'Uncaught abort(30) at Error'
-	//solved_puzzle = solvePuzzle(puzzle);
 	
 	init();	//generate the table and fill
 	updateArray[phase].update();
@@ -51,6 +46,8 @@ $(document).ready(function() {
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
 });
+
+//Google cloud function that runs clingo functions on remote server
 function clingo(program, args) {
 	var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
 	var url = endpoint + "?args=" + encodeURIComponent(args);
@@ -75,7 +72,6 @@ function solvePuzzle(puzzle, callback){
 	//when solver is finished
 
 	clingo(program, options).then(function(msg){
-		//console.log(msg.data);
 		var s_puzzle=[];
 		var results = JSON.parse(msg);
 		
@@ -109,7 +105,6 @@ function computeHints(board, callback){
 		}
 		
 		var results = JSON.parse(msg);
-		//console.log(msg.data.output);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
 			var witness = witnesses[i];
@@ -172,8 +167,6 @@ function computeInferences(evidence_set, conclusion, callback){
 		
 		callback(inf_board);
 	});
-	
-	//setTimeout(function() {callback(inf_board);}, 1000);
 }
 
 function recomputeInferences() {
@@ -198,7 +191,6 @@ function recomputeInferences() {
 		}else{
 			$(".lockin_button").hide("slow");
 		}
-		//console.log(parseInt(conclusion.text()));
 		
 		//go through array to conclusion position. If the number of possibilities is 1(array.length=1), arg is valid
 		for(var i = 0; i<inf_board.length; i++){
@@ -211,10 +203,6 @@ function recomputeInferences() {
 				});
 			}
 		}
-		
-		//$(".cell").each(addClass("inferred"));
-		// todo: make lockin visible if result["valid"] is true
-		// todo: add "inferred" class to all cells for which conclusion value is in the possibilities array
 		
 		$("#t").removeClass("inferencesInvalid");
 	});
@@ -254,9 +242,6 @@ function init(){
 	
 	$(".center").append(table);	//append table
 	$(".lockin_button").hide(); //initial hide lockin button
-	//recomputeParScores();
-
-	// updateArray[phase].update();
 }
 
 //--ON CLICK FUNCTIONS-------------------
@@ -296,7 +281,6 @@ function onCellClick(){
 function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
-		//cellPar = t.attr("data-par");
 		phase = phases.tactics;
 	}
 }
@@ -348,9 +332,7 @@ function strategyUpdate(){
 	$(".cell").each(function(){
 		var t = $(this);
 		t.text(solved_puzzle[i]);
-		if(!t.hasClass("known")){
-			//t.attr("data-par", 1);
-		}
+
 		t.removeClass("evidence");
 		t.removeClass("inferred");
 		i++;
@@ -394,19 +376,6 @@ function convertPuzzleToFacts(puzzle, fact){
 		}
 	}
 	return facts.join('');
-}
-
-//takes an 81 int array of the solved puzzle and builds the string for clingo
-//in format fill(R,C,V) where row, column, and value.
-function convertSolvedtoFills(solved_puzzle){
-	var fills = [];
-	for (var i = 0; i < 81; i++){
-		var v = solved_puzzle[i];
-		var r = 1 + Math.floor(i/9);
-		var c = 1 + Math.floor(i%9);
-		fills.push("fill("+r+","+c+","+v+").\n");
-	}
-	return fills.join('');
 }
 
 //Creates an array of all cells with particular class
