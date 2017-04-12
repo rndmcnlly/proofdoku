@@ -219,10 +219,16 @@ function init(){
 	var table = $("<table>");
 	for (var i = 0; i < 9; i++) {
 		var tr = $("<tr>");	//9 rows
-		
+		if((i+1)%3 == 0){
+			tr.addClass("bottom_border");
+		}
+	
 		for (var j = 0; j < 9; j++) {
      		var td = $("<td>"); //9 cols
      		td.addClass("cell");
+     		if((j+1)%3 == 0){
+     			td.addClass("right_border");
+     		}
      		
      		//set  row/col/index values
 			td.attr("data-row", i+1);	
