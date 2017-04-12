@@ -143,7 +143,7 @@ function computeInferences(evidence_set, conclusion, callback){
 	var inf_board = [];
 	//run clingo solver+clues
 	var program = inferences_code + clue_str;
-	var options =  "--outf=2 --project --enum-mode=brave 0";
+	var options =  "--outf=2 --project --enum-mode=cautious 0 --quiet=1";
 	//after solver is finished
 	clingo(program, options).then(function(msg){
 		
@@ -173,10 +173,6 @@ function recomputeInferences() {
 	var evidence_set = buildBoardRepresentation("evidence"); //array of all evidence selected
 	
 	$("#t").addClass("inferencesInvalid");
-	//clear previous inferences
-	$(".inferred").each(function () {
-		$(this).removeClass("inferred");
-	});
 	
 	var conclusion = $(".conclusion").first();
 	
@@ -192,17 +188,15 @@ function recomputeInferences() {
 			$(".lockin_button").hide("slow");
 		}
 		
-		//go through array to conclusion position. If the number of possibilities is 1(array.length=1), arg is valid
-		for(var i = 0; i<inf_board.length; i++){
-			if(inf_board[i].indexOf(parseInt(conclusion.text())) != -1){
-				//remove class "inferred" from cells that cannot contain conclusion
-				$(".cell").each(function(){
-					if($(this).attr("index") == i.toString()){
-						$(this).removeClass("inferred");
-					};
-				});
+		// mark all cells with 1 possibility as inferred
+		$(".cell").each(function () {
+			var cell = $(this);
+			if(inf_board[cell.attr("index")].length == 1) {
+				cell.addClass("inferred");
+			}else{
+				cell.removeClass("inferred");
 			}
-		}
+		});
 		
 		$("#t").removeClass("inferencesInvalid");
 	});
@@ -353,7 +347,6 @@ function tacticsUpdate(){
 	var i = 0;
 	$(".cell").each(function(){
 		var t = $(this);
-		t.addClass("inferred") //start with all cells inferred, removed in recomputeInferences
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
 			t.text("");
 		}

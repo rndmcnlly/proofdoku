@@ -76,7 +76,7 @@ th, td{
 }
 
 .evidence{
-	background-color:black;
+	background-color:black !important;
 }
 
 .inferred {
