@@ -159,7 +159,7 @@ function computeInferences(evidence_set, conclusion, callback){
 		var witness = witnesses[witnesses.length-1]["Value"];
 		for(var i in witness){
 			// Assumption: string looks like "fill(R,C,V)" with single digit numbers
-			var row = parseInt(witness[i].substring(5,7));
+			var row = parseInt(witness[i].substring(5,6));
 			var col = parseInt(witness[i].substring(7,8));
 			var value = parseInt(witness[i].substring(9,10));
 			inf_board[(row-1)*9+(col-1)].push(value);
