@@ -95,7 +95,7 @@ function computeHints(board, callback){
 	var clues_str = convertPuzzleToFacts(puzzle, "clue");
 	var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
 	var program = hints_code + clues_str + fills_str;
-	var options = "--project --opt-mode=optN --outf=2 --quiet=1";
+	var options = "--outf=2 --quiet=1 --trans-ext=all";
 
 	clingo(program, options).then(function(msg){
 		var hint_board = [];
