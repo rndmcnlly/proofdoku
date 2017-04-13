@@ -92,7 +92,7 @@ function solvePuzzle(puzzle, callback){
 }
 
 function computeHints(board, callback){
-	var clues_str = convertPuzzleToFacts(puzzle, "clue");
+	var clues_str = convertPuzzleToFacts(buildBoardRepresentation("known"), "clue");
 	var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
 	var program = hints_code + clues_str + fills_str;
 	var options = "--outf=2 --quiet=1 --trans-ext=all";
