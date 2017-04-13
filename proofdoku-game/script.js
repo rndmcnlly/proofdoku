@@ -309,6 +309,7 @@ function tacticsClick(t){
 //--PHASE UPDATE FUNCTIONS-------------------
 //Start update
 function startUpdate(){
+	$(".description").text("Welcome to proofdoku. Press start to begin.")
 	var i = 0;
 	$(".cell").each(function(){
 		var t= $(this);
@@ -320,31 +321,46 @@ function startUpdate(){
 	//update score
 	$(".evidenceScore").text("evidence: " + score);
 }
+
 //Puzzle-Select update
 function puzzleSelectUpdate(){
 
 }
+
 //Strategy update
 function strategyUpdate(){
 	recomputeHints();
+	$(".description").text("Select a conclusion cell to prove.")
 	var i = 0;
-	score=0;
+	var won = true;
+	score = 0;
 	$(".cell").each(function(){
 		var t = $(this);
 		t.text(solved_puzzle[i]);
+
+		if(!$(this).hasClass("known")){
+			won = false
+		}
 
 		t.removeClass("evidence");
 		t.removeClass("inferred");
 		i++;
 	});
+
+	if(won){
+		phase = phases.victory; 
+	}
+
 	//update score
 	$(".tScore").text("total score: " + totalScore);
 	$(".tParScore").text("total par: "+ totalPar);
 	$(".evidenceScore").text("evidence: " + score);
-}	
+}
+
 //Tactics update
 function tacticsUpdate(){
 	var i = 0;
+	$(".description").text("Select evidence to prove conclusion.")
 	$(".cell").each(function(){
 		var t = $(this);
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
@@ -356,14 +372,16 @@ function tacticsUpdate(){
 	//update score
 	$(".evidenceScore").text("evidence: " + score);
 }
+
 //Victory update
 function victoryUpdate(){
-
+	console.log("YOU WON!!");
+	$(".description").text("QED")
 }
 
 //---CONVERSION FUNCTIONS--------------------------------
-//takes array of 81 integers of unsolved puzzle and builds string for clingo
-//in format clue
+// takes array of 81 integers of unsolved puzzle and builds
+// clingo fact strings
 function convertPuzzleToFacts(puzzle, fact){
 	var facts = [];
 	for (var i = 0; i < 81; i++){
