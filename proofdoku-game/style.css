@@ -29,6 +29,10 @@ p, h1{
 	margin-left: 20px;
 }
 
+.description{
+	margin-bottom: 100px;
+}
+
 table{
     border: 3px solid white;
     border-collapse: collapse;
@@ -51,7 +55,32 @@ th, td{
 	width: 100px;
 	text-align: center;
 	vertical-align: middle;
-	margin-top: 100px;
+	line-height: 2em;
+	margin-top: 10px;
+}
+.wrapper{
+	overflow: auto;
+}
+.current_puzzle{
+	border: 2px solid white;
+	height: 2em;
+	width: 60px;
+	text-align: center;
+	vertical-align: middle;
+	line-height: 2em;
+	margin-top: 10px;
+	float: left;
+}
+.puzzle_selector{
+	border: 2px solid white;
+	height: 2em;
+	width: 30px;
+	text-align: center;
+	vertical-align: middle;
+	line-height: 2em;
+	margin-top: 10px;
+	margin-left: 5px;
+	float: left;
 }
 .cell{
     width: 2em;
@@ -60,7 +89,8 @@ th, td{
     text-align: center;
     font-family: consolas;
     font-size: 120%;
-    color: #c9daf8;
+    color: black;
+    /*color: #c9daf8;
     /*background-color: #6d9eeb;*/
     
 }
@@ -92,4 +122,66 @@ th, td{
 }
 .bottom_border{
 	border-bottom: 3px solid white;
+}
+
+.sk-cube-grid {
+  width: 40px;
+  height: 40px;
+  margin: 100px auto;
+}
+
+.sk-cube-grid .sk-cube {
+  width: 33%;
+  height: 33%;
+  background-color: white;
+  float: left;
+  -webkit-animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out;
+          animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out; 
+}
+.sk-cube-grid .sk-cube1 {
+  -webkit-animation-delay: 0.2s;
+          animation-delay: 0.2s; }
+.sk-cube-grid .sk-cube2 {
+  -webkit-animation-delay: 0.3s;
+          animation-delay: 0.3s; }
+.sk-cube-grid .sk-cube3 {
+  -webkit-animation-delay: 0.4s;
+          animation-delay: 0.4s; }
+.sk-cube-grid .sk-cube4 {
+  -webkit-animation-delay: 0.1s;
+          animation-delay: 0.1s; }
+.sk-cube-grid .sk-cube5 {
+  -webkit-animation-delay: 0.2s;
+          animation-delay: 0.2s; }
+.sk-cube-grid .sk-cube6 {
+  -webkit-animation-delay: 0.3s;
+          animation-delay: 0.3s; }
+.sk-cube-grid .sk-cube7 {
+  -webkit-animation-delay: 0s;
+          animation-delay: 0s; }
+.sk-cube-grid .sk-cube8 {
+  -webkit-animation-delay: 0.1s;
+          animation-delay: 0.1s; }
+.sk-cube-grid .sk-cube9 {
+  -webkit-animation-delay: 0.2s;
+          animation-delay: 0.2s; }
+
+@-webkit-keyframes sk-cubeGridScaleDelay {
+  0%, 70%, 100% {
+    -webkit-transform: scale3D(1, 1, 1);
+            transform: scale3D(1, 1, 1);
+  } 35% {
+    -webkit-transform: scale3D(0, 0, 1);
+            transform: scale3D(0, 0, 1); 
+  }
+}
+
+@keyframes sk-cubeGridScaleDelay {
+  0%, 70%, 100% {
+    -webkit-transform: scale3D(1, 1, 1);
+            transform: scale3D(1, 1, 1);
+  } 35% {
+    -webkit-transform: scale3D(0, 0, 1);
+            transform: scale3D(0, 0, 1);
+  } 
 }

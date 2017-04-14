@@ -6,13 +6,13 @@
  * change phases to obj like in game engines narrative program
  */
 var phases = {
-	"start": 0,
-	"select_puzzle": 1,
-	"strategy": 2,
-	"tactics": 3,
-	"victory": 4
+	"start": new Phase(startUpdate, function(){}),
+	"select_puzzle": new Phase(puzzleSelectUpdate, function(){}),
+	"strategy": new Phase(strategyUpdate, strategyClick),
+	"tactics": new Phase(tacticsUpdate, tacticsClick),
+	"victory": new Phase(victoryUpdate, function(){})
 };
-var phase = phases.start;
+var currentPhase = phases.start;
 var score = 0;
 var cellPar = 0;
 var totalScore = 0;
@@ -20,20 +20,14 @@ var totalPar = 0;
 var inferences_code;
 var hints_code;
 
-var easy_puzzle = [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1,6,0,0,0, 4,0,0,7,0,0,1,6,0, 3,0,0,0,0,0,0,5,8, 9,0,3,0,0,1,8,0,6, 0,2,1,0,9,0,0,4,0, 0,0,4,2,8,3,0,0,0];
-var puzzle = [0,6,0,0,0,0,0,3,2, 8,0,9,0,0,0,0,7,5, 0,0,0,6,0,0,8,0,0, 0,3,0,2,0,0,0,0,0, 4,0,6,0,1,0,0,0,0, 0,1,0,4,0,7,0,0,0, 2,0,3,0,7,0,0,5,8, 0,0,0,3,0,0,0,0,0, 7,0,0,0,0,0,0,9,0];
-//var puzzle = [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1,6,0,0,0, 4,0,0,7,0,0,1,6,0, 3,0,0,0,0,0,0,5,8, 9,0,3,0,0,1,8,0,6, 0,2,1,0,9,0,0,4,0, 0,0,4,2,8,3,0,0,0];
-			
+var puzzles = {
+	"easy": [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1,6,0,0,0, 4,0,0,7,0,0,1,6,0, 3,0,0,0,0,0,0,5,8, 9,0,3,0,0,1,8,0,6, 0,2,1,0,9,0,0,4,0, 0,0,4,2,8,3,0,0,0],
+	"hard": [0,6,0,0,0,0,0,3,2, 8,0,9,0,0,0,0,7,5, 0,0,0,6,0,0,8,0,0, 0,3,0,2,0,0,0,0,0, 4,0,6,0,1,0,0,0,0, 0,1,0,4,0,7,0,0,0, 2,0,3,0,7,0,0,5,8, 0,0,0,3,0,0,0,0,0, 7,0,0,0,0,0,0,9,0]
+}	
+puzzle = puzzles.easy;
+
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
-
-var updateArray = [
-	new Phase(startUpdate, function(){}),
-	new Phase(puzzleSelectUpdate, function(){}),
-	new Phase(strategyUpdate, strategyClick),
-	new Phase(tacticsUpdate, tacticsClick),
-	new Phase(victoryUpdate, function(){})
-];
 
 //change onMessage handler for getHints
 //or make a second one
@@ -43,10 +37,11 @@ $(document).ready(function() {
 	hints_code = $("#hints").text(); //get hints clingo code
 	
 	init();	//generate the table and fill
-	updateArray[phase].update();
+	currentPhase.update();
 	$(".start_button").click(onStart);
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
+	$(".puzzle_selector").click(onSelect);
 });
 
 //Google cloud function that runs clingo functions on remote server
@@ -175,7 +170,8 @@ function recomputeInferences() {
 	var evidence_set = buildBoardRepresentation("evidence"); //array of all evidence selected
 	
 	$("#t").addClass("inferencesInvalid");
-	
+	$(".sk-cube-grid").show();
+
 	var conclusion = $(".conclusion").first();
 	
 	//we call computeInferences
@@ -201,6 +197,7 @@ function recomputeInferences() {
 		});
 		
 		$("#t").removeClass("inferencesInvalid");
+		$(".sk-cube-grid").hide();
 	});
 }
 
@@ -244,25 +241,28 @@ function init(){
 	
 	$(".center").append(table);	//append table
 	$(".lockin_button").hide(); //initial hide lockin button
+	$(".sk-cube-grid").hide();
 }
 
 //--ON CLICK FUNCTIONS-------------------
 function onStart(){
-	phase = phases.strategy;
+	currentPhase = phases.strategy;
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
-		updateArray[phase].update();
+		currentPhase.update();
 	});
-	$(".start_button").hide("slow");
+	//$(".start_button").hide("slow");
+	//$(".wrapper").hide("slow");
+	$(".ultimate_wrapper").hide("slow");
 }
 
 function onLockin(){
 	totalScore += score;
 	score = 0;
-	phase = phases.strategy;
+	currentPhase = phases.strategy;
 	$(".conclusion").addClass("known").removeClass("conclusion");
 	$(".lockin_button").hide("slow");
-	updateArray[phase].update();
+	currentPhase.update();
 }
 
 function onCellClick(){
@@ -274,16 +274,43 @@ function onCellClick(){
 	row = t.attr("data-row");
 	col = t.attr("data-col");
 	
-	console.log("phase: "+phase+" cell: ("+row+", "+col+")");
-	
-	updateArray[phase].click(t);
-	updateArray[phase].update();
+	console.log("phase: "+currentPhase+" cell: ("+row+", "+col+")");
+	if(!$("#t").hasClass("inferencesInvalid")){
+		currentPhase.click(t);
+		currentPhase.update();
+	}
+	/*if(won){
+		currentPhase = phases.victory;
+		currentPhase.update();
+	}*/
+}
+
+function onSelect(){
+	if(currentPhase == phases.start){
+		if(puzzle == puzzles.easy){
+			puzzle = puzzles.hard;
+			$(".current_puzzle").text("hard");
+		}else{
+			puzzle = puzzles.easy;
+			$(".current_puzzle").text("easy");
+		}
+		var i = 0;
+		$(".cell").each(function(){
+			$(this).text("");
+			$(this).removeClass("known");
+			if(puzzle[i]>0){
+				$(this).text(puzzle[i]);
+				$(this).addClass("known");
+			}
+			i++;
+		})
+	}
 }
 
 function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
-		phase = phases.tactics;
+		currentPhase = phases.tactics;
 	}
 }
 function tacticsClick(t){
@@ -292,7 +319,7 @@ function tacticsClick(t){
 		t.removeClass("conclusion");
 		score = 0;
 		callPar = 0;
-		phase = phases.strategy;
+		currentPhase = phases.strategy;
 	}
 	
 	if(t.hasClass("known")){
@@ -350,7 +377,7 @@ function strategyUpdate(){
 	});
 
 	if(won){
-		phase = phases.victory; 
+		currentPhase = phases.victory; 
 	}
 
 	//update score
