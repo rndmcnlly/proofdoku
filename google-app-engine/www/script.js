@@ -5,6 +5,14 @@
  * update scores on lock in and phase swap
  * change phases to obj like in game engines narrative program
  */
+
+
+//Object for encapsulating game phases
+function Phase(updateFunc, clickFunc){
+	this.update = updateFunc;
+	this.click = clickFunc;
+}
+
 var phases = {
 	"start": new Phase(startUpdate, function(){}),
 	"select_puzzle": new Phase(puzzleSelectUpdate, function(){}),
@@ -201,12 +209,6 @@ function recomputeInferences() {
 	});
 }
 
-//Object for encapsulating game phases
-function Phase(updateFunc, clickFunc){
-	this.update = updateFunc;
-	this.click = clickFunc;
-}
-
 function init(){     
 	//generate table
 	var table = $("<table>");
@@ -251,9 +253,12 @@ function onStart(){
 		solved_puzzle = s_puzzle;
 		currentPhase.update();
 	});
-	//$(".start_button").hide("slow");
-	//$(".wrapper").hide("slow");
 	$(".ultimate_wrapper").hide("slow");
+	ga('send', {
+		hitType: 'event',
+		eventCategory: 'Game',
+		eventAction: 'start'
+	});
 }
 
 function onLockin(){
@@ -263,6 +268,11 @@ function onLockin(){
 	$(".conclusion").addClass("known").removeClass("conclusion");
 	$(".lockin_button").hide("slow");
 	currentPhase.update();
+	ga('send', {
+		hitType: 'event',
+		eventCategory: 'Conclusion',
+		eventAction: 'prove'
+	});
 }
 
 function onCellClick(){
@@ -279,10 +289,6 @@ function onCellClick(){
 		currentPhase.click(t);
 		currentPhase.update();
 	}
-	/*if(won){
-		currentPhase = phases.victory;
-		currentPhase.update();
-	}*/
 }
 
 function onSelect(){
@@ -311,6 +317,11 @@ function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Conclusion',
+			eventAction: 'select'
+		});
 	}
 }
 function tacticsClick(t){
@@ -320,6 +331,11 @@ function tacticsClick(t){
 		score = 0;
 		callPar = 0;
 		currentPhase = phases.strategy;
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Conclusion',
+			eventAction: 'unselect'
+		});
 	}
 	
 	if(t.hasClass("known")){
@@ -327,9 +343,19 @@ function tacticsClick(t){
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
 	  		score--;
+	  		ga('send', {
+				hitType: 'event',
+				eventCategory: 'Evidence',
+				eventAction: 'remove'
+			});
 	  	}else{
 	  		t.addClass("evidence");
 	  		score++;
+	  		ga('send', {
+				hitType: 'event',
+				eventCategory: 'Evidence',
+				eventAction: 'add'
+			});
 		}
 		recomputeInferences();
 	}
@@ -378,6 +404,11 @@ function strategyUpdate(){
 
 	if(won){
 		currentPhase = phases.victory; 
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Game',
+			eventAction: 'finish'
+		});
 	}
 
 	//update score
