@@ -27,6 +27,7 @@ var cellPar = 0;
 var totalScore = 0;
 var totalPar = 0;
 
+var proven = false;
 var inferences_code;
 var hints_code;
 
@@ -196,9 +197,11 @@ function recomputeInferences() {
 		var ind = parseInt(conclusion.attr("index"));
 		if(inf_board[ind].length == 1){
 			console.log("PROVED");
-			$(".lockin_button").show("slow");
+			proven = true;
+			//$(".lockin_button").show("slow");
+			$(".lockin_button").text("prove");
 		}else{
-			$(".lockin_button").hide("slow");
+			$(".lockin_button").text("argument invalid");
 		}
 		
 		// mark all cells with 1 possibility as inferred
@@ -269,17 +272,20 @@ function onStart(){
 }
 
 function onLockin(){
-	totalScore += score;
-	score = 0;
-	currentPhase = phases.strategy;
-	$(".conclusion").addClass("known").removeClass("conclusion");
-	$(".lockin_button").hide("slow");
-	currentPhase.update();
-	ga('send', {
-		hitType: 'event',
-		eventCategory: 'Conclusion',
-		eventAction: 'prove'
-	});
+	if(proven){
+		totalScore += score;
+		score = 0;
+		currentPhase = phases.strategy;
+		$(".conclusion").addClass("known").removeClass("conclusion");
+		$(".lockin_button").hide("slow");
+		currentPhase.update();
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Conclusion',
+			eventAction: 'prove'
+		});	
+	}
+
 }
 
 function onCellClick(){
@@ -441,6 +447,9 @@ function tacticsUpdate(){
 		t.removeClass("hint")
 		i++;
 	});
+	console.log("showing button")
+	$(".lockin_button").text("argument invalid");
+	$(".lockin_button").show("slow");
 	//update score
 	console.log("par: "+ cellPar);
 	$(".evidenceScore").text("evidence: " + score);
