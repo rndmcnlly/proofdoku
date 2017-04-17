@@ -309,10 +309,10 @@ function onSelect(){
 	if(currentPhase == phases.start){
 		if(puzzle == puzzles.easy){
 			puzzle = puzzles.hard;
-			$(".current_puzzle").text("hard");
+			$(".puzzle_selector").text("hard");
 		}else{
 			puzzle = puzzles.easy;
-			$(".current_puzzle").text("easy");
+			$(".puzzle_selector").text("easy");
 		}
 		var i = 0;
 		$(".cell").each(function(){

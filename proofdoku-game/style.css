@@ -22,6 +22,7 @@ p, h1{
 	/*width: 50%;*/
 	display: inline-block;
 	margin: 0 auto;
+	position: relative;
 }
 .right{
 	float: left;
@@ -49,15 +50,6 @@ th, td{
 	margin-top: 100px;
 }
 
-.start_button{
-	border: 2px solid white;
-	height: 2em;
-	width: 100px;
-	text-align: center;
-	vertical-align: middle;
-	line-height: 2em;
-	margin-top: 10px;
-}
 .wrapper{
 	overflow: auto;
 	margin-top: 5px;
@@ -70,7 +62,7 @@ th, td{
 	line-height: 2em;
 	float: left;
 }
-.puzzle_selector{
+.puzzle_selector-old{
 	border: 2px solid white;
 	height: 2em;
 	width: 30px;
@@ -132,7 +124,7 @@ th, td{
 	border-bottom: 3px solid white;
 }
 
-.feedback{
+.feedback-old{
 	border: 2px solid white;
 	height: 2em;
 	width: 100px;
@@ -205,4 +197,112 @@ th, td{
     -webkit-transform: scale3D(0, 0, 1);
             transform: scale3D(0, 0, 1);
   } 
+}
+
+.start_button {
+  float: left;
+  width: 100px;
+  height: 2em;
+  text-align: center;
+  line-height: 2em;
+  vertical-align: middle;
+  display: inline-block;
+  -webkit-transform: perspective(1px) translateZ(0);
+  transform: perspective(1px) translateZ(0);
+  box-shadow: 0 0 1px transparent;
+  position: relative;
+}
+.start_button:before {
+  content: '';
+  position: absolute;
+  border: 2px solid white;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  -webkit-transition-duration: 0.3s;
+  transition-duration: 0.3s;
+  -webkit-transition-property: top, right, bottom, left;
+  transition-property: top, right, bottom, left;
+}
+.start_button:hover:before, .start_button:focus:before, .start_button:active:before {
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
+  cursor: pointer;
+}
+
+/* Outline Out */
+.feedback {
+  width:100px;
+  height: 2em;
+  text-align: center;
+  line-height: 2em;
+  text-decoration: none;
+  color: white;
+  margin-bottom: 4px;
+
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: perspective(1px) translateZ(0);
+  transform: perspective(1px) translateZ(0);
+  box-shadow: 0 0 1px transparent;
+  position: fixed;
+  bottom: 0;
+}
+.feedback:before {
+  content: '';
+  position: absolute;
+  border: white solid 2px;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  -webkit-transition-duration: 0.3s;
+  transition-duration: 0.3s;
+  -webkit-transition-property: top, right, bottom, left;
+  transition-property: top, right, bottom, left;
+}
+.feedback:hover:before, .feedback:focus:before, .feedback:active:before {
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
+}
+
+.puzzle_selector {
+  height: 2em;
+  width: 5em;
+  text-align: center;
+  line-height: 2em;
+  margin-left: 5px;
+  float: left;
+
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: perspective(1px) translateZ(0);
+  transform: perspective(1px) translateZ(0);
+  box-shadow: 0 0 1px transparent;
+  position: relative;
+}
+.puzzle_selector:before {
+  content: '';
+  position: absolute;
+  border: white solid 2px;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  -webkit-transition-duration: 0.3s;
+  transition-duration: 0.3s;
+  -webkit-transition-property: top, right, bottom, left;
+  transition-property: top, right, bottom, left;
+}
+.puzzle_selector:hover:before, .puzzle_selector:focus:before, .puzzle_selector:active:before {
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
+  cursor: pointer;
 }
