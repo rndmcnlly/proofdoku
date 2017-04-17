@@ -122,6 +122,19 @@ th, td{
 	border-bottom: 3px solid white;
 }
 
+.feedback{
+	border: 2px solid white;
+	height: 2em;
+	width: 100px;
+	text-align: center;
+	vertical-align: middle;
+	line-height: 2em;
+	position: fixed;
+    bottom: 0;
+    text-decoration: none;
+    color: white;
+}
+
 .sk-cube-grid {
   width: 40px;
   height: 40px;
