@@ -453,7 +453,7 @@ function tacticsUpdate(){
 	//update score
 	console.log("par: "+ cellPar);
 	$(".evidenceScore").text("evidence: " + score);
-	$(".parScore").text("evidence: " + cellPar);
+	$(".parScore").text("par " + cellPar);
 }
 
 //Victory update
