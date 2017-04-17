@@ -60,15 +60,14 @@ th, td{
 }
 .wrapper{
 	overflow: auto;
+	margin-top: 5px;
 }
 .current_puzzle{
-	border: 2px solid white;
 	height: 2em;
 	width: 60px;
 	text-align: center;
 	vertical-align: middle;
 	line-height: 2em;
-	margin-top: 10px;
 	float: left;
 }
 .puzzle_selector{
@@ -78,7 +77,6 @@ th, td{
 	text-align: center;
 	vertical-align: middle;
 	line-height: 2em;
-	margin-top: 10px;
 	margin-left: 5px;
 	float: left;
 }

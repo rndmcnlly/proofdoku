@@ -21,10 +21,12 @@ var phases = {
 	"victory": new Phase(victoryUpdate, function(){})
 };
 var currentPhase = phases.start;
+
 var score = 0;
 var cellPar = 0;
 var totalScore = 0;
 var totalPar = 0;
+
 var inferences_code;
 var hints_code;
 
@@ -80,8 +82,6 @@ function solvePuzzle(puzzle, callback){
 		var s_puzzle=[];
 		var results = JSON.parse(msg);
 		
-		console.log(JSON.stringify(results));
-		
 		var facts = results["Call"][0]["Witnesses"][0]["Value"];
 		for(var i in facts){
 			// Assumption: string looks like "fill(R,C,V)" with single digit numbers
@@ -90,8 +90,11 @@ function solvePuzzle(puzzle, callback){
 			var value = parseInt(facts[i].substring(9,10));
 			s_puzzle[(row-1)*9+(col-1)] = value;
 		}
-		console.log(s_puzzle);
+
+		//console.log(s_puzzle);
 		callback(s_puzzle);
+
+
 	});
 	
 }
@@ -110,6 +113,10 @@ function computeHints(board, callback){
 		}
 		
 		var results = JSON.parse(msg);
+		var cost = results["Models"]["Costs"][0];
+		cellPar = cost;
+		console.log(cost)
+		console.log(results);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
 			var witness = witnesses[i];
@@ -317,6 +324,7 @@ function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
+
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -331,6 +339,7 @@ function tacticsClick(t){
 		score = 0;
 		callPar = 0;
 		currentPhase = phases.strategy;
+
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -343,6 +352,7 @@ function tacticsClick(t){
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
 	  		score--;
+
 	  		ga('send', {
 				hitType: 'event',
 				eventCategory: 'Evidence',
@@ -351,6 +361,7 @@ function tacticsClick(t){
 	  	}else{
 	  		t.addClass("evidence");
 	  		score++;
+
 	  		ga('send', {
 				hitType: 'event',
 				eventCategory: 'Evidence',
@@ -389,6 +400,7 @@ function strategyUpdate(){
 	var i = 0;
 	var won = true;
 	score = 0;
+	cellPar = 0;
 	$(".cell").each(function(){
 		var t = $(this);
 		t.text(solved_puzzle[i]);
@@ -430,7 +442,9 @@ function tacticsUpdate(){
 		i++;
 	});
 	//update score
+	console.log("par: "+ cellPar);
 	$(".evidenceScore").text("evidence: " + score);
+	$(".parScore").text("evidence: " + cellPar);
 }
 
 //Victory update
