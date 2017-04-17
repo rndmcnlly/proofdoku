@@ -93,8 +93,18 @@ th, td{
     
 }
 .hint{
-	color:red;
+	background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);
+	background-size: 600% 600%;
+
+	animation: AnimationName 5s ease infinite;
 }
+@keyframes AnimationName { 
+    0%{background-position:0% 0%}
+    50%{background-position:100% 100%}
+    100%{background-position:0% 0%}
+}
+
+
 .cell:hover{
 	color: white;
 	font-weight: bolder;
