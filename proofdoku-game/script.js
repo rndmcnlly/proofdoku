@@ -278,6 +278,7 @@ function onLockin(){
 		currentPhase = phases.strategy;
 		$(".conclusion").addClass("known").removeClass("conclusion");
 		$(".lockin_button").hide("slow");
+		proven = false;
 		currentPhase.update();
 		ga('send', {
 			hitType: 'event',
@@ -342,6 +343,7 @@ function tacticsClick(t){
 	//remove conclusion and go back to strat phase
 	if(t.hasClass("conclusion")){
 		t.removeClass("conclusion");
+		$(".lockin_button").hide("slow");
 		score = 0;
 		callPar = 0;
 		currentPhase = phases.strategy;
