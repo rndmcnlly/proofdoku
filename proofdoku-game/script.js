@@ -213,6 +213,7 @@ function recomputeInferences() {
 			}
 		});
 
+		//set cell ambiguity
 		$(".cell").each(function () {
 			var cell = $(this);
 			cell.attr("data-ambiguity", inf_board[cell.attr("data-index")].length);
@@ -288,7 +289,7 @@ function onLockin(){
 			hitType: 'event',
 			eventCategory: 'Conclusion',
 			eventAction: 'prove'
-		});	
+		});
 	}
 
 }
@@ -296,15 +297,15 @@ function onLockin(){
 function onCellClick(){
 	var row;
 	var col;
-	var t = $(this); //t is the clicked cell
+	var cell = $(this); //t is the clicked cell
 	
 	//get row and col number
-	row = t.attr("data-row");
-	col = t.attr("data-col");
+	row = cell.attr("data-row");
+	col = cell.attr("data-col");
 	
 	console.log("phase: "+currentPhase+" cell: ("+row+", "+col+")");
 	if(!$("#t").hasClass("inferencesInvalid")){
-		currentPhase.click(t);
+		currentPhase.click(cell);
 		currentPhase.update();
 	}
 }
@@ -408,6 +409,9 @@ function puzzleSelectUpdate(){
 //Strategy update
 function strategyUpdate(){
 	recomputeHints();
+
+	$("#t").removeClass()
+	$("#t").addClass("strategy")
 	$(".description").text("Select a conclusion cell to prove.")
 	var i = 0;
 	var won = true;
@@ -443,6 +447,8 @@ function strategyUpdate(){
 
 //Tactics update
 function tacticsUpdate(){
+	$("#t").removeClass()
+	$("#t").addClass("tactics")
 	var i = 0;
 	$(".description").text("Select evidence to prove conclusion.")
 	$(".cell").each(function(){
