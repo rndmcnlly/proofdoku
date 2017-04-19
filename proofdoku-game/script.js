@@ -31,11 +31,13 @@ var proven = false;
 var inferences_code;
 var hints_code;
 
-var puzzles = {
+/*var puzzles = {
 	"easy": [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1,6,0,0,0, 4,0,0,7,0,0,1,6,0, 3,0,0,0,0,0,0,5,8, 9,0,3,0,0,1,8,0,6, 0,2,1,0,9,0,0,4,0, 0,0,4,2,8,3,0,0,0],
 	"hard": [0,6,0,0,0,0,0,3,2, 8,0,9,0,0,0,0,7,5, 0,0,0,6,0,0,8,0,0, 0,3,0,2,0,0,0,0,0, 4,0,6,0,1,0,0,0,0, 0,1,0,4,0,7,0,0,0, 2,0,3,0,7,0,0,5,8, 0,0,0,3,0,0,0,0,0, 7,0,0,0,0,0,0,9,0]
 }	
-puzzle = puzzles.easy;
+puzzle = puzzles.easy;*/
+
+var puzzle = puzzles.easy[0];
 
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
@@ -139,7 +141,7 @@ function recomputeHints() {
 		console.log(hints);
 		var i = 0;
 		$(".cell").each(function(){
-			if(hints[i]==1){
+			if(hints[i]==1 && currentPhase != phases.tactics){
 				$(this).addClass("hint");
 			}else{
 				$(this).removeClass("hint");
@@ -285,11 +287,7 @@ function onLockin(){
 		$(".lockin_button").hide("slow");
 		proven = false;
 		currentPhase.update();
-		ga('send', {
-			hitType: 'event',
-			eventCategory: 'Conclusion',
-			eventAction: 'prove'
-		});
+		ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
 	}
 
 }
@@ -311,7 +309,7 @@ function onCellClick(){
 }
 
 function onSelect(){
-	if(currentPhase == phases.start){
+	/*if(currentPhase == phases.start){
 		if(puzzle == puzzles.easy){
 			puzzle = puzzles.hard;
 			$(".puzzle_selector").text("hard");
@@ -329,14 +327,15 @@ function onSelect(){
 			}
 			i++;
 		})
-	}
+	}*/
+	document.getElementById("dropdown").classList.toggle("show");
 }
 
 function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
-
+		recomputeInferences();
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -352,6 +351,7 @@ function tacticsClick(t){
 		score = 0;
 		callPar = 0;
 		currentPhase = phases.strategy;
+		currentPhase.update();
 
 		ga('send', {
 			hitType: 'event',
@@ -412,7 +412,7 @@ function strategyUpdate(){
 
 	$("#t").removeClass()
 	$("#t").addClass("strategy")
-	$(".description").text("Select a conclusion cell to prove.")
+	$(".description").text("Select a conclusion cell to prove.");
 	var i = 0;
 	var won = true;
 	score = 0;
