@@ -112,6 +112,16 @@ th, td{
 .inferred {
 	background-color: #0c343d;
 }
+.cell[data-ambiguity="9"] { background-color: #3c78d8 }
+.cell[data-ambiguity="8"] { background-color: #1155cc }
+.cell[data-ambiguity="7"] { background-color: #1c4587 }
+.cell[data-ambiguity="6"] { background-color: #0cc }
+.cell[data-ambiguity="5"] { background-color: #0bb }
+.cell[data-ambiguity="4"] { background-color: #0aa }
+.cell[data-ambiguity="3"] { background-color: #088 }
+.cell[data-ambiguity="2"] { background-color: #044 }
+.cell[data-ambiguity="1"] { background-color: #000 }
+
 .known{
 	color: white;
 	/*background-color: #3c78d8;*/

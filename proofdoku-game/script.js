@@ -116,7 +116,6 @@ function computeHints(board, callback){
 		var results = JSON.parse(msg);
 		var cost = results["Models"]["Costs"][0];
 		cellPar = cost;
-		console.log(cost)
 		console.log(results);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
@@ -156,7 +155,7 @@ function computeInferences(evidence_set, conclusion, callback){
 	var inf_board = [];
 	//run clingo solver+clues
 	var program = inferences_code + clue_str;
-	var options =  "--outf=2 --project --enum-mode=cautious 0 --quiet=1";
+	var options =  "--outf=2 --project --enum-mode=brave 0 --quiet=1";
 	//after solver is finished
 	clingo(program, options).then(function(msg){
 		
@@ -194,7 +193,7 @@ function recomputeInferences() {
 	computeInferences(evidence_set, conclusion, function(inf_board) {
 		
 		//check if conclusion cell has 1 possibility
-		var ind = parseInt(conclusion.attr("index"));
+		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
 			console.log("PROVED");
 			proven = true;
@@ -207,11 +206,16 @@ function recomputeInferences() {
 		// mark all cells with 1 possibility as inferred
 		$(".cell").each(function () {
 			var cell = $(this);
-			if(inf_board[cell.attr("index")].length == 1) {
+			if(inf_board[cell.attr("data-index")].length == 1) {
 				cell.addClass("inferred");
 			}else{
 				cell.removeClass("inferred");
 			}
+		});
+
+		$(".cell").each(function () {
+			var cell = $(this);
+			cell.attr("data-ambiguity", inf_board[cell.attr("data-index")].length);
 		});
 		
 		$("#t").removeClass("inferencesInvalid");
@@ -235,10 +239,10 @@ function init(){
      			td.addClass("right_border");
      		}
      		
-     		//set  row/col/index values
+     		//set  row/col/data-index values
 			td.attr("data-row", i+1);	
 			td.attr("data-col", j+1);
-			td.attr("index", i*9+j);
+			td.attr("data-index", i*9+j);
 			
 			if(puzzle[i*9+j]!=0){
 				td.text(puzzle[i*9+j]);
