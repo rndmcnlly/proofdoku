@@ -15,11 +15,11 @@ function Phase(updateFunc, clickFunc){
 
 var phases = {
 	"start": new Phase(startUpdate, function(){}),
-	"select_puzzle": new Phase(puzzleSelectUpdate, function(){}),
 	"strategy": new Phase(strategyUpdate, strategyClick),
 	"tactics": new Phase(tacticsUpdate, tacticsClick),
 	"victory": new Phase(victoryUpdate, function(){})
 };
+
 var currentPhase = phases.start;
 
 var score = 0;
@@ -42,16 +42,16 @@ var puzzle = puzzles.easy[0];
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
 
-//change onMessage handler for getHints
-//or make a second one
+var all_evidence = []
 
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
 	hints_code = $("#hints").text(); //get hints clingo code
 	
 	init();	//generate the table and fill
-	currentPhase.update();
-	$(".start_button").click(onStart);
+	$(".cell").each(currentPhase.update);
+
+	$(".start_button").click(onStartClick);
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
 	$(".puzzle_selector").click(onSelect);
@@ -255,27 +255,28 @@ function init(){
 		}
     table.append(tr);	//append the rows
 	}
-	
 	table.attr("id", "t"); //assign table id "t"
-	
+
 	$(".center").append(table);	//append table
 	$(".lockin_button").hide(); //initial hide lockin button
 	$(".sk-cube-grid").hide();
+
+	$(".description").text("Welcome to proofdoku. Press start to begin.")
 }
 
 //--ON CLICK FUNCTIONS-------------------
-function onStart(){
+function onStartClick(){
 	currentPhase = phases.strategy;
+
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
 		currentPhase.update();
 	});
+
+	$(".evidenceScore").text("evidence: " + score);
 	$(".ultimate_wrapper").hide("slow");
-	ga('send', {
-		hitType: 'event',
-		eventCategory: 'Game',
-		eventAction: 'start'
-	});
+
+	ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
 
 function onLockin(){
@@ -302,10 +303,12 @@ function onCellClick(){
 	col = cell.attr("data-col");
 	
 	console.log("phase: "+currentPhase+" cell: ("+row+", "+col+")");
+
 	if(!$("#t").hasClass("inferencesInvalid")){
 		currentPhase.click(cell);
 		currentPhase.update();
 	}
+	//recomputeInferences()
 }
 
 function onSelect(){
@@ -388,22 +391,10 @@ function tacticsClick(t){
 //--PHASE UPDATE FUNCTIONS-------------------
 //Start update
 function startUpdate(){
-	$(".description").text("Welcome to proofdoku. Press start to begin.")
-	var i = 0;
-	$(".cell").each(function(){
-		var t= $(this);
-		if(puzzle[i] != 0){
-			t.addClass("known");
-		}
-		i++;
-	});
-	//update score
-	$(".evidenceScore").text("evidence: " + score);
-}
-
-//Puzzle-Select update
-function puzzleSelectUpdate(){
-
+	var ind = parseInt($(this).attr("data-index"));
+	if(puzzle[ind] != 0){
+		$(this).addClass("known");
+	}
 }
 
 //Strategy update
@@ -449,7 +440,7 @@ function strategyUpdate(){
 function tacticsUpdate(){
 	$("#t").removeClass()
 	$("#t").addClass("tactics")
-	var i = 0;
+	//var i = 0;
 	$(".description").text("Select evidence to prove conclusion.")
 	$(".cell").each(function(){
 		var t = $(this);
@@ -457,9 +448,9 @@ function tacticsUpdate(){
 			t.text("");
 		}
 		t.removeClass("hint")
-		i++;
+		//i++;
 	});
-	console.log("showing button")
+
 	$(".lockin_button").text("argument invalid");
 	$(".lockin_button").show("slow");
 	//update score

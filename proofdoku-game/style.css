@@ -97,11 +97,11 @@ th, td{
 }
 
 
-.cell:hover{
+.strategy .cell:hover{
 	color: white;
 	font-weight: bolder;
 }
-.conclusion{
+.tactics .conclusion{
 	border: thick solid white;
 	color: white;
 }
