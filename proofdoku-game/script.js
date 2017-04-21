@@ -340,6 +340,7 @@ function onSelect(){
 	//puzzle = puzzles[difficulty][clickedPuzzle].attr("index")];
 	console.log(puzzles[difficulty][clickedPuzzle.attr("index")]);
 	puzzle = puzzles[difficulty][clickedPuzzle.attr("index")]
+	$("#puzzle_name").text(clickedPuzzle.text());
 	var i = 0;
 	$(".cell").each(function(){
 		$(this).text("");

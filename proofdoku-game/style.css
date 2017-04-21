@@ -272,7 +272,7 @@ th, td{
   left: -4px;
 }
 .puzzle_list {
-	padding-left: 110px;
+	padding-left: 115px;
 }
 .puzzle_selector {
   height: 2em;
@@ -312,7 +312,7 @@ th, td{
 }
 .puzzle_button {
   height: 2em;
-  width: 5em;
+  width: 7em;
   text-align: center;
   line-height: 2em;
   margin-left: 5px;
