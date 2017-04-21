@@ -31,12 +31,6 @@ var proven = false;
 var inferences_code;
 var hints_code;
 
-/*var puzzles = {
-	"easy": [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1,6,0,0,0, 4,0,0,7,0,0,1,6,0, 3,0,0,0,0,0,0,5,8, 9,0,3,0,0,1,8,0,6, 0,2,1,0,9,0,0,4,0, 0,0,4,2,8,3,0,0,0],
-	"hard": [0,6,0,0,0,0,0,3,2, 8,0,9,0,0,0,0,7,5, 0,0,0,6,0,0,8,0,0, 0,3,0,2,0,0,0,0,0, 4,0,6,0,1,0,0,0,0, 0,1,0,4,0,7,0,0,0, 2,0,3,0,7,0,0,5,8, 0,0,0,3,0,0,0,0,0, 7,0,0,0,0,0,0,9,0]
-}	
-puzzle = puzzles.easy;*/
-
 var puzzle = puzzles.easy[0];
 
 //this should begin empty and be filled by solvePuzzle	   
@@ -47,13 +41,14 @@ var all_evidence = []
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
 	hints_code = $("#hints").text(); //get hints clingo code
-	
+	loadPuzzles();
 	init();	//generate the table and fill
 	$(".cell").each(currentPhase.update);
 
 	$(".start_button").click(onStartClick);
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
+	$(".puzzle_button").click(onPuzzleButton);
 	$(".puzzle_selector").click(onSelect);
 });
 
@@ -311,7 +306,7 @@ function onCellClick(){
 	//recomputeInferences()
 }
 
-function onSelect(){
+function onPuzzleButton(){
 	/*if(currentPhase == phases.start){
 		if(puzzle == puzzles.easy){
 			puzzle = puzzles.hard;
@@ -331,7 +326,30 @@ function onSelect(){
 			i++;
 		})
 	}*/
-	document.getElementById("dropdown").classList.toggle("show");
+	//document.getElementById("dropdown").classList.toggle("show");
+	if($(".puzzle_list").is(":visible")){
+		$(".puzzle_list").hide();
+	}else{
+		$(".puzzle_list").show();
+	}
+}
+
+function onSelect(){
+	var clickedPuzzle = $(this);
+	var difficulty = clickedPuzzle.attr("id");
+	//puzzle = puzzles[difficulty][clickedPuzzle].attr("index")];
+	console.log(puzzles[difficulty][clickedPuzzle.attr("index")]);
+	puzzle = puzzles[difficulty][clickedPuzzle.attr("index")]
+	var i = 0;
+	$(".cell").each(function(){
+		$(this).text("");
+		$(this).removeClass("known");
+		if(puzzle[i]>0){
+			$(this).text(puzzle[i]);
+			$(this).addClass("known");
+		}
+		i++;
+	});
 }
 
 function strategyClick(t){
