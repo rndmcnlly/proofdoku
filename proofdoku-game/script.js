@@ -365,12 +365,12 @@ function strategyClick(t){
 }
 function tacticsClick(t){
 	//remove conclusion and go back to strat phase
+	score = 0;
 	if(t.hasClass("conclusion")){
 		t.removeClass("conclusion");
 		$(".lockin_button").hide("slow");
-		all_evidence[parseInt(t.attr("data-index"))] = buildBoardRepresentation("evidence")
 		console.log(all_evidence[parseInt(t.attr("data-index"))])
-		score = 0;
+		
 		callPar = 0;
 		currentPhase = phases.strategy;
 		currentPhase.update();
@@ -387,7 +387,7 @@ function tacticsClick(t){
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
-	  		score--;
+	  		//score--;
 
 	  		ga('send', {
 				hitType: 'event',
@@ -396,7 +396,7 @@ function tacticsClick(t){
 			});
 	  	}else{
 	  		t.addClass("evidence");
-	  		score++;
+	  		//score++;
 
 	  		ga('send', {
 				hitType: 'event',
@@ -404,7 +404,7 @@ function tacticsClick(t){
 				eventAction: 'add'
 			});
 		}
-		
+		all_evidence[parseInt($(".conclusion").attr("data-index"))] = buildBoardRepresentation("evidence")	
 	}
 }
 
@@ -459,16 +459,10 @@ function strategyUpdate(){
 function tacticsUpdate(){
 	$("#t").removeClass()
 	$("#t").addClass("tactics")
-	//var i = 0;
+
 	$(".description").text("Select evidence to prove conclusion.");
 	var index = parseInt($(".conclusion").attr("data-index"));
-	
-		// console.log("old arg found");
-		// $(".cell").each(function(){
-			
-				
-		// 	}
-		// })
+	//score = 0;
 	$(".cell").each(function(){
 		var t = $(this);
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
@@ -477,10 +471,11 @@ function tacticsUpdate(){
 		if(all_evidence[index] != null){
 			if(all_evidence[index][parseInt($(this).attr("data-index"))] != 0){
 				$(this).addClass("evidence");
+				score++;
 			}
 		}
 		t.removeClass("hint")
-		//i++;
+
 	});
 	recomputeInferences();
 	$(".lockin_button").text("argument invalid");
