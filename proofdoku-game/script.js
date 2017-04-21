@@ -133,7 +133,7 @@ function recomputeHints() {
 	$("#t").addClass("hintsInvalid");
 	
 	computeHints(board, function(hints) {
-		console.log(hints);
+		//console.log(hints);
 		var i = 0;
 		$(".cell").each(function(){
 			if(hints[i]==1 && currentPhase != phases.tactics){
@@ -178,14 +178,14 @@ function computeInferences(evidence_set, conclusion, callback){
 	});
 }
 
-function recomputeInferences() {
-	var evidence_set = buildBoardRepresentation("evidence"); //array of all evidence selected
-	
+function recomputeInferences() {	
 	$("#t").addClass("inferencesInvalid");
 	$(".sk-cube-grid").show();
 
 	var conclusion = $(".conclusion").first();
-	
+
+	var evidence_set = buildBoardRepresentation("evidence")
+
 	//we call computeInferences
 	computeInferences(evidence_set, conclusion, function(inf_board) {
 		
@@ -193,7 +193,7 @@ function recomputeInferences() {
 		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
 			console.log("PROVED");
-			proven = true;
+			proven = true; 
 			//$(".lockin_button").show("slow");
 			$(".lockin_button").text("prove");
 		}else{
@@ -201,14 +201,14 @@ function recomputeInferences() {
 		}
 		
 		// mark all cells with 1 possibility as inferred
-		$(".cell").each(function () {
-			var cell = $(this);
-			if(inf_board[cell.attr("data-index")].length == 1) {
-				cell.addClass("inferred");
-			}else{
-				cell.removeClass("inferred");
-			}
-		});
+		// $(".cell").each(function () {
+		// 	var cell = $(this);
+		// 	if(inf_board[cell.attr("data-index")].length == 1) {
+		// 		cell.addClass("inferred");
+		// 	}else{
+		// 		cell.removeClass("inferred");
+		// 	}
+		// });
 
 		//set cell ambiguity
 		$(".cell").each(function () {
@@ -356,7 +356,6 @@ function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
-		recomputeInferences();
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -369,10 +368,13 @@ function tacticsClick(t){
 	if(t.hasClass("conclusion")){
 		t.removeClass("conclusion");
 		$(".lockin_button").hide("slow");
+		all_evidence[parseInt(t.attr("data-index"))] = buildBoardRepresentation("evidence")
+		console.log(all_evidence[parseInt(t.attr("data-index"))])
 		score = 0;
 		callPar = 0;
 		currentPhase = phases.strategy;
 		currentPhase.update();
+
 
 		ga('send', {
 			hitType: 'event',
@@ -402,7 +404,7 @@ function tacticsClick(t){
 				eventAction: 'add'
 			});
 		}
-		recomputeInferences();
+		
 	}
 }
 
@@ -435,7 +437,6 @@ function strategyUpdate(){
 		}
 
 		t.removeClass("evidence");
-		t.removeClass("inferred");
 		i++;
 	});
 
@@ -459,16 +460,29 @@ function tacticsUpdate(){
 	$("#t").removeClass()
 	$("#t").addClass("tactics")
 	//var i = 0;
-	$(".description").text("Select evidence to prove conclusion.")
+	$(".description").text("Select evidence to prove conclusion.");
+	var index = parseInt($(".conclusion").attr("data-index"));
+	
+		// console.log("old arg found");
+		// $(".cell").each(function(){
+			
+				
+		// 	}
+		// })
 	$(".cell").each(function(){
 		var t = $(this);
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
 			t.text("");
 		}
+		if(all_evidence[index] != null){
+			if(all_evidence[index][parseInt($(this).attr("data-index"))] != 0){
+				$(this).addClass("evidence");
+			}
+		}
 		t.removeClass("hint")
 		//i++;
 	});
-
+	recomputeInferences();
 	$(".lockin_button").text("argument invalid");
 	$(".lockin_button").show("slow");
 	//update score
