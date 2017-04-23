@@ -27,7 +27,6 @@ var cellPar = 0;
 var totalScore = 0;
 var totalPar = 0;
 
-var proven = false;
 var inferences_code;
 var hints_code;
 
@@ -193,7 +192,7 @@ function recomputeInferences() {
 		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
 			console.log("PROVED");
-			proven = true; 
+			conclusion.addClass("proven")
 			//$(".lockin_button").show("slow");
 			$(".lockin_button").text("prove");
 		}else{
@@ -368,6 +367,14 @@ function tacticsClick(t){
 	//remove conclusion and go back to strat phase
 	score = 0;
 	if(t.hasClass("conclusion")){
+
+		if(t.hasClass("proven")){
+			totalScore += score;;
+			t.removeClass("proven")
+			t.addClass("known")
+			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
+		}
+
 		t.removeClass("conclusion");
 		$(".lockin_button").hide("slow");
 		console.log(all_evidence[parseInt(t.attr("data-index"))])
@@ -385,6 +392,7 @@ function tacticsClick(t){
 	}
 	
 	if(t.hasClass("known")){
+		console.log("known clicked")
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
