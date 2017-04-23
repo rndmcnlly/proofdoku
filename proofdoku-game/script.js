@@ -8,16 +8,17 @@
 
 
 //Object for encapsulating game phases
-function Phase(updateFunc, clickFunc){
+function Phase(updateFunc, clickFunc, n){
 	this.update = updateFunc;
 	this.click = clickFunc;
+	this.name = n;
 }
 
 var phases = {
-	"start": new Phase(startUpdate, function(){}),
-	"strategy": new Phase(strategyUpdate, strategyClick),
-	"tactics": new Phase(tacticsUpdate, tacticsClick),
-	"victory": new Phase(victoryUpdate, function(){})
+	"start": new Phase(startUpdate, function(){}, "start"),
+	"strategy": new Phase(strategyUpdate, strategyClick, "strategy"),
+	"tactics": new Phase(tacticsUpdate, tacticsClick, "tactics"),
+	"victory": new Phase(victoryUpdate, function(){}, "victory")
 };
 
 var currentPhase = phases.start;
@@ -64,13 +65,12 @@ function clingo(program, args) {
 	  contentType: 'text/gringo',
 	  dataType: 'text'
 	});
-
 }
+
 //takes in puzzle array where known cells have their values and unknown cells are 0.
 //will return fully solved puzzle.
 function solvePuzzle(puzzle, callback){
 	var clue_str = convertPuzzleToFacts(puzzle, "clue");
-	console.log("running");
 	var program = inferences_code + clue_str;
 	var options =  "--outf=2 --stats=2 2";
 	//when solver is finished
@@ -90,10 +90,7 @@ function solvePuzzle(puzzle, callback){
 
 		//console.log(s_puzzle);
 		callback(s_puzzle);
-
-
 	});
-	
 }
 
 function computeHints(board, callback){
@@ -143,6 +140,7 @@ function recomputeHints() {
 			i++;
 		});
 		$("#t").removeClass("hintsInvalid");
+		console.log("computed hints")
 	});
 }
 
@@ -161,7 +159,7 @@ function computeInferences(evidence_set, conclusion, callback){
 		for(var i=0; i<81; i++){
 			inf_board[i] = new Array();
 		}
-		console.log("infering");
+		
 		//fill an array of arrays with all the possibilities
 		var witnesses = results["Call"][0]["Witnesses"];
 		var witness = witnesses[witnesses.length-1]["Value"];
@@ -172,8 +170,8 @@ function computeInferences(evidence_set, conclusion, callback){
 			var value = parseInt(witness[i].substring(9,10));
 			inf_board[(row-1)*9+(col-1)].push(value);
 		}
-		
 		callback(inf_board);
+
 	});
 }
 
@@ -191,23 +189,11 @@ function recomputeInferences() {
 		//check if conclusion cell has 1 possibility
 		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
-			console.log("PROVED");
+			console.log("*PROVED*");
 			conclusion.addClass("proven")
-			//$(".lockin_button").show("slow");
-			$(".lockin_button").text("prove");
 		}else{
-			$(".lockin_button").text("argument invalid");
+			conclusion.removeClass("proven")
 		}
-		
-		// mark all cells with 1 possibility as inferred
-		// $(".cell").each(function () {
-		// 	var cell = $(this);
-		// 	if(inf_board[cell.attr("data-index")].length == 1) {
-		// 		cell.addClass("inferred");
-		// 	}else{
-		// 		cell.removeClass("inferred");
-		// 	}
-		// });
 
 		//set cell ambiguity
 		$(".cell").each(function () {
@@ -217,6 +203,7 @@ function recomputeInferences() {
 		
 		$("#t").removeClass("inferencesInvalid");
 		$(".sk-cube-grid").hide();
+		console.log("computed inferences")
 	});
 }
 
@@ -264,6 +251,7 @@ function onStartClick(){
 
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
+		console.log("puzzle solved")
 		currentPhase.update();
 	});
 
@@ -274,17 +262,6 @@ function onStartClick(){
 }
 
 function onLockin(){
-	if(proven){
-		totalScore += score;
-		score = 0;
-		currentPhase = phases.strategy;
-		$(".conclusion").addClass("known").removeClass("conclusion");
-		$(".lockin_button").hide("slow");
-		proven = false;
-		currentPhase.update();
-		ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
-	}
-
 }
 
 function onCellClick(){
@@ -296,7 +273,7 @@ function onCellClick(){
 	row = cell.attr("data-row");
 	col = cell.attr("data-col");
 	
-	console.log("phase: "+currentPhase+" cell: ("+row+", "+col+")");
+	console.log("phase: "+currentPhase.name+ "\n"+ cell.attr('class')+ " : ("+row+", "+col+")");
 
 	if(!$("#t").hasClass("inferencesInvalid")){
 		currentPhase.click(cell);
@@ -336,9 +313,10 @@ function onPuzzleButton(){
 function onSelect(){
 	var clickedPuzzle = $(this);
 	var difficulty = clickedPuzzle.attr("id");
-	//puzzle = puzzles[difficulty][clickedPuzzle].attr("index")];
+
 	console.log(puzzles[difficulty][clickedPuzzle.attr("index")]);
 	puzzle = puzzles[difficulty][clickedPuzzle.attr("index")]
+
 	$("#puzzle_name").text(clickedPuzzle.text());
 	var i = 0;
 	$(".cell").each(function(){
@@ -369,30 +347,23 @@ function tacticsClick(t){
 	if(t.hasClass("conclusion")){
 
 		if(t.hasClass("proven")){
-			totalScore += score;;
+			totalScore += score;
 			t.removeClass("proven")
 			t.addClass("known")
 			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
+		}else{
+			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
 		}
 
+		callPar = 0;
 		t.removeClass("conclusion");
 		$(".lockin_button").hide("slow");
 		console.log(all_evidence[parseInt(t.attr("data-index"))])
 		
-		callPar = 0;
 		currentPhase = phases.strategy;
-		currentPhase.update();
-
-
-		ga('send', {
-			hitType: 'event',
-			eventCategory: 'Conclusion',
-			eventAction: 'unselect'
-		});
 	}
 	
 	if(t.hasClass("known")){
-		console.log("known clicked")
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
@@ -490,7 +461,6 @@ function tacticsUpdate(){
 	$(".lockin_button").text("argument invalid");
 	$(".lockin_button").show("slow");
 	//update score
-	console.log("par: "+ cellPar);
 	$(".evidenceScore").text("evidence: " + score);
 	$(".parScore").text("par " + cellPar);
 }
