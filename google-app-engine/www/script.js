@@ -312,10 +312,8 @@ function onPuzzleButton(){
 
 function onSelect(){
 	var clickedPuzzle = $(this);
-	var difficulty = clickedPuzzle.attr("id");
-
-	console.log(puzzles[difficulty][clickedPuzzle.attr("index")]);
-	puzzle = puzzles[difficulty][clickedPuzzle.attr("index")]
+	puzzle = clickedPuzzle.data("puzzle");
+	console.log(puzzle);
 
 	$("#puzzle_name").text(clickedPuzzle.text());
 	var i = 0;
