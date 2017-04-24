@@ -68,10 +68,13 @@ th, td{
     text-align: center;
     font-family: consolas;
     font-size: 120%;
-    color: black;
+    color: transparent;
     /*color: #c9daf8;
     /*background-color: #6d9eeb;*/
     
+}
+.strategy .cell:not(.known):hover {
+  background-color: gray !important;
 }
 .hint{
 	background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);
@@ -84,18 +87,21 @@ th, td{
     50%{background-position:100% 100%}
     100%{background-position:0% 0%}
 }
-
-
-.strategy .cell:hover{
-	color: white;
-	font-weight: bolder;
+.hint:hover {
+  background: linear-gradient(333deg, gray, #94afdb, gray);
+  background-size: 600% 600%;
+  animation: AnimationName 5s ease infinite;
 }
+
 .tactics .conclusion{
 	border: thick solid white;
-	color: white;
+	color: black;
 }
 .tactics .proven{
-  background-color: red !important
+  background: linear-gradient(333deg, #94afdb, #AA8808, #94afdb);
+  background-size: 600% 600%;
+
+  animation: AnimationName 1.5s ease infinite;
 }
 
 .tactics .evidence{
@@ -120,6 +126,9 @@ th, td{
 	color: white;
 	/*background-color: #3c78d8;*/
 	font-weight: bolder;
+}
+.tactics .known:hover {
+  background-color: gray;
 }
 .right_border{
 	border-right: 3px solid white;
