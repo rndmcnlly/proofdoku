@@ -93,6 +93,36 @@ function solvePuzzle(puzzle, callback){
 	});
 }
 
+function computeBestSolution(board, conclusion_row, conclusion_col, callback){
+	var clues_str = convertPuzzleToFacts(board, "clue");
+	var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
+	var conclusion_str = ":- not conclusion("+conclusion_row+","+conclusion_col+").";
+
+	var program = hints_code + clues_str + fills_str + conclusion_str + "#show premise/2.";
+	var options = "--quiet=1 --outf=2";
+
+	clingo(program, options).then(function(msg){
+		var result = JSON.parse(msg);
+		console.log(result);
+
+		callback();
+
+	});
+
+}
+
+function recomputeBestSolution(){
+	var board = buildBoardRepresentation("known");
+	var row = $(".conclusion").attr("data-row");
+	var col = $(".conclusion").attr("data-col");
+
+	computeBestSolution(board, row, col, function(){
+
+		console.log("computed best solution")
+	});
+
+}
+
 function computeHints(board, callback){
 	var clues_str = convertPuzzleToFacts(board, "clue");
 	var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
@@ -332,6 +362,7 @@ function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
+		recomputeBestSolution();
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
