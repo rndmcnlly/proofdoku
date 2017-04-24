@@ -8,47 +8,47 @@
 
 
 //Object for encapsulating game phases
-function Phase(updateFunc, clickFunc){
+function Phase(updateFunc, clickFunc, n){
 	this.update = updateFunc;
 	this.click = clickFunc;
+	this.name = n;
 }
 
 var phases = {
-	"start": new Phase(startUpdate, function(){}),
-	"select_puzzle": new Phase(puzzleSelectUpdate, function(){}),
-	"strategy": new Phase(strategyUpdate, strategyClick),
-	"tactics": new Phase(tacticsUpdate, tacticsClick),
-	"victory": new Phase(victoryUpdate, function(){})
+	"start": new Phase(startUpdate, function(){}, "start"),
+	"strategy": new Phase(strategyUpdate, strategyClick, "strategy"),
+	"tactics": new Phase(tacticsUpdate, tacticsClick, "tactics"),
+	"victory": new Phase(victoryUpdate, function(){}, "victory")
 };
+
 var currentPhase = phases.start;
+
 var score = 0;
 var cellPar = 0;
 var totalScore = 0;
 var totalPar = 0;
+
 var inferences_code;
 var hints_code;
 
-var puzzles = {
-	"easy": [1,0,0,3,2,9,6,0,0, 0,8,9,1,6,0,0,7,0, 6,0,2,0,0,0,4,0,9, 0,7,8,0,1,6,0,0,0, 4,0,0,7,0,0,1,6,0, 3,0,0,0,0,0,0,5,8, 9,0,3,0,0,1,8,0,6, 0,2,1,0,9,0,0,4,0, 0,0,4,2,8,3,0,0,0],
-	"hard": [0,6,0,0,0,0,0,3,2, 8,0,9,0,0,0,0,7,5, 0,0,0,6,0,0,8,0,0, 0,3,0,2,0,0,0,0,0, 4,0,6,0,1,0,0,0,0, 0,1,0,4,0,7,0,0,0, 2,0,3,0,7,0,0,5,8, 0,0,0,3,0,0,0,0,0, 7,0,0,0,0,0,0,9,0]
-}	
-puzzle = puzzles.easy;
+var puzzle = puzzles.easy[0];
 
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
 
-//change onMessage handler for getHints
-//or make a second one
+var all_evidence = []
 
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
 	hints_code = $("#hints").text(); //get hints clingo code
-	
+	loadPuzzles();
 	init();	//generate the table and fill
-	currentPhase.update();
-	$(".start_button").click(onStart);
+	$(".cell").each(currentPhase.update);
+
+	$(".start_button").click(onStartClick);
 	$(".cell").click(onCellClick);
 	$(".lockin_button").click(onLockin);
+	$(".puzzle_button").click(onPuzzleButton);
 	$(".puzzle_selector").click(onSelect);
 });
 
@@ -65,13 +65,12 @@ function clingo(program, args) {
 	  contentType: 'text/gringo',
 	  dataType: 'text'
 	});
-
 }
+
 //takes in puzzle array where known cells have their values and unknown cells are 0.
 //will return fully solved puzzle.
 function solvePuzzle(puzzle, callback){
 	var clue_str = convertPuzzleToFacts(puzzle, "clue");
-	console.log("running");
 	var program = inferences_code + clue_str;
 	var options =  "--outf=2 --stats=2 2";
 	//when solver is finished
@@ -79,8 +78,6 @@ function solvePuzzle(puzzle, callback){
 	clingo(program, options).then(function(msg){
 		var s_puzzle=[];
 		var results = JSON.parse(msg);
-		
-		console.log(JSON.stringify(results));
 		
 		var facts = results["Call"][0]["Witnesses"][0]["Value"];
 		for(var i in facts){
@@ -90,10 +87,10 @@ function solvePuzzle(puzzle, callback){
 			var value = parseInt(facts[i].substring(9,10));
 			s_puzzle[(row-1)*9+(col-1)] = value;
 		}
-		console.log(s_puzzle);
+
+		//console.log(s_puzzle);
 		callback(s_puzzle);
 	});
-	
 }
 
 function computeHints(board, callback){
@@ -110,6 +107,9 @@ function computeHints(board, callback){
 		}
 		
 		var results = JSON.parse(msg);
+		var cost = results["Models"]["Costs"][0];
+		cellPar = cost;
+		console.log(results);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
 			var witness = witnesses[i];
@@ -129,10 +129,10 @@ function recomputeHints() {
 	$("#t").addClass("hintsInvalid");
 	
 	computeHints(board, function(hints) {
-		console.log(hints);
+		//console.log(hints);
 		var i = 0;
 		$(".cell").each(function(){
-			if(hints[i]==1){
+			if(hints[i]==1 && currentPhase != phases.tactics){
 				$(this).addClass("hint");
 			}else{
 				$(this).removeClass("hint");
@@ -140,6 +140,7 @@ function recomputeHints() {
 			i++;
 		});
 		$("#t").removeClass("hintsInvalid");
+		console.log("computed hints")
 	});
 }
 
@@ -148,7 +149,7 @@ function computeInferences(evidence_set, conclusion, callback){
 	var inf_board = [];
 	//run clingo solver+clues
 	var program = inferences_code + clue_str;
-	var options =  "--outf=2 --project --enum-mode=cautious 0 --quiet=1";
+	var options =  "--outf=2 --project --enum-mode=brave 0 --quiet=1";
 	//after solver is finished
 	clingo(program, options).then(function(msg){
 		
@@ -158,7 +159,7 @@ function computeInferences(evidence_set, conclusion, callback){
 		for(var i=0; i<81; i++){
 			inf_board[i] = new Array();
 		}
-		console.log("infering");
+		
 		//fill an array of arrays with all the possibilities
 		var witnesses = results["Call"][0]["Witnesses"];
 		var witness = witnesses[witnesses.length-1]["Value"];
@@ -169,43 +170,40 @@ function computeInferences(evidence_set, conclusion, callback){
 			var value = parseInt(witness[i].substring(9,10));
 			inf_board[(row-1)*9+(col-1)].push(value);
 		}
-		
 		callback(inf_board);
+
 	});
 }
 
-function recomputeInferences() {
-	var evidence_set = buildBoardRepresentation("evidence"); //array of all evidence selected
-	
+function recomputeInferences() {	
 	$("#t").addClass("inferencesInvalid");
 	$(".sk-cube-grid").show();
 
 	var conclusion = $(".conclusion").first();
-	
+
+	var evidence_set = buildBoardRepresentation("evidence")
+
 	//we call computeInferences
 	computeInferences(evidence_set, conclusion, function(inf_board) {
 		
 		//check if conclusion cell has 1 possibility
-		var ind = parseInt(conclusion.attr("index"));
+		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
-			console.log("PROVED");
-			$(".lockin_button").show("slow");
+			console.log("*PROVED*");
+			conclusion.addClass("proven")
 		}else{
-			$(".lockin_button").hide("slow");
+			conclusion.removeClass("proven")
 		}
-		
-		// mark all cells with 1 possibility as inferred
+
+		//set cell ambiguity
 		$(".cell").each(function () {
 			var cell = $(this);
-			if(inf_board[cell.attr("index")].length == 1) {
-				cell.addClass("inferred");
-			}else{
-				cell.removeClass("inferred");
-			}
+			cell.attr("data-ambiguity", inf_board[cell.attr("data-index")].length);
 		});
 		
 		$("#t").removeClass("inferencesInvalid");
 		$(".sk-cube-grid").hide();
+		console.log("computed inferences")
 	});
 }
 
@@ -225,10 +223,10 @@ function init(){
      			td.addClass("right_border");
      		}
      		
-     		//set  row/col/index values
+     		//set  row/col/data-index values
 			td.attr("data-row", i+1);	
 			td.attr("data-col", j+1);
-			td.attr("index", i*9+j);
+			td.attr("data-index", i*9+j);
 			
 			if(puzzle[i*9+j]!=0){
 				td.text(puzzle[i*9+j]);
@@ -238,67 +236,60 @@ function init(){
 		}
     table.append(tr);	//append the rows
 	}
-	
 	table.attr("id", "t"); //assign table id "t"
-	
+
 	$(".center").append(table);	//append table
 	$(".lockin_button").hide(); //initial hide lockin button
 	$(".sk-cube-grid").hide();
+
+	$(".description").text("Welcome to proofdoku. Press start to begin.")
 }
 
 //--ON CLICK FUNCTIONS-------------------
-function onStart(){
+function onStartClick(){
 	currentPhase = phases.strategy;
+
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
+		console.log("puzzle solved")
 		currentPhase.update();
 	});
+
+	$(".evidenceScore").text("evidence: " + score);
 	$(".ultimate_wrapper").hide("slow");
-	ga('send', {
-		hitType: 'event',
-		eventCategory: 'Game',
-		eventAction: 'start'
-	});
+
+	ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
 
 function onLockin(){
-	totalScore += score;
-	score = 0;
-	currentPhase = phases.strategy;
-	$(".conclusion").addClass("known").removeClass("conclusion");
-	$(".lockin_button").hide("slow");
-	currentPhase.update();
-	ga('send', {
-		hitType: 'event',
-		eventCategory: 'Conclusion',
-		eventAction: 'prove'
-	});
 }
 
 function onCellClick(){
 	var row;
 	var col;
-	var t = $(this); //t is the clicked cell
+	var cell = $(this); //t is the clicked cell
 	
 	//get row and col number
-	row = t.attr("data-row");
-	col = t.attr("data-col");
+	row = cell.attr("data-row");
+	col = cell.attr("data-col");
 	
-	console.log("phase: "+currentPhase+" cell: ("+row+", "+col+")");
+	console.log("phase: "+currentPhase.name+ "\n"+ cell.attr('class')+ " : ("+row+", "+col+")");
+
 	if(!$("#t").hasClass("inferencesInvalid")){
-		currentPhase.click(t);
+		currentPhase.click(cell);
 		currentPhase.update();
 	}
+	//recomputeInferences()
 }
 
-function onSelect(){
-	if(currentPhase == phases.start){
+function onPuzzleButton(){
+	/*if(currentPhase == phases.start){
 		if(puzzle == puzzles.easy){
 			puzzle = puzzles.hard;
-			$(".current_puzzle").text("hard");
+			$(".puzzle_selector").text("hard");
 		}else{
 			puzzle = puzzles.easy;
-			$(".current_puzzle").text("easy");
+			$(".puzzle_selector").text("easy");
 		}
 		var i = 0;
 		$(".cell").each(function(){
@@ -310,7 +301,33 @@ function onSelect(){
 			}
 			i++;
 		})
+	}*/
+	//document.getElementById("dropdown").classList.toggle("show");
+	if($(".puzzle_list").is(":visible")){
+		$(".puzzle_list").hide();
+	}else{
+		$(".puzzle_list").show();
 	}
+}
+
+function onSelect(){
+	var clickedPuzzle = $(this);
+	var difficulty = clickedPuzzle.attr("id");
+
+	console.log(puzzles[difficulty][clickedPuzzle.attr("index")]);
+	puzzle = puzzles[difficulty][clickedPuzzle.attr("index")]
+
+	$("#puzzle_name").text(clickedPuzzle.text());
+	var i = 0;
+	$(".cell").each(function(){
+		$(this).text("");
+		$(this).removeClass("known");
+		if(puzzle[i]>0){
+			$(this).text(puzzle[i]);
+			$(this).addClass("known");
+		}
+		i++;
+	});
 }
 
 function strategyClick(t){
@@ -326,23 +343,32 @@ function strategyClick(t){
 }
 function tacticsClick(t){
 	//remove conclusion and go back to strat phase
+	score = 0;
 	if(t.hasClass("conclusion")){
-		t.removeClass("conclusion");
-		score = 0;
+
+		if(t.hasClass("proven")){
+			totalScore += score;
+			t.removeClass("proven")
+			t.addClass("known")
+			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
+		}else{
+			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
+		}
+
 		callPar = 0;
+		t.removeClass("conclusion");
+		$(".lockin_button").hide("slow");
+		console.log(all_evidence[parseInt(t.attr("data-index"))])
+		
 		currentPhase = phases.strategy;
-		ga('send', {
-			hitType: 'event',
-			eventCategory: 'Conclusion',
-			eventAction: 'unselect'
-		});
 	}
 	
 	if(t.hasClass("known")){
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
-	  		score--;
+	  		//score--;
+
 	  		ga('send', {
 				hitType: 'event',
 				eventCategory: 'Evidence',
@@ -350,45 +376,38 @@ function tacticsClick(t){
 			});
 	  	}else{
 	  		t.addClass("evidence");
-	  		score++;
+	  		//score++;
+
 	  		ga('send', {
 				hitType: 'event',
 				eventCategory: 'Evidence',
 				eventAction: 'add'
 			});
 		}
-		recomputeInferences();
+		all_evidence[parseInt($(".conclusion").attr("data-index"))] = buildBoardRepresentation("evidence")	
 	}
 }
 
 //--PHASE UPDATE FUNCTIONS-------------------
 //Start update
 function startUpdate(){
-	$(".description").text("Welcome to proofdoku. Press start to begin.")
-	var i = 0;
-	$(".cell").each(function(){
-		var t= $(this);
-		if(puzzle[i] != 0){
-			t.addClass("known");
-		}
-		i++;
-	});
-	//update score
-	$(".evidenceScore").text("evidence: " + score);
-}
-
-//Puzzle-Select update
-function puzzleSelectUpdate(){
-
+	var ind = parseInt($(this).attr("data-index"));
+	if(puzzle[ind] != 0){
+		$(this).addClass("known");
+	}
 }
 
 //Strategy update
 function strategyUpdate(){
 	recomputeHints();
-	$(".description").text("Select a conclusion cell to prove.")
+
+	$("#t").removeClass()
+	$("#t").addClass("strategy")
+	$(".description").text("Select a conclusion cell to prove.");
 	var i = 0;
 	var won = true;
 	score = 0;
+	cellPar = 0;
 	$(".cell").each(function(){
 		var t = $(this);
 		t.text(solved_puzzle[i]);
@@ -398,7 +417,6 @@ function strategyUpdate(){
 		}
 
 		t.removeClass("evidence");
-		t.removeClass("inferred");
 		i++;
 	});
 
@@ -419,18 +437,32 @@ function strategyUpdate(){
 
 //Tactics update
 function tacticsUpdate(){
-	var i = 0;
-	$(".description").text("Select evidence to prove conclusion.")
+	$("#t").removeClass()
+	$("#t").addClass("tactics")
+
+	$(".description").text("Select evidence to prove conclusion.");
+	var index = parseInt($(".conclusion").attr("data-index"));
+	//score = 0;
 	$(".cell").each(function(){
 		var t = $(this);
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
 			t.text("");
 		}
+		if(all_evidence[index] != null){
+			if(all_evidence[index][parseInt($(this).attr("data-index"))] != 0){
+				$(this).addClass("evidence");
+				score++;
+			}
+		}
 		t.removeClass("hint")
-		i++;
+
 	});
+	recomputeInferences();
+	$(".lockin_button").text("argument invalid");
+	$(".lockin_button").show("slow");
 	//update score
 	$(".evidenceScore").text("evidence: " + score);
+	$(".parScore").text("par " + cellPar);
 }
 
 //Victory update

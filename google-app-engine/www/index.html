@@ -2,6 +2,7 @@
 <html>
 	<head>
 		<script src="jquery-3.1.1.js"></script>
+		<script src="puzzle.js"></script>
 		<script src="script.js"></script>
 		<script type="text/asp-core-2" id="inferences">
 			num(1..9).
@@ -63,15 +64,23 @@
 			<h1>proofdoku</h1>
 			<p class="description">Welcome to proofdoku.</p>
 			<div class="ultimate_wrapper">
-				<div class= "start_button">start</div>
-				<div class="wrapper">
-					<div class="current_puzzle">easy</div>
-					<div class="puzzle_selector">>></div>
+				<div class="start_button">start</div>
+				<div class="puzzle_hvr">
+					<div tabindex="0" class="puzzle_button">difficulty</div>
 				</div>
+				<ul class="puzzle_list">
+
+				</ul>
+
+				
 			</div>
 		</div>
-		
+
 		<div class="center">
+			<div id="puzzle_name">easy 1</div>
+			<a href="https://docs.google.com/a/ucsc.edu/forms/d/e/1FAIpQLScw1XYquF950D1G2tVxVsTO2_yaSGgRIXpIJxkhj7JmeHbUmA/viewform?usp=sf_link" target="_blank" class="feedback">
+					<div>feedback</div>
+			</a>
 		</div>
 		
 		<div class="right">
