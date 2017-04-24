@@ -47,7 +47,7 @@ $(document).ready(function() {
 
 	$(".start_button").click(onStartClick);
 	$(".cell").click(onCellClick);
-	$(".lockin_button").click(onLockin);
+
 	$(".puzzle_button").click(onPuzzleButton);
 	$(".puzzle_selector").click(onSelect);
 });
@@ -269,7 +269,7 @@ function init(){
 	table.attr("id", "t"); //assign table id "t"
 
 	$(".center").append(table);	//append table
-	$(".lockin_button").hide(); //initial hide lockin button
+
 	$(".sk-cube-grid").hide();
 
 	$(".description").text("Welcome to proofdoku. Press start to begin.")
@@ -289,9 +289,6 @@ function onStartClick(){
 	$(".ultimate_wrapper").hide("slow");
 
 	ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
-}
-
-function onLockin(){
 }
 
 function onCellClick(){
@@ -386,7 +383,7 @@ function tacticsClick(t){
 
 		callPar = 0;
 		t.removeClass("conclusion");
-		$(".lockin_button").hide("slow");
+
 		console.log(all_evidence[parseInt(t.attr("data-index"))])
 		
 		currentPhase = phases.strategy;
@@ -487,8 +484,7 @@ function tacticsUpdate(){
 
 	});
 	recomputeInferences();
-	$(".lockin_button").text("argument invalid");
-	$(".lockin_button").show("slow");
+
 	//update score
 	$(".evidenceScore").text("evidence: " + score);
 	$(".parScore").text("par " + cellPar);
