@@ -50,6 +50,7 @@ $(document).ready(function() {
 
 	$(".puzzle_button").click(onPuzzleButton);
 	$(".puzzle_selector").click(onSelect);
+	$(".return_to_puzzles").click(onReturn);
 });
 
 //Google cloud function that runs clingo functions on remote server
@@ -162,7 +163,7 @@ function recomputeHints() {
 		//console.log(hints);
 		var i = 0;
 		$(".cell").each(function(){
-			if(hints[i]==1 && currentPhase != phases.tactics){
+			if(hints[i]==1 && currentPhase == phases.strategy){
 				$(this).addClass("hint");
 			}else{
 				$(this).removeClass("hint");
@@ -271,6 +272,7 @@ function init(){
 	$(".center").append(table);	//append table
 
 	$(".sk-cube-grid").hide();
+	$(".return_to_puzzles").hide();
 
 	$(".description").text("Welcome to proofdoku. Press start to begin.")
 }
@@ -287,6 +289,8 @@ function onStartClick(){
 
 	$(".evidenceScore").text("evidence: " + score);
 	$(".ultimate_wrapper").hide("slow");
+	$(".puzzle_list").hide();
+	$(".return_to_puzzles").show("slow");
 
 	ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
@@ -355,6 +359,18 @@ function onSelect(){
 	});
 }
 
+function onReturn(){
+	currentPhase = phases.start;
+	puzzle = puzzles["easy"][0];
+	console.log(puzzle);
+	var i = 0;
+	$("#t").remove();
+	init();
+	$(".return_to_puzzles").hide();
+	$(".ultimate_wrapper").show();
+	$(".cell").each(currentPhase.update);
+}
+
 function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
@@ -417,6 +433,7 @@ function tacticsClick(t){
 //--PHASE UPDATE FUNCTIONS-------------------
 //Start update
 function startUpdate(){
+	console.log("update start");
 	var ind = parseInt($(this).attr("data-index"));
 	if(puzzle[ind] != 0){
 		$(this).addClass("known");
