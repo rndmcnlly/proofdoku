@@ -32,11 +32,15 @@ var inferences_code;
 var hints_code;
 
 var puzzle = puzzles.easy[0];
+var currentCategory = "easy";
+var currentIndex = 0;
 
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
 
 var all_evidence = []
+
+var solution_board;
 
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
@@ -46,7 +50,7 @@ $(document).ready(function() {
 	$(".cell").each(currentPhase.update);
 
 	$(".start_button").click(onStartClick);
-	$(".cell").click(onCellClick);
+	$(document.body).on("click", ".cell", onCellClick);
 
 	$(".puzzle_button").click(onPuzzleButton);
 	$(".puzzle_selector").click(onSelect);
@@ -103,10 +107,20 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 	var options = "--quiet=1 --outf=2";
 
 	clingo(program, options).then(function(msg){
+		var best_solution_board = [];
+		
+		for(var i=0; i<81; i++){
+			best_solution_board[i] = 0;
+		}
 		var result = JSON.parse(msg);
-		console.log(result);
-
-		callback();
+		var solution = result["Call"][0]["Witnesses"][0]["Value"];
+		for(var i = 1; i < solution.length; i++){
+			var conclusion_fact = solution[i];
+			var row = parseInt(conclusion_fact.substring(8,9));
+			var col = parseInt(conclusion_fact.substring(10,11));
+			best_solution_board[(row-1)*9+(col-1)] = 1;
+		}
+		callback(best_solution_board);
 
 	});
 
@@ -117,9 +131,8 @@ function recomputeBestSolution(){
 	var row = $(".conclusion").attr("data-row");
 	var col = $(".conclusion").attr("data-col");
 
-	computeBestSolution(board, row, col, function(){
-
-		console.log("computed best solution")
+	computeBestSolution(board, row, col, function(best_solution){
+		solution_board = best_solution;
 	});
 
 }
@@ -273,6 +286,7 @@ function init(){
 
 	$(".sk-cube-grid").hide();
 	$(".return_to_puzzles").hide();
+	$(".cheat").hide();
 
 	$(".description").text("Welcome to proofdoku. Press start to begin.")
 }
@@ -298,7 +312,7 @@ function onStartClick(){
 function onCellClick(){
 	var row;
 	var col;
-	var cell = $(this); //t is the clicked cell
+	var cell = $(this); //t is the clicked cella
 	
 	//get row and col number
 	row = cell.attr("data-row");
@@ -345,6 +359,8 @@ function onSelect(){
 	var clickedPuzzle = $(this);
 	puzzle = clickedPuzzle.data("puzzle");
 	console.log(puzzle);
+	currentCategory = clickedPuzzle.attr("category");
+	currentIndex = clickedPuzzle.attr("index");
 
 	$("#puzzle_name").text(clickedPuzzle.text());
 	var i = 0;
@@ -360,6 +376,7 @@ function onSelect(){
 }
 
 function onReturn(){
+	puzzles[currentCategory][currentIndex] = buildBoardRepresentation("known");
 	currentPhase = phases.start;
 	puzzle = puzzles["easy"][0];
 	console.log(puzzle);
@@ -542,4 +559,33 @@ function buildBoardRepresentation(clazz){
 		}
 	});
 	return board_set;
+}
+
+function cheat(){
+	var i = 0;
+	$(".cell").each(function(){
+		if(solution_board[i] > 0){
+			$(this).addClass("evidence");
+		}
+		i++;
+	});
+	currentPhase.update();
+}
+
+function prove(){
+	var t = $(".proven");
+	totalScore += score;
+	t.removeClass("proven")
+	t.addClass("known")
+	callPar = 0;
+	t.removeClass("conclusion");
+
+	console.log(all_evidence[parseInt(t.attr("data-index"))])
+	
+	currentPhase = phases.strategy;
+	currentPhase.update();
+}
+
+function showCheat(){
+	$(".cheat").show();
 }

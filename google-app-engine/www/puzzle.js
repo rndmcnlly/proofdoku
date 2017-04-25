@@ -16,6 +16,7 @@ function loadPuzzles(){
 		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
 			var a = $("<li>");
 			a.addClass("puzzle_selector");
+			a.attr("category", puzzle_catagory);
 			a.attr("index", i);
 			a.text(puzzle_catagory+" "+(i));
 			a.data("puzzle", puzzles[puzzle_catagory][i-1]);
