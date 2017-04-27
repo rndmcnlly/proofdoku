@@ -38,7 +38,7 @@ var currentIndex = 0;
 //this should begin empty and be filled by solvePuzzle	   
 var solved_puzzle = null;
 
-var all_evidence = []
+var all_evidence = [];
 
 var solution_board;
 
@@ -170,7 +170,7 @@ function computeHints(board, callback){
 
 function recomputeHints() {
 	var board = buildBoardRepresentation("known"); //an array of all "known" cells
-	$("#t").addClass("hintsInvalid");
+	$("#t").addClass("noClick");
 	
 	computeHints(board, function(hints) {
 		//console.log(hints);
@@ -183,7 +183,7 @@ function recomputeHints() {
 			}
 			i++;
 		});
-		$("#t").removeClass("hintsInvalid");
+		$("#t").removeClass("noClick");
 		console.log("computed hints")
 	});
 }
@@ -220,7 +220,7 @@ function computeInferences(evidence_set, conclusion, callback){
 }
 
 function recomputeInferences() {	
-	$("#t").addClass("inferencesInvalid");
+	$("#t").addClass("noClick");
 	$(".sk-cube-grid").show();
 
 	var conclusion = $(".conclusion").first();
@@ -245,7 +245,7 @@ function recomputeInferences() {
 			cell.attr("data-ambiguity", inf_board[cell.attr("data-index")].length);
 		});
 		
-		$("#t").removeClass("inferencesInvalid");
+		$("#t").removeClass("noClick");
 		$(".sk-cube-grid").hide();
 		console.log("computed inferences")
 	});
@@ -320,34 +320,15 @@ function onCellClick(){
 	
 	console.log("phase: "+currentPhase.name+ "\n"+ cell.attr('class')+ " : ("+row+", "+col+")");
 
-	if(!$("#t").hasClass("inferencesInvalid")){
+	if(!$("#t").hasClass("noClick")){
+		$("#t").removeClass()
+		$("#t").addClass(currentPhase.name)
 		currentPhase.click(cell);
 		currentPhase.update();
 	}
-	//recomputeInferences()
 }
 
 function onPuzzleButton(){
-	/*if(currentPhase == phases.start){
-		if(puzzle == puzzles.easy){
-			puzzle = puzzles.hard;
-			$(".puzzle_selector").text("hard");
-		}else{
-			puzzle = puzzles.easy;
-			$(".puzzle_selector").text("easy");
-		}
-		var i = 0;
-		$(".cell").each(function(){
-			$(this).text("");
-			$(this).removeClass("known");
-			if(puzzle[i]>0){
-				$(this).text(puzzle[i]);
-				$(this).addClass("known");
-			}
-			i++;
-		})
-	}*/
-	//document.getElementById("dropdown").classList.toggle("show");
 	if($(".puzzle_list").is(":visible")){
 		$(".puzzle_list").hide();
 	}else{
@@ -481,7 +462,8 @@ function strategyUpdate(){
 	});
 
 	if(won){
-		currentPhase = phases.victory; 
+		currentPhase = phases.victory;
+		currentPhase.update();
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Game',
@@ -527,6 +509,7 @@ function tacticsUpdate(){
 //Victory update
 function victoryUpdate(){
 	console.log("YOU WON!!");
+	$("#t").addClass("victory")
 	$(".description").text("QED")
 }
 
