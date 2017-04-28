@@ -139,7 +139,7 @@ th, td{
     
 }
 .strategy .cell:not(.known):hover {
-  background-color: gray !important;
+  background-color: #c9daf8 !important;
 }
 .hint{
 	background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);
@@ -153,7 +153,7 @@ th, td{
     100%{background-position:0% 0%}
 }
 .hint:hover {
-  background: linear-gradient(333deg, gray, #94afdb, gray);
+  background: linear-gradient(333deg, #c9daf8, #94afdb, #c9daf8);
   background-size: 600% 600%;
   animation: AnimationName 5s ease infinite;
 }
