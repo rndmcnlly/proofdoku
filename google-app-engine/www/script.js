@@ -41,6 +41,7 @@ var solved_puzzle = null;
 var all_evidence = [];
 
 var solution_board;
+var user_board;
 
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
@@ -234,6 +235,7 @@ function recomputeInferences() {
 		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
 			console.log("*PROVED*");
+			conclusion.addClass("proven");
 			if(score <= cellPar){
 				conclusion.addClass("proven_optimal");
 			}else{
@@ -292,12 +294,39 @@ function init(){
 	$(".sk-cube-grid").hide();
 	$(".return_to_puzzles").hide();
 	$(".cheat").hide();
+	$(".continue").hide();
 
-	$(".description").text("Welcome to proofdoku. Press start to begin.")
+	$(".description").text("Welcome to proofdoku. Press start to begin.");
+
+	if(localStorage.getItem("easy 1") != null){
+		user_board = JSON.parse(localStorage.getItem("easy 1"));
+	}
 }
 
 //--ON CLICK FUNCTIONS-------------------
 function onStartClick(){
+	$(".ultimate_wrapper").hide("slow");
+	$(".puzzle_list").hide();
+	console.log(puzzle);
+	console.log(user_board);
+	var is_same = (puzzle.length == user_board.length) && puzzle.every(function(element, index) {
+	    return element === user_board[index]; 
+	});
+	console.log(is_same);
+	if(user_board == null || !is_same){
+		continuePuzzle();
+	}
+	else{
+		startGame();
+	}
+}
+
+function continuePuzzle(){
+	$(".continue").show();
+	startGame();
+}
+
+function startGame(){
 	currentPhase = phases.strategy;
 
 	solvePuzzle(puzzle, function(s_puzzle){
@@ -307,9 +336,8 @@ function onStartClick(){
 	});
 
 	$(".evidenceScore").text("evidence: " + score);
-	$(".ultimate_wrapper").hide("slow");
-	$(".puzzle_list").hide();
 	$(".return_to_puzzles").show("slow");
+	$(".continue").hide();
 
 	ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
@@ -348,6 +376,10 @@ function onSelect(){
 	currentCategory = clickedPuzzle.attr("category");
 	currentIndex = clickedPuzzle.attr("index");
 
+	if(localStorage.getItem(clickedPuzzle.text()) != null){
+		user_board = JSON.parse(localStorage.getItem(clickedPuzzle.text()));
+	}
+
 	$("#puzzle_name").text(clickedPuzzle.text());
 	var i = 0;
 	$(".cell").each(function(){
@@ -362,7 +394,8 @@ function onSelect(){
 }
 
 function onReturn(){
-	puzzles[currentCategory][currentIndex] = buildBoardRepresentation("known");
+	//puzzles[currentCategory][currentIndex] = buildBoardRepresentation("known");
+	localStorage.setItem($("#puzzle_name").text(), JSON.stringify(buildBoardRepresentation("known")));
 	currentPhase = phases.start;
 	puzzle = puzzles["easy"][0];
 	console.log(puzzle);
