@@ -118,7 +118,7 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 			var conclusion_fact = solution[i];
 			var row = parseInt(conclusion_fact.substring(8,9));
 			var col = parseInt(conclusion_fact.substring(10,11));
-			best_solution_board[(row-1)*9+(col-1)] = 1;
+			best_solution_board[(row-1)*9+(col-1)] = puzzle[(row-1)*9+(col-1)];
 		}
 		callback(best_solution_board);
 
@@ -234,9 +234,14 @@ function recomputeInferences() {
 		var ind = parseInt(conclusion.attr("data-index"));
 		if(inf_board[ind].length == 1){
 			console.log("*PROVED*");
-			conclusion.addClass("proven")
+			if(score <= cellPar){
+				conclusion.addClass("proven_optimal");
+			}else{
+				conclusion.addClass("proven_non_optimal");
+			}
 		}else{
-			conclusion.removeClass("proven")
+			conclusion.removeClass("proven_non_optimal");
+			conclusion.removeClass("proven_optimal");
 		}
 
 		//set cell ambiguity
@@ -247,7 +252,7 @@ function recomputeInferences() {
 		
 		$("#t").removeClass("noClick");
 		$(".sk-cube-grid").hide();
-		console.log("computed inferences")
+		console.log("computed inferences");
 	});
 }
 
@@ -374,6 +379,7 @@ function strategyClick(t){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
 		recomputeBestSolution();
+		score = 0;
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -383,11 +389,11 @@ function strategyClick(t){
 }
 function tacticsClick(t){
 	//remove conclusion and go back to strat phase
-	score = 0;
 	if(t.hasClass("conclusion")){
 
 		if(t.hasClass("proven")){
 			totalScore += score;
+			score = 0;
 			t.removeClass("proven")
 			t.addClass("known")
 			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
@@ -404,6 +410,7 @@ function tacticsClick(t){
 	}
 	
 	if(t.hasClass("known")){
+		score = 0;
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
@@ -424,7 +431,7 @@ function tacticsClick(t){
 				eventAction: 'add'
 			});
 		}
-		all_evidence[parseInt($(".conclusion").attr("data-index"))] = buildBoardRepresentation("evidence")	
+		all_evidence[parseInt($(".conclusion").attr("data-index"))] = buildBoardRepresentation("evidence");
 	}
 }
 
