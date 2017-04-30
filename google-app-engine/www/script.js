@@ -58,7 +58,8 @@ $(document).ready(function() {
 });
 
 //Google cloud function that runs clingo functions on remote server
-function clingo(program, args) {
+function clingo(program, args, tag) {
+	console.assert(tag !== undefined);
 	var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
 	var url = endpoint + "?args=" + encodeURIComponent(args);
 	
@@ -80,7 +81,7 @@ function solvePuzzle(puzzle, callback){
 	var options =  "--outf=2 --stats=2 2";
 	//when solver is finished
 
-	clingo(program, options).then(function(msg){
+	clingo(program, options, "solve_puzzle").then(function(msg){
 		var s_puzzle=[];
 		var results = JSON.parse(msg);
 		
@@ -106,7 +107,7 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 	var program = hints_code + clues_str + fills_str + conclusion_str + "#show premise/2.";
 	var options = "--quiet=1 --outf=2";
 
-	clingo(program, options).then(function(msg){
+	clingo(program, options, "best_solution").then(function(msg){
 		var best_solution_board = [];
 		
 		for(var i=0; i<81; i++){
@@ -143,7 +144,7 @@ function computeHints(board, callback){
 	var program = hints_code + clues_str + fills_str;
 	var options = "--outf=2 --quiet=1 --trans-ext=all";
 
-	clingo(program, options).then(function(msg){
+	clingo(program, options, "strategy_hints").then(function(msg){
 		var hint_board = [];
 		
 		for(var i=0; i<81; i++){
@@ -195,7 +196,7 @@ function computeInferences(evidence_set, conclusion, callback){
 	var program = inferences_code + clue_str;
 	var options =  "--outf=2 --project --enum-mode=brave 0 --quiet=1";
 	//after solver is finished
-	clingo(program, options).then(function(msg){
+	clingo(program, options, "argument_inferences").then(function(msg){
 		
 		var results = JSON.parse(msg);
 		
