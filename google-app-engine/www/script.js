@@ -632,5 +632,5 @@ function prove(){
 }
 
 function showCheat(){
-	$(".cheat").show();
+	$(".cheat").toggle();
 }
