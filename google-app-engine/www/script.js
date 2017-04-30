@@ -41,7 +41,6 @@ var solved_puzzle = null;
 var all_evidence = [];
 
 var solution_board;
-var user_board;
 
 $(document).ready(function() {
 	inferences_code = $("#inferences").text(); //get inferences clingo code
@@ -297,10 +296,6 @@ function init(){
 	$(".continue").hide();
 
 	$(".description").text("Welcome to proofdoku. Press start to begin.");
-
-	if(localStorage.getItem("easy 1") != null){
-		user_board = JSON.parse(localStorage.getItem("easy 1"));
-	}
 }
 
 //--ON CLICK FUNCTIONS-------------------
@@ -308,20 +303,17 @@ function onStartClick(){
 	$(".ultimate_wrapper").hide("slow");
 	$(".puzzle_list").hide();
 	console.log(puzzle);
-	console.log(user_board);
-	var is_same = (puzzle.length == user_board.length) && puzzle.every(function(element, index) {
-	    return element === user_board[index]; 
-	});
-	console.log(is_same);
-	if(user_board == null || !is_same){
-		continuePuzzle();
-	}
-	else{
+	var puzzle_string = JSON.stringify(puzzle);
+	if(localStorage.getItem(puzzle_string) === null) {
 		startGame();
+	} else {
+		var last_state = JSON.parse(localStorage.getItem(puzzle_string));
+		continuePuzzle(last_state);
 	}
 }
 
-function continuePuzzle(){
+function continuePuzzle(last_state){
+	// TODO(mason): use last_state to decide if we should prompt the player or not
 	$(".continue").show();
 	startGame();
 }
@@ -375,11 +367,6 @@ function onSelect(){
 	console.log(puzzle);
 	currentCategory = clickedPuzzle.attr("category");
 	currentIndex = clickedPuzzle.attr("index");
-
-	if(localStorage.getItem(clickedPuzzle.text()) != null){
-		user_board = JSON.parse(localStorage.getItem(clickedPuzzle.text()));
-	}
-
 	$("#puzzle_name").text(clickedPuzzle.text());
 	var i = 0;
 	$(".cell").each(function(){
