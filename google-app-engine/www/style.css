@@ -162,19 +162,19 @@ th, td{
 	border: thick solid white;
 	color: black;
 }
-.tactics .proven_optimal{
-  background: linear-gradient(333deg, #94afdb, #AA8808, #94afdb);
-  background-size: 600% 600%;
 
-  animation: AnimationName 1.5s ease infinite;
-}
-.tactics .proven_non_optimal{
+.tactics .proven{
   background: linear-gradient(333deg, #94afdb, silver, #94afdb);
   background-size: 600% 600%;
 
   animation: AnimationName 1.5s ease infinite;
 }
+.tactics .proven_optimal{
+  background: linear-gradient(333deg, #94afdb, green, #94afdb);
+  background-size: 600% 600%;
 
+  animation: AnimationName 1.5s ease infinite;
+}
 .tactics .evidence{
 	background-color:black !important;
 }

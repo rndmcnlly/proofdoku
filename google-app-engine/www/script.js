@@ -273,11 +273,10 @@ function recomputeInferences() {
 			if(score <= cellPar){
 				conclusion.addClass("proven_optimal");
 			}else{
-				conclusion.addClass("proven_non_optimal");
+				conclusion.removeClass("proven_optimal");
 			}
 		}else{
-			conclusion.removeClass("proven_non_optimal");
-			conclusion.removeClass("proven_optimal");
+			conclusion.removeClass("proven");
 		}
 
 		//set cell ambiguity
@@ -386,6 +385,7 @@ function onCellClick(){
 		currentPhase.click(cell);
 		currentPhase.update();
 	}
+	updateScore();
 }
 
 function onPuzzleButton(){
@@ -450,6 +450,7 @@ function tacticsClick(t){
 			totalScore += score;
 			score = 0;
 			t.removeClass("proven")
+			t.removeClass("proven_optimal");
 			t.addClass("known")
 			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
 		}else{
@@ -458,10 +459,8 @@ function tacticsClick(t){
 
 		callPar = 0;
 		t.removeClass("conclusion");
-
-		console.log(all_evidence[parseInt(t.attr("data-index"))])
-		
 		currentPhase = phases.strategy;
+		console.log(all_evidence[parseInt(t.attr("data-index"))])
 	}
 	
 	if(t.hasClass("known")){
@@ -469,7 +468,6 @@ function tacticsClick(t){
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
-	  		//score--;
 
 	  		ga('send', {
 				hitType: 'event',
@@ -478,7 +476,6 @@ function tacticsClick(t){
 			});
 	  	}else{
 	  		t.addClass("evidence");
-	  		//score++;
 
 	  		ga('send', {
 				hitType: 'event',
@@ -532,11 +529,6 @@ function strategyUpdate(){
 			eventAction: 'finish'
 		});
 	}
-
-	//update score
-	$(".tScore").text("total score: " + totalScore);
-	$(".tParScore").text("total par: "+ totalPar);
-	$(".evidenceScore").text("evidence: " + score);
 }
 
 //Tactics update
@@ -564,8 +556,8 @@ function tacticsUpdate(){
 	recomputeInferences();
 
 	//update score
-	$(".evidenceScore").text("evidence: " + score);
-	$(".parScore").text("par " + cellPar);
+	//$(".evidenceScore").text("evidence: " + score);
+	//$(".parScore").text("par " + cellPar);
 }
 
 //Victory update
@@ -573,6 +565,12 @@ function victoryUpdate(){
 	console.log("YOU WON!!");
 	$("#t").addClass("victory")
 	$(".description").text("QED")
+}
+
+function updateScore(){
+	//$(".tScore").text("total score: " + totalScore);
+	//$(".tParScore").text("total par: "+ totalPar);
+	$(".evidenceScore").text("evidence: " + score + "/" + cellPar);
 }
 
 //---CONVERSION FUNCTIONS--------------------------------
