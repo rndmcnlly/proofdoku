@@ -425,9 +425,9 @@ function onCellClick(){
 	console.log("phase: "+currentPhase.name+ "\n"+ cell.attr('class')+ " : ("+row+", "+col+")");
 
 	if(!$("#t").hasClass("noClick")){
+		currentPhase.click(cell);
 		$("#t").removeClass()
 		$("#t").addClass(currentPhase.name)
-		currentPhase.click(cell);
 		currentPhase.update();
 	}
 	updateScore();
@@ -506,8 +506,8 @@ function startUpdate(){
 function strategyUpdate(){
 	recomputeHints();
 
-	$("#t").removeClass()
-	$("#t").addClass("strategy")
+	// $("#t").removeClass()
+	// $("#t").addClass("strategy")
 	$(".description").text("Select a conclusion cell to prove.");
 	var i = 0;
 	var won = true;
@@ -538,8 +538,8 @@ function strategyUpdate(){
 
 //Tactics update
 function tacticsUpdate(){
-	$("#t").removeClass()
-	$("#t").addClass("tactics")
+	// $("#t").removeClass()
+	// $("#t").addClass("tactics")
 
 	$(".description").text("Select evidence to prove conclusion.");
 	var index = parseInt($(".conclusion").attr("data-index"));
@@ -624,15 +624,13 @@ function cheat(){
 function prove(){
 	var t = $(".proven");
 	total_evid_count += evid_count;
-	t.removeClass("proven")
-	t.removeClass("proven-optimal")
+	t.removeClass("proven proven-optimal conclusion")
 	t.addClass("known")
 	callPar = 0;
-	t.removeClass("conclusion");
-
-	console.log(all_evidence[parseInt(t.attr("data-index"))])
 	
 	currentPhase = phases.strategy;
+	$("#t").removeClass()
+	$("#t").addClass(currentPhase.name)
 	currentPhase.update();
 }
 
