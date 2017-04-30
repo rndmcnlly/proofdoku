@@ -23,9 +23,9 @@ var phases = {
 
 var currentPhase = phases.start;
 
-var score = 0;
+var evid_count = 0;
 var cellPar = 0;
-var totalScore = 0;
+var total_evid_count = 0;
 var totalPar = 0;
 
 var cache = {
@@ -270,7 +270,7 @@ function recomputeInferences() {
 		if(inf_board[ind].length == 1){
 			console.log("*PROVED*");
 			conclusion.addClass("proven");
-			if(score <= cellPar){
+			if(evid_count <= cellPar){
 				conclusion.addClass("proven_optimal");
 			}else{
 				conclusion.removeClass("proven_optimal");
@@ -361,7 +361,7 @@ function startGame(){
 		currentPhase.update();
 	});
 
-	$(".evidenceScore").text("evidence: " + score);
+	$(".evidenceScore").text("evidence: " + evid_count);
 	$(".return_to_puzzles").show("slow");
 	$(".continue").hide();
 
@@ -434,7 +434,7 @@ function strategyClick(t){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
 		recomputeBestSolution();
-		score = 0;
+		evid_count = 0;
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -446,9 +446,9 @@ function tacticsClick(t){
 	//remove conclusion and go back to strat phase
 	if(t.hasClass("conclusion")){
 
-		if(t.hasClass("proven")){
-			totalScore += score;
-			score = 0;
+		if(t.hasClass("proven")){ //the player has provoided sufficient evidence
+			total_evid_count += evid_count;
+			evid_count = 0; //reset evid
 			t.removeClass("proven")
 			t.removeClass("proven_optimal");
 			t.addClass("known")
@@ -464,7 +464,7 @@ function tacticsClick(t){
 	}
 	
 	if(t.hasClass("known")){
-		score = 0;
+		evid_count = 0;
 	  	//toggle evidence selection
 	  	if(t.hasClass("evidence")){
 	  		t.removeClass("evidence");
@@ -506,7 +506,7 @@ function strategyUpdate(){
 	$(".description").text("Select a conclusion cell to prove.");
 	var i = 0;
 	var won = true;
-	score = 0;
+	evid_count = 0;
 	cellPar = 0;
 	$(".cell").each(function(){
 		var t = $(this);
@@ -538,7 +538,7 @@ function tacticsUpdate(){
 
 	$(".description").text("Select evidence to prove conclusion.");
 	var index = parseInt($(".conclusion").attr("data-index"));
-	//score = 0;
+	//evid_count = 0;
 	$(".cell").each(function(){
 		var t = $(this);
 		if(!t.hasClass("known") && !t.hasClass("conclusion")){
@@ -547,7 +547,7 @@ function tacticsUpdate(){
 		if(all_evidence[index] != null){
 			if(all_evidence[index][parseInt($(this).attr("data-index"))] != 0){
 				$(this).addClass("evidence");
-				score++;
+				evid_count++;
 			}
 		}
 		t.removeClass("hint")
@@ -555,8 +555,8 @@ function tacticsUpdate(){
 	});
 	recomputeInferences();
 
-	//update score
-	//$(".evidenceScore").text("evidence: " + score);
+	//update evid_count
+	//$(".evidenceScore").text("evidence: " + evid_count);
 	//$(".parScore").text("par " + cellPar);
 }
 
@@ -568,9 +568,9 @@ function victoryUpdate(){
 }
 
 function updateScore(){
-	//$(".tScore").text("total score: " + totalScore);
+	//$(".tScore").text("total evid_count: " + total_evid_count);
 	//$(".tParScore").text("total par: "+ totalPar);
-	$(".evidenceScore").text("evidence: " + score + "/" + cellPar);
+	$(".evidenceScore").text("evidence: " + evid_count + "/" + cellPar);
 }
 
 //---CONVERSION FUNCTIONS--------------------------------
@@ -617,7 +617,7 @@ function cheat(){
 
 function prove(){
 	var t = $(".proven");
-	totalScore += score;
+	total_evid_count += evid_count;
 	t.removeClass("proven")
 	t.addClass("known")
 	callPar = 0;
