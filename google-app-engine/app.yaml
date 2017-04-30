@@ -1,8 +1,12 @@
- runtime: python27
- api_version: 1
- threadsafe: true
+runtime: python27
+api_version: 1
+threadsafe: true
 
- handlers:
+handlers:
+ - url: /tasks/.*
+   login: admin
+   script: tasks.app
+ 
  - url: /
    static_files: www/index.html
    upload: www/index.html
