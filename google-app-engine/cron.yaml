@@ -1,0 +1,4 @@
+cron:
+ - description: "daily puzzle scrape"
+   url: /tasks/puzzle_scrape
+   schedule: every 60 mins
