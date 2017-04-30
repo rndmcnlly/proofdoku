@@ -169,7 +169,7 @@ th, td{
 
   animation: AnimationName 1.5s ease infinite;
 }
-.tactics .proven_optimal{
+.tactics .proven-optimal{
   background: linear-gradient(333deg, #94afdb, green, #94afdb);
   background-size: 600% 600%;
 
@@ -191,7 +191,7 @@ th, td{
 .tactics .cell[data-ambiguity="4"] { background-color: #1155cc }
 .tactics .cell[data-ambiguity="3"] { background-color: #1c4587 }
 .tactics .cell[data-ambiguity="2"] { background-color: #112b56 } 
-.tactics .cell[data-ambiguity="1"] { background-color: black }
+.tactics .cell[data-ambiguity="1"] { background-color: #0c2144 }
 
 .known{
 	color: white;

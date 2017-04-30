@@ -143,6 +143,7 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 
 	clingo(program, options, "best_solution").then(function(msg){
 		var best_solution_board = [];
+		var par = 0;
 		
 		for(var i=0; i<81; i++){
 			best_solution_board[i] = 0;
@@ -153,9 +154,10 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 			var conclusion_fact = solution[i];
 			var row = parseInt(conclusion_fact.substring(8,9));
 			var col = parseInt(conclusion_fact.substring(10,11));
-			best_solution_board[(row-1)*9+(col-1)] = puzzle[(row-1)*9+(col-1)];
+			best_solution_board[(row-1)*9+(col-1)] = 1;
+			par++;
 		}
-		callback(best_solution_board);
+		callback(best_solution_board, par);
 
 	});
 
@@ -166,8 +168,11 @@ function recomputeBestSolution(){
 	var row = $(".conclusion").attr("data-row");
 	var col = $(".conclusion").attr("data-col");
 
-	computeBestSolution(board, row, col, function(best_solution){
+	computeBestSolution(board, row, col, function(best_solution, par){
 		solution_board = best_solution;
+		cellPar = par;
+		console.log("computed best solution "+ cellPar);
+		updateScore();
 	});
 
 }
@@ -186,8 +191,6 @@ function computeHints(board, callback){
 		}
 		
 		var results = JSON.parse(msg);
-		var cost = results["Models"]["Costs"][0];
-		cellPar = cost;
 		console.log(results);
 		var witnesses = results["Call"][0]["Witnesses"];
 		for(i in witnesses){
@@ -271,9 +274,9 @@ function recomputeInferences() {
 			console.log("*PROVED*");
 			conclusion.addClass("proven");
 			if(evid_count <= cellPar){
-				conclusion.addClass("proven_optimal");
+				conclusion.addClass("proven-optimal");
 			}else{
-				conclusion.removeClass("proven_optimal");
+				conclusion.removeClass("proven-optimal");
 			}
 		}else{
 			conclusion.removeClass("proven");
@@ -368,26 +371,6 @@ function startGame(){
 	ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
 
-function onCellClick(){
-	var row;
-	var col;
-	var cell = $(this); //t is the clicked cella
-	
-	//get row and col number
-	row = cell.attr("data-row");
-	col = cell.attr("data-col");
-	
-	console.log("phase: "+currentPhase.name+ "\n"+ cell.attr('class')+ " : ("+row+", "+col+")");
-
-	if(!$("#t").hasClass("noClick")){
-		$("#t").removeClass()
-		$("#t").addClass(currentPhase.name)
-		currentPhase.click(cell);
-		currentPhase.update();
-	}
-	updateScore();
-}
-
 function onPuzzleButton(){
 	if($(".puzzle_list").is(":visible")){
 		$(".puzzle_list").hide();
@@ -429,12 +412,34 @@ function onReturn(){
 	$(".cell").each(currentPhase.update);
 }
 
+function onCellClick(){
+	var row;
+	var col;
+	var cell = $(this); //t is the clicked cell
+
+	
+	//get row and col number
+	row = cell.attr("data-row");
+	col = cell.attr("data-col");
+	
+	console.log("phase: "+currentPhase.name+ "\n"+ cell.attr('class')+ " : ("+row+", "+col+")");
+
+	if(!$("#t").hasClass("noClick")){
+		$("#t").removeClass()
+		$("#t").addClass(currentPhase.name)
+		currentPhase.click(cell);
+		currentPhase.update();
+	}
+	updateScore();
+}
+
 function strategyClick(t){
 	if(!t.hasClass("known")){
 		t.addClass("conclusion");
 		currentPhase = phases.tactics;
+		//evid_count = 0;
+		callPar = 0;
 		recomputeBestSolution();
-		evid_count = 0;
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'Conclusion',
@@ -450,7 +455,7 @@ function tacticsClick(t){
 			total_evid_count += evid_count;
 			evid_count = 0; //reset evid
 			t.removeClass("proven")
-			t.removeClass("proven_optimal");
+			t.removeClass("proven-optimal");
 			t.addClass("known")
 			ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
 		}else{
@@ -460,7 +465,7 @@ function tacticsClick(t){
 		callPar = 0;
 		t.removeClass("conclusion");
 		currentPhase = phases.strategy;
-		console.log(all_evidence[parseInt(t.attr("data-index"))])
+		//console.log(all_evidence[parseInt(t.attr("data-index"))])
 	}
 	
 	if(t.hasClass("known")){
@@ -567,7 +572,7 @@ function victoryUpdate(){
 	$(".description").text("QED")
 }
 
-function updateScore(){
+function updateScore(par){
 	//$(".tScore").text("total evid_count: " + total_evid_count);
 	//$(".tParScore").text("total par: "+ totalPar);
 	$(".evidenceScore").text("evidence: " + evid_count + "/" + cellPar);
@@ -605,6 +610,7 @@ function buildBoardRepresentation(clazz){
 }
 
 function cheat(){
+	console.log(solution_board)
 	var i = 0;
 	$(".cell").each(function(){
 		if(solution_board[i] > 0){
@@ -619,6 +625,7 @@ function prove(){
 	var t = $(".proven");
 	total_evid_count += evid_count;
 	t.removeClass("proven")
+	t.removeClass("proven-optimal")
 	t.addClass("known")
 	callPar = 0;
 	t.removeClass("conclusion");
