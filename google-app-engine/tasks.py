@@ -6,12 +6,12 @@ import cloudstorage
 from google.appengine.api import app_identity
 from scraper import scrape
 
-class PuzzleScrape(webapp2.RequestHandler):
+class NytPuzzleScrape(webapp2.RequestHandler):
     def get(self):
 
         bucket_name = app_identity.get_default_gcs_bucket_name()
 
-        filename = '/' + bucket_name + '/puzzles.json'
+        filename = '/' + bucket_name + '/nyt-daily.json'
 
         self.response.headers['Content-type'] = 'text/plain'
         self.response.write('Writing to ' + filename + '...\n\n')
@@ -36,4 +36,4 @@ class PuzzleScrape(webapp2.RequestHandler):
 
         self.response.write('\n\nDone.\n')
 
-app = webapp2.WSGIApplication([('/tasks/puzzle_scrape', PuzzleScrape)])
+app = webapp2.WSGIApplication([('/tasks/nyt_puzzle_scrape', NytPuzzleScrape)])
