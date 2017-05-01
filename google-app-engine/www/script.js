@@ -120,11 +120,15 @@ function solvePuzzle(puzzle, callback){
 		var results = JSON.parse(msg);
 		
 		var facts = results["Call"][0]["Witnesses"][0]["Value"];
+		const regex = /fill\((\d),(\d+),(\d+)\)/g;
+		let m;
 		for(var i in facts){
 			// Assumption: string looks like "fill(R,C,V)" with single digit numbers
-			var row = parseInt(facts[i].substring(5,6));
-			var col = parseInt(facts[i].substring(7,8));
-			var value = parseInt(facts[i].substring(9,10));
+			const regex = /fill\((\d),(\d+),(\d+)\)/g;
+			let m = regex.exec(facts[i]);
+			var row = parseInt(m[1]);
+			var col = parseInt(m[2]);
+			var value = parseInt(m[3]);
 			s_puzzle[(row-1)*9+(col-1)] = value;
 		}
 
@@ -152,8 +156,13 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 		var solution = result["Call"][0]["Witnesses"][0]["Value"];
 		for(var i = 1; i < solution.length; i++){
 			var conclusion_fact = solution[i];
-			var row = parseInt(conclusion_fact.substring(8,9));
-			var col = parseInt(conclusion_fact.substring(10,11));
+			console.log(conclusion_fact);
+
+			const regex = /premise\((\d),(\d+)\)/g;
+			let m = regex.exec(conclusion_fact);
+			var row = parseInt(m[1]);
+			var col = parseInt(m[2]);
+
 			best_solution_board[(row-1)*9+(col-1)] = 1;
 			par++;
 		}
@@ -196,8 +205,12 @@ function computeHints(board, callback){
 		for(i in witnesses){
 			var witness = witnesses[i];
 			var conclusion_fact = witness["Value"][0];
-			var row = parseInt(conclusion_fact.substring(11,12));
-			var col = parseInt(conclusion_fact.substring(13,14));
+
+			const regex = /conclusion\((\d),(\d+)\)/g;
+			let m = regex.exec(conclusion_fact);
+			var row = parseInt(m[1]);
+			var col = parseInt(m[2]);
+
 			hint_board[(row-1)*9+(col-1)] = 1;
 		}
 		//here we parse result to find cells with least required evidence
@@ -247,9 +260,11 @@ function computeInferences(evidence_set, conclusion, callback){
 		var witness = witnesses[witnesses.length-1]["Value"];
 		for(var i in witness){
 			// Assumption: string looks like "fill(R,C,V)" with single digit numbers
-			var row = parseInt(witness[i].substring(5,6));
-			var col = parseInt(witness[i].substring(7,8));
-			var value = parseInt(witness[i].substring(9,10));
+			const regex = /fill\((\d),(\d+),(\d+)\)/g;
+			let m = regex.exec(witness[i]);
+			var row = parseInt(m[1]);
+			var col = parseInt(m[2]);
+			var value = parseInt(m[3]);
 			inf_board[(row-1)*9+(col-1)].push(value);
 		}
 		callback(inf_board);
@@ -357,6 +372,7 @@ function continuePuzzle(last_state){
 
 function startGame(){
 	currentPhase = phases.strategy;
+	$("#t").addClass(currentPhase.name);
 
 	solvePuzzle(puzzle, function(s_puzzle){
 		solved_puzzle = s_puzzle;
@@ -619,6 +635,7 @@ function cheat(){
 		i++;
 	});
 	currentPhase.update();
+	ga('send', {hitType: 'event', eventCategory: 'Cheat', eventAction: 'cheat'});
 }
 
 function prove(){
@@ -632,6 +649,7 @@ function prove(){
 	$("#t").removeClass()
 	$("#t").addClass(currentPhase.name)
 	currentPhase.update();
+	ga('send', {hitType: 'event', eventCategory: 'Cheat', eventAction: 'prove'});
 }
 
 function showCheat(){
