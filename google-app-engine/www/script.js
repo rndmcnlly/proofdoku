@@ -74,7 +74,7 @@ function clingo(program, args, tag) {
 
 		ga('send', {hitType: 'event', eventCategory: 'Cache', eventAction: 'miss', eventLabel: tag});
 		var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
-		var url = endpoint + "?args=" + encodeURIComponent(args);
+		var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
 
 		cache.items[key] = $.ajax({
 			type: 'POST',
