@@ -1,37 +1,37 @@
 body{
-	margin-top:5%;
-	background-color: #3c78d8;
-	color: white;
-	font-family: consolas;
+    margin-top:5%;
+    background-color: #3c78d8;
+    color: white;
+    font-family: consolas;
 }
 p, h1{
-	color: white;
-	margin: 0 0 0 0;
-	
+    color: white;
+    margin: 0 0 0 0;
+    
 }
 
 .left{
-	float: left;
-	width: 25%;
-	margin-left:10%;
-	margin-right: 20px;
-	height: 100%;
+    float: left;
+    width: 25%;
+    margin-left:10%;
+    margin-right: 20px;
+    height: 100%;
 }
 .center{
-	float: left;
-	/*width: 50%;*/
-	display: inline-block;
-	margin: 0 auto;
-	position: relative;
+    float: left;
+    /*width: 50%;*/
+    display: inline-block;
+    margin: 0 auto;
+    position: relative;
 }
 .right{
-	float: left;
-	/*width: 25%;*/
-	margin-left: 20px;
+    float: left;
+    /*width: 25%;*/
+    margin-left: 20px;
 }
 
 .description{
-	margin-bottom: 100px;
+    margin-bottom: 100px;
 }
 
 table{
@@ -39,15 +39,15 @@ table{
     border-collapse: collapse;
 }
 th, td{
-	/*border: 1px solid white;*/
+    /*border: 1px solid white;*/
 }
 .lockin_button{
-	border: 2px solid white;
-	height: 2em;
-	width: 100px;
-	text-align: center;
-	vertical-align: middle;
-	margin-top: 100px;
+    border: 2px solid white;
+    height: 2em;
+    width: 100px;
+    text-align: center;
+    vertical-align: middle;
+    margin-top: 100px;
 }
 .ultimate_wrapper{
   position: fixed;
@@ -87,12 +87,12 @@ th, td{
   cursor: pointer;
 }
 .current_puzzle{
-	height: 2em;
-	width: 60px;
-	text-align: center;
-	vertical-align: middle;
-	line-height: 2em;
-	float: left;
+    height: 2em;
+    width: 60px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 2em;
+    float: left;
 }
 .victory{
   background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
@@ -142,10 +142,10 @@ th, td{
   background-color: #c9daf8 !important;
 }
 .hint{
-	background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);
-	background-size: 600% 600%;
+    background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);
+    background-size: 600% 600%;
 
-	animation: AnimationName 5s ease infinite;
+    animation: AnimationName 5s ease infinite;
 }
 @keyframes AnimationName { 
     0%{background-position:0% 0%}
@@ -159,8 +159,8 @@ th, td{
 }
 
 .tactics .conclusion{
-	border: thick solid white;
-	color: black;
+    border: thick solid white;
+    color: black;
 }
 
 .tactics .proven{
@@ -176,11 +176,11 @@ th, td{
   animation: AnimationName 1.5s ease infinite;
 }
 .tactics .evidence{
-	background-color:black !important;
+    background-color:black !important;
 }
 
 .inferred {
-	background-color: #0c343d;
+    background-color: #0c343d;
 }
 .tactics .cell { background-color: #c9daf8; }
 .tactics .cell[data-ambiguity="9"] { background-color: #c9daf8 }
@@ -194,28 +194,28 @@ th, td{
 .tactics .cell[data-ambiguity="1"] { background-color: #0c2144 }
 
 .known{
-	color: white;
-	/*background-color: #3c78d8;*/
-	font-weight: bolder;
+    color: white;
+    /*background-color: #3c78d8;*/
+    font-weight: bolder;
 }
 .tactics .known:hover {
   background-color: gray;
 }
 .right_border{
-	border-right: 3px solid white;
+    border-right: 3px solid white;
 }
 .bottom_border{
-	border-bottom: 3px solid white;
+    border-bottom: 3px solid white;
 }
 
 .feedback-old{
-	border: 2px solid white;
-	height: 2em;
-	width: 100px;
-	text-align: center;
-	vertical-align: middle;
-	line-height: 2em;
-	position: fixed;
+    border: 2px solid white;
+    height: 2em;
+    width: 100px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 2em;
+    position: fixed;
     bottom: 0;
     text-decoration: none;
     color: white;
@@ -355,7 +355,7 @@ th, td{
   left: -4px;
 }
 .puzzle_list {
-	padding-left: 115px;
+    padding-left: 115px;
 }
 .puzzle_selector {
   height: 2em;
@@ -451,11 +451,11 @@ th, td{
   transform: translateY(5px);
 }
 .puzzle_selector-old{
-	height: 2em;
-	width: 30px;
-	text-align: center;
-	vertical-align: middle;
-	line-height: 2em;
-	margin-left: 5px;
-	float: left;
+    height: 2em;
+    width: 30px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 2em;
+    margin-left: 5px;
+    float: left;
 }
