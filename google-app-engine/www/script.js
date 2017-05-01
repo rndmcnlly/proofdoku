@@ -120,12 +120,8 @@ function solvePuzzle(puzzle, callback){
 		var results = JSON.parse(msg);
 		
 		var facts = results["Call"][0]["Witnesses"][0]["Value"];
-		const regex = /fill\((\d),(\d+),(\d+)\)/g;
-		let m;
 		for(var i in facts){
-			// Assumption: string looks like "fill(R,C,V)" with single digit numbers
-			const regex = /fill\((\d),(\d+),(\d+)\)/g;
-			let m = regex.exec(facts[i]);
+			var m = facts[i].match(/fill\((\d),(\d),(\d)\)/);
 			var row = parseInt(m[1]);
 			var col = parseInt(m[2]);
 			var value = parseInt(m[3]);
@@ -158,9 +154,8 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
 			var conclusion_fact = solution[i];
 			console.log(conclusion_fact);
 
-			const regex = /premise\((\d),(\d+)\)/g;
-			let m = regex.exec(conclusion_fact);
-			var row = parseInt(m[1]);
+			var m = conclusion_fact.match(/premise\((\d),(\d)\)/);
+			var row = parseInt(m[1])
 			var col = parseInt(m[2]);
 
 			best_solution_board[(row-1)*9+(col-1)] = 1;
@@ -205,9 +200,7 @@ function computeHints(board, callback){
 		for(i in witnesses){
 			var witness = witnesses[i];
 			var conclusion_fact = witness["Value"][0];
-
-			const regex = /conclusion\((\d),(\d+)\)/g;
-			let m = regex.exec(conclusion_fact);
+			var m = conclusion_fact.match(/conclusion\((\d),(\d)\)/);
 			var row = parseInt(m[1]);
 			var col = parseInt(m[2]);
 
@@ -259,9 +252,7 @@ function computeInferences(evidence_set, conclusion, callback){
 		var witnesses = results["Call"][0]["Witnesses"];
 		var witness = witnesses[witnesses.length-1]["Value"];
 		for(var i in witness){
-			// Assumption: string looks like "fill(R,C,V)" with single digit numbers
-			const regex = /fill\((\d),(\d+),(\d+)\)/g;
-			let m = regex.exec(witness[i]);
+			var m = witness[i].match(/fill\((\d),(\d),(\d)\)/);
 			var row = parseInt(m[1]);
 			var col = parseInt(m[2]);
 			var value = parseInt(m[3]);
