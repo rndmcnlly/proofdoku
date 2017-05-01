@@ -58,6 +58,13 @@
 
 	  	  ga('create', 'UA-96905084-1', 'auto');
 	  	  ga('send', 'pageview');
+	  	  window.onerror = function (message, file, line, col, error) {
+	  	  	ga('send', 'exception', {
+	  	  		'exDescription': message,
+	  	  		'exFatal': false
+	  	  	});
+	  	  	return false;
+	  	  };
 	  	</script>
 	  	
 		<div class="left">
