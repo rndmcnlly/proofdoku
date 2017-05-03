@@ -58,9 +58,10 @@ $(document).ready(function() {
 
     $(".start_button").click(onStartClick);
     $(document.body).on("click", ".cell", onCellClick);
+    $(document.body).on("click", ".puzzle_selector", onSelect);
 
     $(".puzzle_button").click(onPuzzleButton);
-    $(".puzzle_selector").click(onSelect);
+    //$(".puzzle_selector").click(onSelect);
     $(".return_to_puzzles").click(onReturn);
 });
 
@@ -403,6 +404,7 @@ function onPuzzleButton(){
 
 function onSelect(){
     var clickedPuzzle = $(this);
+    console.log(clickedPuzzle);
     puzzle = clickedPuzzle.data("puzzle");
     console.log(puzzle);
     currentCategory = clickedPuzzle.attr("category");

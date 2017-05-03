@@ -359,7 +359,7 @@ th, td{
 }
 .puzzle_selector {
   height: 2em;
-  width: 5em;
+  width: auto;
   text-align: center;
   line-height: 2em;
   margin-left: 5px;

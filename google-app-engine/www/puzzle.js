@@ -24,6 +24,31 @@ function loadPuzzles(){
 			$(".puzzle_list").append(a);
 		}
 	}
+
+	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/nyt-daily.json", function(data) {
+		var nytEasy = data.easy.puzzle_data.puzzle;
+		var nytMedium = data.medium.puzzle_data.puzzle;
+		var nytHard = data.hard.puzzle_data.puzzle;
+
+		var e = $("<li>");
+		e.addClass("puzzle_selector");
+		e.text("nyt easy");
+		e.data("puzzle", nytEasy);
+		$(".puzzle_list").append(e);
+
+		var m = $("<li>");
+		m.addClass("puzzle_selector");
+		m.text("nyt medium");
+		m.data("puzzle", nytMedium);
+		$(".puzzle_list").append(m);
+
+		var h = $("<li>");
+		h.addClass("puzzle_selector");
+		h.text("nyt hard");
+		h.data("puzzle", nytHard);
+		$(".puzzle_list").append(h);
+	});
+
 	$(".puzzle_list").hide();
 }
 
