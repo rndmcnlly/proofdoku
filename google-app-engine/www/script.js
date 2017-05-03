@@ -38,6 +38,7 @@ var inferences_code;
 var hints_code;
 
 var puzzle = puzzles.easy[0];
+var puzzle_string;
 var currentCategory = "easy";
 var currentIndex = 0;
 
@@ -345,19 +346,33 @@ function init(){
 function onStartClick(){
     $(".ultimate_wrapper").hide("slow");
     $(".puzzle_list").hide();
-    console.log(puzzle);
-    var puzzle_string = JSON.stringify(puzzle);
+    puzzle_string = JSON.stringify(puzzle);
     if(localStorage.getItem(puzzle_string) === null) {
         startGame();
     } else {
         var last_state = JSON.parse(localStorage.getItem(puzzle_string));
-        continuePuzzle(last_state);
+        continuePuzzle(last_state, puzzle_string);
     }
 }
 
-function continuePuzzle(last_state){
+function continuePuzzle(last_state, start_state){
     // TODO(mason): use last_state to decide if we should prompt the player or not
-    $(".continue").show();
+    if(JSON.stringify(last_state) != start_state){
+        if(confirm("Would you like to continue where you left off?")){
+            puzzle = last_state;
+
+            var i = 0;
+            $(".cell").each(function(){
+                $(this).text("");
+                $(this).removeClass("known");
+                if(puzzle[i]>0){
+                    $(this).text(puzzle[i]);
+                    $(this).addClass("known");
+                }
+                i++;
+            });
+        }
+    }
     startGame();
 }
 
@@ -370,7 +385,7 @@ function startGame(){
         console.log("puzzle solved")
         currentPhase.update();
     });
-
+    
     $(".evidenceScore").text("evidence: " + evid_count);
     $(".return_to_puzzles").show("slow");
     $(".continue").hide();
@@ -406,8 +421,6 @@ function onSelect(){
 }
 
 function onReturn(){
-    //puzzles[currentCategory][currentIndex] = buildBoardRepresentation("known");
-    localStorage.setItem($("#puzzle_name").text(), JSON.stringify(buildBoardRepresentation("known")));
     currentPhase = phases.start;
     puzzle = puzzles["easy"][0];
     console.log(puzzle);
@@ -465,6 +478,10 @@ function tacticsClick(t){
             t.removeClass("proven-optimal");
             t.addClass("known")
             ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
+
+            var current_state = JSON.stringify(buildBoardRepresentation("known"));
+            localStorage.setItem(puzzle_string, current_state);
+            console.log(localStorage.getItem(puzzle_string));
         }else{
             ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
         }
