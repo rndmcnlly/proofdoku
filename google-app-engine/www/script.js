@@ -1,13 +1,5 @@
 
-/**TODO
- * remove conclusion class on lock in
- * fix the way update works so states update without cell clicks
- * update scores on lock in and phase swap
- * change phases to obj like in game engines narrative program
- */
-
-
-//Object for encapsulating game phases
+// Object for encapsulating game phases
 function Phase(updateFunc, clickFunc, n){
     this.update = updateFunc;
     this.click = clickFunc;
@@ -37,10 +29,7 @@ var cache = {
 var inferences_code;
 var hints_code;
 
-var puzzle = puzzles.easy[0];
 var puzzle_string;
-var currentCategory = "easy";
-var currentIndex = 0;
 
 //this should begin empty and be filled by solvePuzzle     
 var solved_puzzle = null;
@@ -52,17 +41,17 @@ var solution_board;
 $(document).ready(function() {
     inferences_code = $("#inferences").text(); //get inferences clingo code
     hints_code = $("#hints").text(); //get hints clingo code
-    loadPuzzles();
-    init(); //generate the table and fill
     $(".cell").each(currentPhase.update);
 
-    $(".start_button").click(onStartClick);
-    $(document.body).on("click", ".cell", onCellClick);
-    $(document.body).on("click", ".puzzle_selector", onSelect);
+    $(".start_button").click(onStartClick).hide();
 
-    $(".puzzle_button").click(onPuzzleButton);
-    //$(".puzzle_selector").click(onSelect);
+    $(document.body).on("click", ".cell", onCellClick);
+    $(document.body).on("change", ".puzzle_list", onSelect);
+
     $(".return_to_puzzles").click(onReturn);
+
+    loadPuzzles();
+    init(); //generate the table and fill
 });
 
 //Google cloud function that runs clingo functions on remote server
@@ -220,14 +209,12 @@ function recomputeHints() {
     
     computeHints(board, function(hints) {
         //console.log(hints);
-        var i = 0;
-        $(".cell").each(function(){
+        $(".cell").each(function(i){
             if(hints[i]==1 && currentPhase == phases.strategy){
                 $(this).addClass("hint");
             }else{
                 $(this).removeClass("hint");
             }
-            i++;
         });
         $("#t").removeClass("noClick");
         console.log("computed hints")
@@ -277,17 +264,15 @@ function recomputeInferences() {
     computeInferences(evidence_set, conclusion, function(inf_board) {
         
         //check if conclusion cell has 1 possibility
+        $(".proven").removeClass("proven");
+        $(".optimal").removeClass("optimal");
         var ind = parseInt(conclusion.attr("data-index"));
         if(inf_board[ind].length == 1){
             console.log("*PROVED*");
             conclusion.addClass("proven");
             if(evid_count <= cellPar){
-                conclusion.addClass("proven-optimal");
-            }else{
-                conclusion.removeClass("proven-optimal");
+                conclusion.addClass("optimal");
             }
-        }else{
-            conclusion.removeClass("proven");
         }
 
         //set cell ambiguity
@@ -323,10 +308,6 @@ function init(){
             td.attr("data-col", j+1);
             td.attr("data-index", i*9+j);
             
-            if(puzzle[i*9+j]!=0){
-                td.text(puzzle[i*9+j]);
-            }
-            
             tr.append(td);  //append the cells
         }
     table.append(tr);   //append the rows
@@ -340,44 +321,34 @@ function init(){
     $(".cheat").hide();
     $(".continue").hide();
 
-    $(".description").text("Welcome to proofdoku. Press start to begin.");
+    $(".description").text("Welcome to proofdoku.");
 }
 
 //--ON CLICK FUNCTIONS-------------------
 function onStartClick(){
-    $(".ultimate_wrapper").hide("slow");
-    $(".puzzle_list").hide();
+    $(".ultimate_wrapper").hide();
+
     puzzle_string = JSON.stringify(puzzle);
-    if(localStorage.getItem(puzzle_string) === null) {
-        startGame();
-    } else {
+    if(localStorage.getItem(puzzle_string) !== null) {
         var last_state = JSON.parse(localStorage.getItem(puzzle_string));
-        continuePuzzle(last_state, puzzle_string);
-    }
-}
+        if(JSON.stringify(last_state) != puzzle_string){
+            if(confirm("Would you like to continue where you left off?")){
+                puzzle = last_state;
 
-function continuePuzzle(last_state, start_state){
-    // TODO(mason): use last_state to decide if we should prompt the player or not
-    if(JSON.stringify(last_state) != start_state){
-        if(confirm("Would you like to continue where you left off?")){
-            puzzle = last_state;
-
-            var i = 0;
-            $(".cell").each(function(){
-                $(this).text("");
-                $(this).removeClass("known");
-                if(puzzle[i]>0){
-                    $(this).text(puzzle[i]);
-                    $(this).addClass("known");
-                }
-                i++;
-            });
+                var i = 0;
+                $(".cell").each(function(){
+                    $(this).text("");
+                    $(this).removeClass("known");
+                    if(puzzle[i]>0){
+                        $(this).text(puzzle[i]);
+                        $(this).addClass("known");
+                    }
+                    i++;
+                });
+            }
         }
     }
-    startGame();
-}
 
-function startGame(){
     currentPhase = phases.strategy;
     $("#t").addClass(currentPhase.name);
 
@@ -388,45 +359,31 @@ function startGame(){
     });
     
     $(".evidenceScore").text("evidence: " + evid_count);
-    $(".return_to_puzzles").show("slow");
+    $(".return_to_puzzles").show();
     $(".continue").hide();
 
     ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
 
-function onPuzzleButton(){
-    if($(".puzzle_list").is(":visible")){
-        $(".puzzle_list").hide();
-    }else{
-        $(".puzzle_list").show();
-    }
-}
-
 function onSelect(){
-    var clickedPuzzle = $(this);
-    console.log(clickedPuzzle);
+    var clickedPuzzle = $(this).find(":selected");
     puzzle = clickedPuzzle.data("puzzle");
-    console.log(puzzle);
-    currentCategory = clickedPuzzle.attr("category");
-    currentIndex = clickedPuzzle.attr("index");
     $("#puzzle_name").text(clickedPuzzle.text());
-    var i = 0;
-    $(".cell").each(function(){
+    $(".cell").each(function(i){
         $(this).text("");
         $(this).removeClass("known");
         if(puzzle[i]>0){
             $(this).text(puzzle[i]);
             $(this).addClass("known");
         }
-        i++;
     });
+    $(".start_button").show();
 }
 
 function onReturn(){
     currentPhase = phases.start;
     puzzle = puzzles["easy"][0];
     console.log(puzzle);
-    var i = 0;
     $("#t").remove();
     init();
     $(".return_to_puzzles").hide();
@@ -477,13 +434,12 @@ function tacticsClick(t){
             total_evid_count += evid_count;
             evid_count = 0; //reset evid
             t.removeClass("proven")
-            t.removeClass("proven-optimal");
+            t.removeClass("optimal");
             t.addClass("known")
             ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
 
             var current_state = JSON.stringify(buildBoardRepresentation("known"));
             localStorage.setItem(puzzle_string, current_state);
-            console.log(localStorage.getItem(puzzle_string));
         }else{
             ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
         }
@@ -523,9 +479,6 @@ function tacticsClick(t){
 function startUpdate(){
     console.log("update start");
     var ind = parseInt($(this).attr("data-index"));
-    if(puzzle[ind] != 0){
-        $(this).addClass("known");
-    }
 }
 
 //Strategy update
@@ -535,11 +488,10 @@ function strategyUpdate(){
     // $("#t").removeClass()
     // $("#t").addClass("strategy")
     $(".description").text("Select a conclusion cell to prove.");
-    var i = 0;
     var won = true;
     evid_count = 0;
     cellPar = 0;
-    $(".cell").each(function(){
+    $(".cell").each(function(i){
         var t = $(this);
         t.text(solved_puzzle[i]);
 
@@ -548,7 +500,6 @@ function strategyUpdate(){
         }
 
         t.removeClass("evidence");
-        i++;
     });
 
     if(won){
@@ -637,12 +588,10 @@ function buildBoardRepresentation(clazz){
 
 function cheat(){
     console.log(solution_board)
-    var i = 0;
-    $(".cell").each(function(){
+    $(".cell").each(function(i){
         if(solution_board[i] > 0){
             $(this).addClass("evidence");
         }
-        i++;
     });
     currentPhase.update();
     ga('send', {hitType: 'event', eventCategory: 'Cheat', eventAction: 'cheat'});
@@ -651,7 +600,7 @@ function cheat(){
 function prove(){
     var t = $(".proven");
     total_evid_count += evid_count;
-    t.removeClass("proven proven-optimal conclusion")
+    t.removeClass("proven optimal conclusion")
     t.addClass("known")
     callPar = 0;
     

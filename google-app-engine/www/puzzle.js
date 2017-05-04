@@ -15,8 +15,7 @@ function loadPuzzles(){
 
 	for(var puzzle_catagory in puzzles){
 		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
-			var a = $("<li>");
-			a.addClass("puzzle_selector");
+			var a = $("<option>");
 			a.attr("category", puzzle_catagory);
 			a.attr("index", i);
 			a.text(puzzle_catagory+" "+(i));
@@ -30,28 +29,25 @@ function loadPuzzles(){
 		var nytMedium = data.medium.puzzle_data.puzzle;
 		var nytHard = data.hard.puzzle_data.puzzle;
 
-		var e = $("<li>");
+		var e = $("<option>");
 		e.addClass("puzzle_selector");
 		e.text("nyt easy");
 		e.data("puzzle", nytEasy);
 		$(".puzzle_list").append(e);
 
-		var m = $("<li>");
+		var m = $("<option>");
 		m.addClass("puzzle_selector");
 		m.text("nyt medium");
 		m.data("puzzle", nytMedium);
 		$(".puzzle_list").append(m);
 
-		var h = $("<li>");
+		var h = $("<option>");
 		h.addClass("puzzle_selector");
 		h.text("nyt hard");
 		h.data("puzzle", nytHard);
 		$(".puzzle_list").append(h);
 	});
-
-	$(".puzzle_list").hide();
 }
-
 
 //This is an almost completed puzzle array for testing:
 //[1, 4, 0, 3, 2, 9, 6, 8, 0, 0, 8, 9, 1, 6, 4, 2, 7, 3, 6, 3, 2, 8, 5, 7, 4, 1, 9, 2, 7, 8, 5, 1, 6, 9, 3, 4, 4, 9, 5, 7, 3, 8, 1, 6, 2, 3, 1, 6, 9, 4, 2, 7, 5, 8, 9, 5, 3, 4, 7, 1, 8, 2, 6, 8, 2, 1, 6, 9, 5, 3, 4, 7, 7, 6, 4, 2, 8, 3, 5, 9, 1]

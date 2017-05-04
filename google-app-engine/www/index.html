@@ -71,36 +71,34 @@
             <h1>proofd<span onClick="showCheat()">o</span>ku</h1>
             <p class="description">Welcome to proofdoku.</p>
             <div class="ultimate_wrapper">
-                <div class="start_button">start</div>
-                <div class="puzzle_hvr">
-                    <div tabindex="0" class="puzzle_button">difficulty</div>
-                </div>
-                <ul class="puzzle_list">
-                </ul>
+                <select class="puzzle_list">
+                    <option disabled selected>Select a puzzle</option>
+                </select>
+                <button class="start_button">start</button>
             </div>
-            <div class="return_to_puzzles">return to puzzles</div>
+            <button class="return_to_puzzles">return to puzzles</div>
             <div class="cheat">
                 <button onclick="cheat()">cheat</button>
                 <button onclick="prove()">prove</button>
             </div>
-            <div class="continue">
-                <div class="yes">yes</div>
-                <div class="no">no</div>
-            </div>
         </div>
 
         <div class="center">
-            <div id="puzzle_name">easy 1</div>
-            <a href="https://docs.google.com/a/ucsc.edu/forms/d/e/1FAIpQLScw1XYquF950D1G2tVxVsTO2_yaSGgRIXpIJxkhj7JmeHbUmA/viewform?usp=sf_link" target="_blank" class="feedback">
-                    <div>feedback</div>
-            </a>
+            <div id="puzzle_name">&nbsp;</div>
+        </div>
+
+        <div class="footer">
+            <a href="https://docs.google.com/a/ucsc.edu/forms/d/e/1FAIpQLScw1XYquF950D1G2tVxVsTO2_yaSGgRIXpIJxkhj7JmeHbUmA/viewform?usp=sf_link" target="_blank">feedback</a>
+            |
+            <a href="#">credits</a>
+            |
+            <a href="#">privacy</a>
         </div>
         
         <div class="right">
             <div class="scores">
                 <p class = "evidenceScore"></p>
                 <p class = "parScore"></p>
-                <hr>
                 <p class = "tScore"></p>
                 <p class = "tParScore"></p>
                 <div class="sk-cube-grid">
