@@ -288,6 +288,7 @@ function recomputeInferences() {
             }
         }else{
             conclusion.removeClass("proven");
+            conclusion.removeClass("proven-optimal");
         }
 
         //set cell ambiguity
