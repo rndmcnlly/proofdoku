@@ -114,7 +114,7 @@ function clingo(program, args, tag) {
 function solvePuzzle(puzzle, callback){
     var clue_str = convertPuzzleToFacts(puzzle, "clue");
     var program = inferences_code + clue_str;
-    var options =  "--outf=2 --stats=2 2";
+    var options =  "--outf=2 --stats=2";
     //when solver is finished
 
     clingo(program, options, "solve_puzzle").then(function(msg){
