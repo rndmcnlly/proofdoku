@@ -1,4 +1,7 @@
 cron:
  - description: "Scrape daily puzzles from the New York Times"
-   url: /tasks/nyt_puzzle_scrape
+   url: /tasks/scrape/nyt
+   schedule: every 6 hours
+ - description: "Scrape daily puzzles from USA Toay"
+   url: /tasks/scrape/usa
    schedule: every 6 hours

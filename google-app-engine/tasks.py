@@ -4,27 +4,36 @@ import webapp2
 
 import cloudstorage
 from google.appengine.api import app_identity
-from scraper import scrape
 
-class NytPuzzleScrape(webapp2.RequestHandler):
-    def get(self):
+from scraper import nyt_scrape, usa_scrape
+
+SCRAPER_MAPPING = {
+    'usa': usa_scrape,
+    'nyt': nyt_scrape,
+}
+
+class PuzzleScrape(webapp2.RequestHandler):
+
+    def get(self, site):
+
+        assert site in SCRAPER_MAPPING
 
         bucket_name = app_identity.get_default_gcs_bucket_name()
 
-        filename = '/' + bucket_name + '/nyt-daily.json'
+        path = '/' + bucket_name + '/' + site + '.json'
 
         self.response.headers['Content-type'] = 'text/plain'
-        self.response.write('Writing to ' + filename + '...\n\n')
+        self.response.write('Writing to ' + path + '...\n\n')
 
         try:
 
             gcs_file = cloudstorage.open(
-                filename,
+                path,
                 'w',
                 content_type='application/json',
             )
 
-            contents = scrape()
+            contents = SCRAPER_MAPPING[site]()
             self.response.write(contents)
 
             gcs_file.write(contents)
@@ -36,4 +45,4 @@ class NytPuzzleScrape(webapp2.RequestHandler):
 
         self.response.write('\n\nDone.\n')
 
-app = webapp2.WSGIApplication([('/tasks/nyt_puzzle_scrape', NytPuzzleScrape)])
+app = webapp2.WSGIApplication([('/tasks/scrape/(\w+)', PuzzleScrape)])
