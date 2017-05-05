@@ -14,7 +14,7 @@ p, h1{
     float: left;
     width: 25%;
     margin-left:10%;
-    margin-right: 20px;
+    margin-right: 10px;
     height: 100%;
 }
 .center{
@@ -30,25 +30,24 @@ p, h1{
     margin-left: 20px;
 }
 
+#footer{
+    position: absolute;
+    bottom: 0;
+}
+
+#bottom-links li{
+    font-size: 12px;
+    display: inline;
+    list-style-type: none;
+    padding-right: 30px;
+}
+#bottom-links li a{ color: white; }
+#bottom-links li a:hover{ text-decoration:none; }
+
 .description{
     margin-bottom: 100px;
 }
 
-table{
-    border: 3px solid white;
-    border-collapse: collapse;
-}
-th, td{
-    /*border: 1px solid white;*/
-}
-.lockin_button{
-    border: 2px solid white;
-    height: 2em;
-    width: 100px;
-    text-align: center;
-    vertical-align: middle;
-    margin-top: 100px;
-}
 .ultimate_wrapper{
   position: fixed;
 }
@@ -94,6 +93,7 @@ th, td{
     line-height: 2em;
     float: left;
 }
+
 .victory{
   background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
   background-size: 1800% 1800%;
@@ -102,9 +102,7 @@ th, td{
   -z-animation: rainbow 8s ease infinite;
   -o-animation: rainbow 8s ease infinite;
   animation: rainbow 8s ease infinite;
-
 }
-
 @-webkit-keyframes rainbow {
     0%{background-position:0% 82%}
     50%{background-position:100% 19%}
@@ -126,6 +124,16 @@ th, td{
     100%{background-position:0% 82%}
 }
 
+table{
+    border: 3px solid white;
+    border-collapse: collapse;
+}
+.right_border{
+    border-right: 3px solid white;
+}
+.bottom_border{
+    border-bottom: 3px solid white;
+}
 .cell{
     width: 2em;
     height: 2em;
@@ -135,9 +143,9 @@ th, td{
     font-size: 120%;
     color: transparent;
     /*color: #c9daf8;
-    /*background-color: #6d9eeb;*/
-    
+    /*background-color: #6d9eeb;*/  
 }
+
 .strategy .cell:not(.known):hover {
   background-color: #c9daf8 !important;
 }
@@ -201,25 +209,7 @@ th, td{
 .tactics .known:hover {
   background-color: gray;
 }
-.right_border{
-    border-right: 3px solid white;
-}
-.bottom_border{
-    border-bottom: 3px solid white;
-}
 
-.feedback-old{
-    border: 2px solid white;
-    height: 2em;
-    width: 100px;
-    text-align: center;
-    vertical-align: middle;
-    line-height: 2em;
-    position: fixed;
-    bottom: 0;
-    text-decoration: none;
-    color: white;
-}
 
 .sk-cube-grid {
   width: 40px;
@@ -354,6 +344,7 @@ th, td{
   bottom: -4px;
   left: -4px;
 }
+
 .puzzle_list {
     padding-left: 115px;
 }
