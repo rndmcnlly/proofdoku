@@ -77,7 +77,7 @@ function clingo(program, args, tag) {
         ga('send', {hitType: 'event', eventCategory: 'Cache', eventAction: 'miss', eventLabel: tag});
         var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
         var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
-
+        var fill_start = performance.now();
         cache.items[key] = $.ajax({
             type: 'POST',
             url: url,
@@ -85,6 +85,10 @@ function clingo(program, args, tag) {
             processData: false,
             contentType: 'text/gringo',
             dataType: 'text'
+        }).done(function() {
+            var fill_end = performance.now();
+            var duration = fill_end - fill_start;
+            ga('send', {hitType: 'event', eventCategory: 'Cache', eventAction: 'fill', eventLabel: tag, eventValue: duration});
         });
 
         cache.recent_keys.unshift(key); // put this key at the front of the list
