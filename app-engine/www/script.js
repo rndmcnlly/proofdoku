@@ -545,6 +545,26 @@ function tacticsClick(t){
 }
 
 //--PHASE UPDATE FUNCTIONS-------------------
+function tutorial(){
+    part1_board = [ 0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,1,1,1,0,0,0,
+                    0,0,0,1,0,1,0,0,0,
+                    0,0,0,1,1,1,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0]
+    part2_board = []
+
+    $(".cell").each(function(){
+        var cell = $(this);
+        var index = parseInt(cell.attr("data-index"))
+        if(part1_board[index] == 0){
+            cell.text("");
+        }
+    })
+}
+
 //Start update
 function startUpdate(){
     console.log("update start");
@@ -586,6 +606,7 @@ function strategyUpdate(){
             eventAction: 'finish'
         });
     }
+    //tutorial();
 }
 
 //Tactics update
