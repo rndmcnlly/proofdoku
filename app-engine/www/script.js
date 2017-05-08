@@ -53,6 +53,23 @@ $(document).ready(function() {
     inferences_code = $("#inferences").text(); //get inferences clingo code
     hints_code = $("#hints").text(); //get hints clingo code
     loadPuzzles();
+    if(window.location.hash){
+        var hash = window.location.hash.substring(1);
+        var usr_puzzle = new Array();
+        for(var i=0; i<hash.length; i++){
+            if(!isNaN(parseInt(hash[i]))){
+                usr_puzzle[i] = parseInt(hash[i]);
+            }else if(hash[i] == "."){
+                usr_puzzle[i] = 0;
+            }
+        }
+        if(usr_puzzle.length != 81){
+            alert("Invalid puzzle");
+        }else{
+            puzzle = usr_puzzle;
+            console.log(usr_puzzle);
+        }
+    }
     init(); //generate the table and fill
     $(".cell").each(currentPhase.update);
 
