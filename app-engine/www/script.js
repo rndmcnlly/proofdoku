@@ -653,6 +653,13 @@ function tacticsUpdate(){
 
 //Victory update
 function victoryUpdate(){
+    $(".cell").each(function(){
+        var index = parseInt($(this).attr("data-index"))
+        if(puzzle[index]==0){
+            $(this).css("color", "red");
+        }
+    })
+    console.log(puzzle)
     console.log("YOU WON!!");
     $("#t").addClass("victory")
     $(".description").text("QED")
