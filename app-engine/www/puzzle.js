@@ -25,7 +25,7 @@ function loadPuzzles(){
 		}
 	}
 
-	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/nyt-daily.json", function(data) {
+	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/nyt.json", function(data) {
 		var nytEasy = data.easy.puzzle_data.puzzle;
 		var nytMedium = data.medium.puzzle_data.puzzle;
 		var nytHard = data.hard.puzzle_data.puzzle;
@@ -48,6 +48,16 @@ function loadPuzzles(){
 		h.data("puzzle", nytHard);
 		$(".puzzle_list").append(h);
 	});
+
+	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json", function(data){
+		var usa_puzzle = data.board;
+
+		var u = $("<li>");
+		u.addClass("puzzle_selector");
+		u.text("USA Today");
+		u.data("puzzle", usa_puzzle);
+		$(".puzzle_list").append(u);
+	})
 
 	$(".puzzle_list").hide();
 }

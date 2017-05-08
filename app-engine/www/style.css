@@ -128,12 +128,6 @@ table{
     border: 3px solid white;
     border-collapse: collapse;
 }
-.right_border{
-    border-right: 3px solid white;
-}
-.bottom_border{
-    border-bottom: 3px solid white;
-}
 .cell{
     width: 2em;
     height: 2em;
@@ -144,6 +138,12 @@ table{
     color: transparent;
     /*color: #c9daf8;
     /*background-color: #6d9eeb;*/  
+}
+.bottom_border{
+    border-bottom: 3px solid white;
+}
+.right_border{
+    border-right: 3px solid white;
 }
 
 .strategy .cell:not(.known):hover {
