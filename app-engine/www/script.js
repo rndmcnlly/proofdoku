@@ -545,7 +545,10 @@ function tacticsClick(t){
 }
 
 //--PHASE UPDATE FUNCTIONS-------------------
+
+//call this function at end of strategyUpdate if tutorial board is chosen
 function tutorial(){
+    $(".description").text("Welcome to the tutorial");
     part1_board = [ 0,0,0,0,0,0,0,0,0,
                     0,0,0,0,0,0,0,0,0,
                     0,0,0,0,0,0,0,0,0,
@@ -553,14 +556,24 @@ function tutorial(){
                     0,0,0,1,0,1,0,0,0,
                     0,0,0,1,1,1,0,0,0,
                     0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
                     0,0,0,0,0,0,0,0,0]
-    part2_board = []
+
+    part2_board = [ 0,0,0, 1,0,0, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 1,0,0, 0,1,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    1,0,0, 0,0,1, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,0,1, 0,0,0]
 
     $(".cell").each(function(){
         var cell = $(this);
         var index = parseInt(cell.attr("data-index"))
         if(part1_board[index] == 0){
-            cell.text("");
+            cell.css("color", "blue");
         }
     })
 }
