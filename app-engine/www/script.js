@@ -501,6 +501,7 @@ function tacticsClick(t){
 
         if(t.hasClass("proven")){ //the player has provoided sufficient evidence
             total_evid_count += evid_count;
+            totalPar += cellPar
             evid_count = 0; //reset evid
             t.removeClass("proven")
             t.removeClass("proven-optimal");
@@ -666,7 +667,7 @@ function victoryUpdate(){
 }
 
 function updateScore(par){
-    //$(".tScore").text("total evid_count: " + total_evid_count);
+    $(".tScore").text("total: " + total_evid_count +"/"+ totalPar);
     //$(".tParScore").text("total par: "+ totalPar);
     $(".evidenceScore").text("evidence: " + evid_count + "/" + cellPar);
 }
