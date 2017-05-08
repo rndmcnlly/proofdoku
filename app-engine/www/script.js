@@ -56,15 +56,19 @@ $(document).ready(function() {
     if(window.location.hash){
         var hash = window.location.hash.substring(1);
         var usr_puzzle = new Array();
+        var ind = 0;
         for(var i=0; i<hash.length; i++){
             if(!isNaN(parseInt(hash[i]))){
-                usr_puzzle[i] = parseInt(hash[i]);
+                usr_puzzle[ind] = parseInt(hash[i]);
+                ind++;
             }else if(hash[i] == "."){
-                usr_puzzle[i] = 0;
+                usr_puzzle[ind] = 0;
+                ind++;
             }
         }
         if(usr_puzzle.length != 81){
             alert("Invalid puzzle");
+            console.log(usr_puzzle);
         }else{
             puzzle = usr_puzzle;
             console.log(usr_puzzle);
