@@ -465,7 +465,6 @@ function onCellClick(){
     var col;
     var cell = $(this); //t is the clicked cell
 
-    
     //get row and col number
     row = cell.attr("data-row");
     col = cell.attr("data-col");
@@ -508,6 +507,7 @@ function tacticsClick(t){
             t.addClass("known")
             ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
 
+            //save board state to local storage
             var current_state = JSON.stringify(buildBoardRepresentation("known"));
             localStorage.setItem(puzzle_string, current_state);
             console.log(localStorage.getItem(puzzle_string));
@@ -547,7 +547,7 @@ function tacticsClick(t){
 
 //--PHASE UPDATE FUNCTIONS-------------------
 
-//call this function at end of strategyUpdate if tutorial board is chosen
+//***TODO: call this function at end of strategyUpdate if tutorial board is chosen
 function tutorial(){
     $(".description").text("Welcome to the tutorial");
     part1_board = [ 0,0,0,0,0,0,0,0,0,
@@ -590,28 +590,23 @@ function startUpdate(){
 
 //Strategy update
 function strategyUpdate(){
-    recomputeHints();
-
-    // $("#t").removeClass()
-    // $("#t").addClass("strategy")
     $(".description").text("Select a conclusion cell to prove.");
-    var i = 0;
+    recomputeHints();
     var won = true;
     evid_count = 0;
     cellPar = 0;
     $(".cell").each(function(){
-        var t = $(this);
-        t.text(solved_puzzle[i]);
+        var cell = $(this);
+        var i = parseInt(cell.attr("data-index"))
 
-        if(!$(this).hasClass("known")){
+        cell.text(solved_puzzle[i]);
+        if(!$(this).hasClass("known")){ //check if all cells have been proven
             won = false
         }
-
-        t.removeClass("evidence");
-        i++;
+        cell.removeClass("evidence");
     });
 
-    if(won){
+    if(won){ //all cells were proven (known)
         currentPhase = phases.victory;
         currentPhase.update();
         ga('send', {
@@ -625,12 +620,9 @@ function strategyUpdate(){
 
 //Tactics update
 function tacticsUpdate(){
-    // $("#t").removeClass()
-    // $("#t").addClass("tactics")
-
     $(".description").text("Select evidence to prove conclusion.");
     var index = parseInt($(".conclusion").attr("data-index"));
-    //evid_count = 0;
+
     $(".cell").each(function(){
         var t = $(this);
         if(!t.hasClass("known") && !t.hasClass("conclusion")){
@@ -646,10 +638,6 @@ function tacticsUpdate(){
 
     });
     recomputeInferences();
-
-    //update evid_count
-    //$(".evidenceScore").text("evidence: " + evid_count);
-    //$(".parScore").text("par " + cellPar);
 }
 
 //Victory update
@@ -668,7 +656,6 @@ function victoryUpdate(){
 
 function updateScore(par){
     $(".tScore").text("total: " + total_evid_count +"/"+ totalPar);
-    //$(".tParScore").text("total par: "+ totalPar);
     $(".evidenceScore").text("evidence: " + evid_count + "/" + cellPar);
 }
 
