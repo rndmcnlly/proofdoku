@@ -86,10 +86,6 @@ $(document).ready(function() {
     $(".return_to_puzzles").click(onReturn);
 });
 
-
-
-
-
 function recomputeBestSolution(){
     var board = buildBoardRepresentation("known");
     var row = $(".conclusion").attr("data-row");
@@ -101,26 +97,24 @@ function recomputeBestSolution(){
         console.log("computed best solution "+ cellPar);
         updateScore();
     });
-
 }
 
-
-
 function recomputeHints() {
-    var board = buildBoardRepresentation("known"); //an array of all "known" cells
     $("#t").addClass("noClick");
+    var board = buildBoardRepresentation("known"); //an array of all "known" cells
     
-    computeHints(board, function(hints) {
-        //console.log(hints);
-        var i = 0;
+    computeHints(board, function(hints_board) {
+
+        //add hint class to cells from hints[]
         $(".cell").each(function(){
-            if(hints[i]==1 && currentPhase == phases.strategy){
+            var i = parseInt($(this).attr("data-index"))
+            if(hints_board[i]==1 && currentPhase == phases.strategy){
                 $(this).addClass("hint");
             }else{
                 $(this).removeClass("hint");
             }
-            i++;
         });
+
         $("#t").removeClass("noClick");
         console.log("computed hints")
     });
@@ -131,10 +125,8 @@ function recomputeInferences() {
     $(".sk-cube-grid").show();
 
     var conclusion = $(".conclusion").first();
-
     var evidence_set = buildBoardRepresentation("evidence")
 
-    //we call computeInferences
     computeInferences(evidence_set, conclusion, function(inf_board) {
         
         //check if conclusion cell has 1 possibility
@@ -152,7 +144,7 @@ function recomputeInferences() {
             conclusion.removeClass("proven-optimal");
         }
 
-        //set cell ambiguity
+        //set cell ambiguity for highlighting
         $(".cell").each(function () {
             var cell = $(this);
             cell.attr("data-ambiguity", inf_board[cell.attr("data-index")].length);

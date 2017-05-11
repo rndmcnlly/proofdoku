@@ -4,12 +4,12 @@ function solvePuzzle(puzzle, callback){
     var clue_str = convertPuzzleToFacts(puzzle, "clue");
     var program = inferences_code + clue_str;
     var options =  "--outf=2 --stats=2";
-    //when solver is finished
 
     clingo(program, options, "solve_puzzle").then(function(msg){
+        
+        //parse result obj and fill board array with puzzle solution
         var s_puzzle=[];
         var results = JSON.parse(msg);
-        
         var facts = results["Call"][0]["Witnesses"][0]["Value"];
         for(var i in facts){
             var m = facts[i].match(/fill\((\d),(\d),(\d)\)/);
@@ -19,11 +19,11 @@ function solvePuzzle(puzzle, callback){
             s_puzzle[(row-1)*9+(col-1)] = value;
         }
 
-        //console.log(s_puzzle);
         callback(s_puzzle);
     });
 }
 
+//take clue board and conclusion position and determine optimal set for proof
 function computeBestSolution(board, conclusion_row, conclusion_col, callback){
     var clues_str = convertPuzzleToFacts(board, "clue");
     var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
@@ -36,9 +36,12 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
         var best_solution_board = [];
         var par = 0;
         
+        //initialize board to all 0s
         for(var i=0; i<81; i++){
             best_solution_board[i] = 0;
         }
+
+        //parse result obj and mark evidence loaction on board array
         var result = JSON.parse(msg);
         var solution = result["Call"][0]["Witnesses"][0]["Value"];
         for(var i = 1; i < solution.length; i++){
@@ -50,14 +53,14 @@ function computeBestSolution(board, conclusion_row, conclusion_col, callback){
             var col = parseInt(m[2]);
 
             best_solution_board[(row-1)*9+(col-1)] = 1;
-            par++;
+            par++; //count number of evid required for proof
         }
         callback(best_solution_board, par);
-
     });
 
 }
 
+//take clue board and determine conclusion with least evidence required
 function computeHints(board, callback){
     var clues_str = convertPuzzleToFacts(board, "clue");
     var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
@@ -89,7 +92,8 @@ function computeHints(board, callback){
 
 }
 
-function computeInferences(evidence_set, conclusion, callback){
+//take evidence set and find inferences based on current evidence
+function computeInferences(evidence_set, callback){
     var clue_str = convertPuzzleToFacts(evidence_set, "clue");
     var inf_board = [];
     //run clingo solver+clues
