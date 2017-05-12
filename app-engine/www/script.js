@@ -29,8 +29,7 @@ var totalPar = 0;
 
 var puzzle = puzzles.easy[0];
 var puzzle_string;
-var currentCategory = "easy";
-var currentIndex = 0;
+
 
 //this should begin empty and be filled by solvePuzzle     
 var solved_puzzle = null;
@@ -268,8 +267,6 @@ function onSelect(){
     console.log(clickedPuzzle);
     puzzle = clickedPuzzle.data("puzzle");
     console.log(puzzle);
-    currentCategory = clickedPuzzle.attr("category");
-    currentIndex = clickedPuzzle.attr("index");
     $("#puzzle_name").text(clickedPuzzle.text());
     var i = 0;
     $(".cell").each(function(){
