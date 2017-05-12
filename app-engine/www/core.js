@@ -136,6 +136,42 @@ var core = new function(){
 
     }
 
+    this.computeTacticsHints = function(board, conclusion_row, conclusion_col, par, callback){
+        var clues_str = convertPuzzleToFacts(board, "clue");
+        var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
+        var conclusion_str = ":- not conclusion("+conclusion_row+","+conclusion_col+").";
+        var unpremise_str = "unpremise(I,J) :- clued(I,J), not premise(I,J). #show premise/2. #show unpremise/2.";
+
+        var program = arguments_code + clues_str + fills_str + conclusion_str + unpremise_str;
+        var options = `--enum-mode=cautious --opt-mode=optN --outf=2`;
+
+        clingo.solve(program, options, "tactics_hints").then(function(msg){
+            var hint_board = [];
+            for(var i=0; i<81; i++){
+                hint_board[i] = 0;
+            }
+            var results = JSON.parse(msg);
+            var witnesses = results["Call"][0]["Witnesses"];
+            var witness = witnesses[witnesses.length-1]["Value"];
+            for(var i in witness){
+                var m = witness[i].match(/premise\((\d),(\d)\)/);
+                if(m){
+                    var row = parseInt(m[1]);
+                    var col = parseInt(m[2]);
+                    hint_board[(row-1)*9+(col-1)] = 1;
+                }
+
+                var unm = witness[i].match(/unpremise\((\d),(\d)\)/);
+                if(unm){
+                    var row = parseInt(unm[1]);
+                    var col = parseInt(unm[2]);
+                    hint_board[(row-1)*9+(col-1)] = -1;
+                }
+            }
+
+            callback(hint_board);
+        });
+    }
 
     //take evidence set and find inferences based on current evidence
     this.computeInferences = function(evidence_set, callback){

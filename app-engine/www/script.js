@@ -96,6 +96,7 @@ function recomputeBestSolution(){
         cellPar = par;
         console.log("computed best solution "+ cellPar);
         updateScore();
+        recomputeTacticsHints();
     });
 }
 
@@ -118,6 +119,30 @@ function recomputeStrategyHints() {
 
         $("#t").removeClass("noClick");
         console.log("computed hints")
+    });
+}
+
+function recomputeTacticsHints() {
+    //$("#t").addClass("noClick");
+    var board = buildBoardRepresentation("known"); //an array of all "known" cells
+    var row = $(".conclusion").attr("data-row");
+    var col = $(".conclusion").attr("data-col");
+    
+    core.computeTacticsHints(board, row, col, cellPar, function(hints_board) {
+
+        //add hint class to cells from hints[]
+        // $(".cell").each(function(){
+        //     var i = parseInt($(this).attr("data-index"))
+        //     if(hints_board[i]==1 && currentPhase == phases.strategy){
+        //         $(this).addClass("is_strategy_hint");
+        //     }else{
+        //         $(this).removeClass("strategy_hint");
+        //         $(this).removeClass("is_strategy_hint");
+        //     }
+        // });
+
+        // $("#t").removeClass("noClick");
+        console.log("Tactics hints: "+hints_board);
     });
 }
 
