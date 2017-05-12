@@ -15,7 +15,7 @@ var core = new function(){
             #show fill/3.
             `;
 
-    var hints_code = `
+    var arguments_code = `
             num(1..9).
 
             cage(I,J, ((((I-1) / 3) * 3) + ((J-1) / 3)) + 1) :- num(I); num(J).
@@ -73,7 +73,7 @@ var core = new function(){
         var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
         var conclusion_str = ":- not conclusion("+conclusion_row+","+conclusion_col+").";
 
-        var program = hints_code + clues_str + fills_str + conclusion_str + "#show premise/2.";
+        var program = arguments_code + clues_str + fills_str + conclusion_str + "#show premise/2.";
         var options = "--quiet=1 --outf=2";
 
         clingo.solve(program, options, "best_solution").then(function(msg){
@@ -105,10 +105,10 @@ var core = new function(){
     }
 
     //take clue board and determine conclusion with least evidence required
-    this.computeHints = function(board, callback){
+    this.computeStrategyHints = function(board, callback){
         var clues_str = convertPuzzleToFacts(board, "clue");
         var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
-        var program = hints_code + clues_str + fills_str;
+        var program = arguments_code + clues_str + fills_str;
         var options = "--outf=2 --quiet=1 --trans-ext=all";
 
         clingo.solve(program, options, "strategy_hints").then(function(msg){
@@ -135,6 +135,7 @@ var core = new function(){
         });
 
     }
+
 
     //take evidence set and find inferences based on current evidence
     this.computeInferences = function(evidence_set, callback){

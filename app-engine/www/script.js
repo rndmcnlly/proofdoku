@@ -99,20 +99,20 @@ function recomputeBestSolution(){
     });
 }
 
-function recomputeHints() {
+function recomputeStrategyHints() {
     $("#t").addClass("noClick");
     var board = buildBoardRepresentation("known"); //an array of all "known" cells
     
-    core.computeHints(board, function(hints_board) {
+    core.computeStrategyHints(board, function(hints_board) {
 
         //add hint class to cells from hints[]
         $(".cell").each(function(){
             var i = parseInt($(this).attr("data-index"))
             if(hints_board[i]==1 && currentPhase == phases.strategy){
-                $(this).addClass("ishint");
+                $(this).addClass("is_strategy_hint");
             }else{
-                $(this).removeClass("hint");
-                $(this).removeClass("ishint");
+                $(this).removeClass("strategy_hint");
+                $(this).removeClass("is_strategy_hint");
             }
         });
 
@@ -425,7 +425,7 @@ function startUpdate(){
 //Strategy update
 function strategyUpdate(){
     $(".description").text("Select a conclusion cell to prove.");
-    recomputeHints();
+    recomputeStrategyHints();
     var won = true;
     evid_count = 0;
     cellPar = 0;
@@ -468,7 +468,7 @@ function tacticsUpdate(){
                 evid_count++;
             }
         }
-        t.removeClass("hint")
+        t.removeClass("strategy_hint");
 
     });
     recomputeInferences();
@@ -537,7 +537,9 @@ function exportPuzzle(){
 }
 
 function getHint(){
-    $(".ishint").addClass("hint");
+    if(currentPhase == phases.strategy){
+        $(".is_strategy_hint").addClass("strategy_hint");
+    }
 }
 
 //Creates an array of all cells with particular class
