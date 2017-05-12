@@ -27,9 +27,6 @@ var cellPar = 0;
 var total_evid_count = 0;
 var totalPar = 0;
 
-var inferences_code;
-var hints_code;
-
 var puzzle = puzzles.easy[0];
 var puzzle_string;
 var currentCategory = "easy";
@@ -42,8 +39,6 @@ var all_evidence = [];
 var solution_board;
 
 $(document).ready(function() {
-    inferences_code = $("#inferences").text(); //get inferences clingo code
-    hints_code = $("#hints").text(); //get hints clingo code
     loadPuzzles();
     if(window.location.hash){
         var hash = window.location.hash.substring(1);
@@ -97,7 +92,7 @@ function recomputeBestSolution(){
     var row = $(".conclusion").attr("data-row");
     var col = $(".conclusion").attr("data-col");
 
-    computeBestSolution(board, row, col, function(best_solution, par){
+    core.computeBestSolution(board, row, col, function(best_solution, par){
         solution_board = best_solution;
         cellPar = par;
         console.log("computed best solution "+ cellPar);
@@ -109,7 +104,7 @@ function recomputeHints() {
     $("#t").addClass("noClick");
     var board = buildBoardRepresentation("known"); //an array of all "known" cells
     
-    computeHints(board, function(hints_board) {
+    core.computeHints(board, function(hints_board) {
 
         //add hint class to cells from hints[]
         $(".cell").each(function(){
@@ -133,7 +128,7 @@ function recomputeInferences() {
 
     var evidence_set = buildBoardRepresentation("evidence")
 
-    computeInferences(evidence_set, function(inf_board) {
+    core.computeInferences(evidence_set, function(inf_board) {
         
         var conclusion = $(".conclusion").first();
         var ind = parseInt(conclusion.attr("data-index"));
@@ -245,7 +240,7 @@ function startGame(){
     currentPhase = phases.strategy;
     $("#t").addClass(currentPhase.name);
 
-    solvePuzzle(puzzle, function(s_puzzle){
+    core.solvePuzzle(puzzle, function(s_puzzle){
         solved_puzzle = s_puzzle;
         console.log("puzzle solved")
         currentPhase.update();
