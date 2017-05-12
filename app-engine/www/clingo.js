@@ -1,3 +1,9 @@
+var cache = {
+    recent_keys: [],
+    items: {},
+    max_items: 100
+};
+
 //Google cloud function that runs clingo functions on remote server
 function clingo(program, args, tag) {
 

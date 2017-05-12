@@ -120,7 +120,6 @@ function computeInferences(evidence_set, callback){
             inf_board[(row-1)*9+(col-1)].push(value);
         }
         callback(inf_board);
-
     });
 }
 

@@ -20,19 +20,12 @@ var phases = {
     "tactics": new Phase(tacticsUpdate, tacticsClick, "tactics"),
     "victory": new Phase(victoryUpdate, function(){}, "victory")
 };
-
 var currentPhase = phases.start;
 
 var evid_count = 0;
 var cellPar = 0;
 var total_evid_count = 0;
 var totalPar = 0;
-
-var cache = {
-    recent_keys: [],
-    items: {},
-    max_items: 100
-};
 
 var inferences_code;
 var hints_code;
@@ -44,7 +37,6 @@ var currentIndex = 0;
 
 //this should begin empty and be filled by solvePuzzle     
 var solved_puzzle = null;
-
 var all_evidence = [];
 
 var solution_board;
@@ -136,13 +128,14 @@ function recomputeInferences() {
     $("#t").addClass("noClick");
     $(".sk-cube-grid").show();
 
-    var conclusion = $(".conclusion").first();
     var evidence_set = buildBoardRepresentation("evidence")
 
-    computeInferences(evidence_set, conclusion, function(inf_board) {
+    computeInferences(evidence_set, function(inf_board) {
         
-        //check if conclusion cell has 1 possibility
+        var conclusion = $(".conclusion").first();
         var ind = parseInt(conclusion.attr("data-index"));
+
+        //check if conclusion cell has 1 possibility
         if(inf_board[ind].length == 1){
             console.log("*PROVED*");
             conclusion.addClass("proven");
