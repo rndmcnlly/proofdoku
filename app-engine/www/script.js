@@ -71,6 +71,7 @@ $(document).ready(function() {
             onStartClick();
             $(".return_to_puzzles").hide();
             $(".share_puzzle").hide();
+            $(".hint_button").hide();
             $(".center").append("<p>copy the url to share this puzzle</p>");
         }
     }
@@ -88,6 +89,7 @@ $(document).ready(function() {
     //$(".puzzle_selector").click(onSelect);
     $(".return_to_puzzles").click(onReturn);
     $(".share_puzzle").click(exportPuzzle);
+    $(".hint_button").click(getHint);
 });
 
 function recomputeBestSolution(){
@@ -113,9 +115,10 @@ function recomputeHints() {
         $(".cell").each(function(){
             var i = parseInt($(this).attr("data-index"))
             if(hints_board[i]==1 && currentPhase == phases.strategy){
-                $(this).addClass("hint");
+                $(this).addClass("ishint");
             }else{
                 $(this).removeClass("hint");
+                $(this).removeClass("ishint");
             }
         });
 
@@ -197,6 +200,7 @@ function init(){
     $(".sk-cube-grid").hide();
     $(".return_to_puzzles").hide();
     $(".share_puzzle").hide();
+    $(".hint_button").hide();
     $(".cheat").hide();
     $(".continue").hide();
 
@@ -250,6 +254,7 @@ function startGame(){
     $(".evidenceScore").text("evidence: " + evid_count);
     $(".return_to_puzzles").show("slow");
     $(".share_puzzle").show("slow");
+    $(".hint_button").show("slow");
     $(".continue").hide();
 
     ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
@@ -291,6 +296,8 @@ function onReturn(){
     $("#t").remove();
     init();
     $(".return_to_puzzles").hide();
+    $(".share_puzzle").hide();
+    $(".hint_button").hide();
     $(".ultimate_wrapper").show();
     $(".cell").each(currentPhase.update);
 }
@@ -535,4 +542,8 @@ function exportPuzzle(){
     current_state = current_state.slice(1, -1);
     console.log(current_state);
     window.open(baseUrl + "#" +current_state);
+}
+
+function getHint(){
+    $(".ishint").addClass("hint");
 }
