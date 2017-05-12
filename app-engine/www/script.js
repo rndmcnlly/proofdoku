@@ -257,7 +257,7 @@ function startGame(){
     $(".hint_button").show("slow");
     $(".continue").hide();
 
-    ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
+    analytics.send({hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
 }
 
 function onPuzzleButton(){
@@ -329,7 +329,7 @@ function strategyClick(t){
         //evid_count = 0;
         callPar = 0;
         recomputeBestSolution();
-        ga('send', {
+        analytics.send({
             hitType: 'event',
             eventCategory: 'Conclusion',
             eventAction: 'select'
@@ -347,14 +347,14 @@ function tacticsClick(t){
             t.removeClass("proven")
             t.removeClass("proven-optimal");
             t.addClass("known")
-            ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
+            analytics.send({hitType: 'event', eventCategory: 'Conclusion', eventAction: 'prove'});
 
             //save board state to local storage
             var current_state = JSON.stringify(buildBoardRepresentation("known"));
             localStorage.setItem(puzzle_string, current_state);
             console.log(localStorage.getItem(puzzle_string));
         }else{
-            ga('send', {hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
+            analytics.send({hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
         }
 
         callPar = 0;
@@ -369,7 +369,7 @@ function tacticsClick(t){
         if(t.hasClass("evidence")){
             t.removeClass("evidence");
 
-            ga('send', {
+            analytics.send({
                 hitType: 'event',
                 eventCategory: 'Evidence',
                 eventAction: 'remove'
@@ -377,7 +377,7 @@ function tacticsClick(t){
         }else{
             t.addClass("evidence");
 
-            ga('send', {
+            analytics.send({
                 hitType: 'event',
                 eventCategory: 'Evidence',
                 eventAction: 'add'
@@ -451,7 +451,7 @@ function strategyUpdate(){
     if(won){ //all cells were proven (known)
         currentPhase = phases.victory;
         currentPhase.update();
-        ga('send', {
+        analytics.send({
             hitType: 'event',
             eventCategory: 'Game',
             eventAction: 'finish'
@@ -513,7 +513,7 @@ function cheat(){
         i++;
     });
     currentPhase.update();
-    ga('send', {hitType: 'event', eventCategory: 'Cheat', eventAction: 'cheat'});
+    analytics.send({hitType: 'event', eventCategory: 'Cheat', eventAction: 'cheat'});
 }
 
 function prove(){
@@ -527,7 +527,7 @@ function prove(){
     $("#t").removeClass()
     $("#t").addClass(currentPhase.name)
     currentPhase.update();
-    ga('send', {hitType: 'event', eventCategory: 'Cheat', eventAction: 'prove'});
+    analytics.send({hitType: 'event', eventCategory: 'Cheat', eventAction: 'prove'});
 }
 
 function showCheat(){
