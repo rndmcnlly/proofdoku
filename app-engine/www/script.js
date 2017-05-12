@@ -68,14 +68,25 @@ $(document).ready(function() {
         }
         if(usr_puzzle.length != 81){
             alert("Invalid puzzle");
+            var baseUrl = window.location.href.split('#')[0];
+            window.location.replace(baseUrl);
             console.log(usr_puzzle);
         }else{
             puzzle = usr_puzzle;
             console.log(usr_puzzle);
+            init(); //generate the table and fill
+            $(".cell").each(currentPhase.update);
+            onStartClick();
+            $(".return_to_puzzles").hide();
+            $(".share_puzzle").hide();
+            $(".center").append("<p>copy the url to share this puzzle</p>");
         }
     }
-    init(); //generate the table and fill
-    $(".cell").each(currentPhase.update);
+    else{
+        init(); //generate the table and fill
+        $(".cell").each(currentPhase.update);
+    }
+    
 
     $(".start_button").click(onStartClick);
     $(document.body).on("click", ".cell", onCellClick);
@@ -84,6 +95,7 @@ $(document).ready(function() {
     $(".puzzle_button").click(onPuzzleButton);
     //$(".puzzle_selector").click(onSelect);
     $(".return_to_puzzles").click(onReturn);
+    $(".share_puzzle").click(exportPuzzle);
 });
 
 function recomputeBestSolution(){
@@ -191,6 +203,7 @@ function init(){
 
     $(".sk-cube-grid").hide();
     $(".return_to_puzzles").hide();
+    $(".share_puzzle").hide();
     $(".cheat").hide();
     $(".continue").hide();
 
@@ -243,6 +256,7 @@ function startGame(){
     
     $(".evidenceScore").text("evidence: " + evid_count);
     $(".return_to_puzzles").show("slow");
+    $(".share_puzzle").show("slow");
     $(".continue").hide();
 
     ga('send', {hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
@@ -518,4 +532,14 @@ function prove(){
 
 function showCheat(){
     $(".cheat").toggle();
+}
+
+function exportPuzzle(){
+    var baseUrl = document.location.href;
+    console.log(baseUrl);
+    var current_state = JSON.stringify(buildBoardRepresentation("known"));
+    current_state = current_state.replace(/,/g, "");
+    current_state = current_state.slice(1, -1);
+    console.log(current_state);
+    window.open(baseUrl + "#" +current_state);
 }
