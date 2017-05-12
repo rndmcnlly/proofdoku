@@ -25,6 +25,7 @@ function loadPuzzles(){
 		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
 			var a = $("<li>");
 			a.addClass("puzzle_selector");
+			a.addClass("outline_pop");
 			a.attr("category", puzzle_catagory);
 			a.attr("index", i);
 			a.text(puzzle_catagory+" "+(i));
@@ -40,18 +41,21 @@ function loadPuzzles(){
 
 		var e = $("<li>");
 		e.addClass("puzzle_selector");
+		e.addClass("outline_pop");
 		e.text("nyt easy");
 		e.data("puzzle", nytEasy);
 		$(".puzzle_list").append(e);
 
 		var m = $("<li>");
 		m.addClass("puzzle_selector");
+		m.addClass("outline_pop");
 		m.text("nyt medium");
 		m.data("puzzle", nytMedium);
 		$(".puzzle_list").append(m);
 
 		var h = $("<li>");
 		h.addClass("puzzle_selector");
+		h.addClass("outline_pop");
 		h.text("nyt hard");
 		h.data("puzzle", nytHard);
 		$(".puzzle_list").append(h);
@@ -62,6 +66,7 @@ function loadPuzzles(){
 
 		var u = $("<li>");
 		u.addClass("puzzle_selector");
+		u.addClass("outline_pop");
 		u.text("USA Today");
 		u.data("puzzle", usa_puzzle);
 		$(".puzzle_list").append(u);
