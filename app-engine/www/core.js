@@ -139,18 +139,3 @@ function convertPuzzleToFacts(puzzle, fact){
     }
     return facts.join('');
 }
-
-//Creates an array of all cells with particular class
-//everything else filled with 0.
-function buildBoardRepresentation(clazz){
-    var board_set = [];
-    $(".cell").each(function(){
-        var it = $(this);
-        if(it.hasClass(clazz)){
-            board_set.push(parseInt(it.text()));
-        }else{
-            board_set.push(0);
-        }
-    });
-    return board_set;
-}
