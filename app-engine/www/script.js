@@ -117,25 +117,20 @@ function recomputeTacticsHints() {
     
     core.computeTacticsHints(board, row, col, function(hints_board, par) {
 
-        //add hint class to cells from hints[]
-        // $(".cell").each(function(){
-        //     var i = parseInt($(this).attr("data-index"))
-        //     if(hints_board[i]==1 && currentPhase == phases.strategy){
-        //         $(this).addClass("is_strategy_hint");
-        //     }else{
-        //         $(this).removeClass("strategy_hint");
-        //         $(this).removeClass("is_strategy_hint");
-        //     }
-        // });
         $(".cell").each(function(){
             var i = parseInt($(this).attr("data-index"))
             if(hints_board[i] == 1 && currentPhase == phases.tactics){
                 $(this).addClass("is_tactics_hint");
             }else{
+                $(this).removeClass("hint_sparkle");
                 $(this).removeClass("is_tactics_hint");
-                //console.log($(this))
+            }
+
+            if(hints_board[i] == -1 && currentPhase == phases.tactics){
+                //do something with unpremises
             }
         });
+
         cellPar = par;
         updateScore();
         $("#t").removeClass("noClick");
@@ -519,14 +514,15 @@ function updateScore(par){
 
 //OTHER------------------
 
+
+//BROKEN :(
 function cheat(){
     console.log(solution_board)
-    var i = 0;
+
     $(".cell").each(function(){
-        if(solution_board[i] > 0){
+        if($(this).hasClass("is_tactics_hint")){
             $(this).addClass("evidence");
         }
-        i++;
     });
     currentPhase.update();
     analytics.send({hitType: 'event', eventCategory: 'Cheat', eventAction: 'cheat'});
