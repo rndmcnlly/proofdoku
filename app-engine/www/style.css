@@ -182,9 +182,6 @@ table{
     background-color:black !important;
 }
 
-.inferred {
-    background-color: #0c343d;
-}
 .tactics .cell { background-color: #c9daf8; }
 .tactics .cell[data-ambiguity="9"] { background-color: #c9daf8 }
 .tactics .cell[data-ambiguity="8"] { background-color: #a4c2f4 }
@@ -373,13 +370,4 @@ table{
 .puzzle_hvr:hover:before, .puzzle_hvr:focus:before, .puzzle_hvr:active:before {
   -webkit-transform: translateY(5px);
   transform: translateY(5px);
-}
-.puzzle_selector-old{
-    height: 2em;
-    width: 30px;
-    text-align: center;
-    vertical-align: middle;
-    line-height: 2em;
-    margin-left: 5px;
-    float: left;
 }
