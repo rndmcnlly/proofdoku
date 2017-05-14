@@ -112,7 +112,7 @@ function recomputeStrategyHints() {
             if(hints_board[i]==1 && currentPhase == phases.strategy){
                 $(this).addClass("is_strategy_hint");
             }else{
-                $(this).removeClass("strategy_hint");
+                $(this).removeClass("hint_sparkle");
                 $(this).removeClass("is_strategy_hint");
             }
         });
@@ -503,7 +503,7 @@ function tacticsUpdate(){
                 evid_count++;
             }
         }
-        t.removeClass("strategy_hint");
+        t.removeClass("hint_sparkle");
 
     });
     recomputeInferences();
@@ -573,7 +573,9 @@ function exportPuzzle(){
 
 function getHint(){
     if(currentPhase == phases.strategy){
-        $(".is_strategy_hint").addClass("strategy_hint");
+        $(".is_strategy_hint").addClass("hint_sparkle");
+    }else if(current_phase == phases.tactics){
+        $(".is")
     }
 }
 
