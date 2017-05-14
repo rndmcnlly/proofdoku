@@ -86,19 +86,6 @@ $(document).ready(function() {
     $(".hint_button").click(getHint);
 });
 
-function recomputeBestSolution(){
-    var board = buildBoardRepresentation("known");
-    var row = $(".conclusion").attr("data-row");
-    var col = $(".conclusion").attr("data-col");
-
-    core.computeBestSolution(board, row, col, function(best_solution, par){
-        solution_board = best_solution;
-        cellPar = par;
-        console.log("computed best solution "+ cellPar);
-        updateScore();
-        recomputeTacticsHints();
-    });
-}
 
 function recomputeStrategyHints() {
     $("#t").addClass("noClick");
@@ -357,7 +344,7 @@ function strategyClick(t){
         currentPhase = phases.tactics;
         //evid_count = 0;
         callPar = 0;
-        recomputeBestSolution();
+        recomputeTacticsHints();
         analytics.send({
             hitType: 'event',
             eventCategory: 'Conclusion',
