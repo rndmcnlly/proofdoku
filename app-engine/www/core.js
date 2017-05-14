@@ -119,7 +119,6 @@ var core = new function(){
             }
             
             var results = JSON.parse(msg);
-            console.log(results);
             var witnesses = results["Call"][0]["Witnesses"];
             for(i in witnesses){
                 var witness = witnesses[i];
@@ -136,7 +135,7 @@ var core = new function(){
 
     }
 
-    this.computeTacticsHints = function(board, conclusion_row, conclusion_col, par, callback){
+    this.computeTacticsHints = function(board, conclusion_row, conclusion_col, callback){
         var clues_str = convertPuzzleToFacts(board, "clue");
         var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
         var conclusion_str = ":- not conclusion("+conclusion_row+","+conclusion_col+").";
@@ -150,9 +149,12 @@ var core = new function(){
             for(var i=0; i<81; i++){
                 hint_board[i] = 0;
             }
+
             var results = JSON.parse(msg);
+            console.log(results);
             var witnesses = results["Call"][0]["Witnesses"];
             var witness = witnesses[witnesses.length-1]["Value"];
+            var par = witnesses[witnesses.length-1]["Costs"][0];
             for(var i in witness){
                 var m = witness[i].match(/premise\((\d),(\d)\)/);
                 if(m){
@@ -167,9 +169,10 @@ var core = new function(){
                     var col = parseInt(unm[2]);
                     hint_board[(row-1)*9+(col-1)] = -1;
                 }
+                
             }
 
-            callback(hint_board);
+            callback(hint_board, par);
         });
     }
 

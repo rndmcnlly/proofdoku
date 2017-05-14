@@ -118,17 +118,17 @@ function recomputeStrategyHints() {
         });
 
         $("#t").removeClass("noClick");
-        console.log("computed hints")
+        console.log("computed strat hints")
     });
 }
 
 function recomputeTacticsHints() {
-    //$("#t").addClass("noClick");
+    $("#t").addClass("noClick");
     var board = buildBoardRepresentation("known"); //an array of all "known" cells
     var row = $(".conclusion").attr("data-row");
     var col = $(".conclusion").attr("data-col");
     
-    core.computeTacticsHints(board, row, col, cellPar, function(hints_board) {
+    core.computeTacticsHints(board, row, col, function(hints_board, par) {
 
         //add hint class to cells from hints[]
         // $(".cell").each(function(){
@@ -140,9 +140,19 @@ function recomputeTacticsHints() {
         //         $(this).removeClass("is_strategy_hint");
         //     }
         // });
-
-        // $("#t").removeClass("noClick");
+        $(".cell").each(function(){
+            var i = parseInt($(this).attr("data-index"))
+            if(hints_board[i] == 1){
+                $(this).addClass("test");
+                console.log($(this))
+            }
+        });
+        cellPar = par;
+        updateScore();
+        $("#t").removeClass("noClick");
+        console.log("Computed tactics hints par: "+ par)
         console.log("Tactics hints: "+hints_board);
+
     });
 }
 
