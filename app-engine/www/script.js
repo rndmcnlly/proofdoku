@@ -142,9 +142,11 @@ function recomputeTacticsHints() {
         // });
         $(".cell").each(function(){
             var i = parseInt($(this).attr("data-index"))
-            if(hints_board[i] == 1){
-                $(this).addClass("test");
-                console.log($(this))
+            if(hints_board[i] == 1 && currentPhase == phases.tactics){
+                $(this).addClass("is_tactics_hint");
+            }else{
+                $(this).removeClass("is_tactics_hint");
+                //console.log($(this))
             }
         });
         cellPar = par;
@@ -574,8 +576,8 @@ function exportPuzzle(){
 function getHint(){
     if(currentPhase == phases.strategy){
         $(".is_strategy_hint").addClass("hint_sparkle");
-    }else if(current_phase == phases.tactics){
-        $(".is")
+    }else if(currentPhase == phases.tactics){
+        $(".is_tactics_hint").addClass("hint_sparkle");
     }
 }
 
