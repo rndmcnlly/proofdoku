@@ -1,4 +1,4 @@
-var core = new function(){
+var core = (function(analytics, clingo){
 
     var inferences_code = `
             num(1..9).
@@ -44,7 +44,7 @@ var core = new function(){
 
     //takes in puzzle array where known cells have their values and unknown cells are 0.
     //will return fully solved puzzle.
-    this.solvePuzzle = function(puzzle, callback){
+    function solvePuzzle(puzzle, callback){
         var clue_str = convertPuzzleToFacts(puzzle, "clue");
         var program = inferences_code + clue_str;
         var options =  "--outf=2 --stats=2";
@@ -68,7 +68,7 @@ var core = new function(){
     }
 
     //take clue board and determine conclusion with least evidence required
-    this.computeStrategyHints = function(board, callback){
+    function computeStrategyHints(board, callback){
         var clues_str = convertPuzzleToFacts(board, "clue");
         var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
         var program = arguments_code + clues_str + fills_str;
@@ -98,7 +98,7 @@ var core = new function(){
 
     }
 
-    this.computeTacticsHints = function(board, conclusion_row, conclusion_col, callback){
+    function computeTacticsHints(board, conclusion_row, conclusion_col, callback){
         var clues_str = convertPuzzleToFacts(board, "clue");
         var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
         var conclusion_str = ":- not conclusion("+conclusion_row+","+conclusion_col+").";
@@ -140,7 +140,7 @@ var core = new function(){
     }
 
     //take evidence set and find inferences based on current evidence
-    this.computeInferences = function(evidence_set, callback){
+    function computeInferences(evidence_set, callback){
         var clue_str = convertPuzzleToFacts(evidence_set, "clue");
         var inf_board = [];
         //run clingo solver+clues
@@ -186,4 +186,12 @@ var core = new function(){
         }
         return facts.join('');
     }
-}
+
+    return {
+        solvePuzzle: solvePuzzle,
+        computeStrategyHints: computeStrategyHints,
+        computeTacticsHints: computeTacticsHints,
+        computeInferences: computeInferences
+    };
+
+}(analytics, clingo));

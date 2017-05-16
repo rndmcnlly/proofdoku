@@ -119,6 +119,8 @@ function recomputeTacticsHints() {
 
         $(".cell").each(function(){
             var i = parseInt($(this).attr("data-index"))
+
+            //if premise
             if(hints_board[i] == 1 && currentPhase == phases.tactics){
                 $(this).addClass("is_tactics_hint");
             }else{
@@ -126,8 +128,11 @@ function recomputeTacticsHints() {
                 $(this).removeClass("is_tactics_hint");
             }
 
+            //if unpremise
             if(hints_board[i] == -1 && currentPhase == phases.tactics){
-                //do something with unpremises
+                $(this).addClass("invalid_evidence")
+            }else{
+                $(this).removeClass("invalid_evidence")
             }
         });
 
@@ -376,8 +381,14 @@ function tacticsClick(t){
     
     if(t.hasClass("known")){
         evid_count = 0;
+
+        if(t.hasClass("invalid_evidence")){
+            console.log("BAD CELL")
+            t.addClass("bad_cell");
+            setTimeout(function(){t.removeClass("bad_cell");}, 500);
+        }
         //toggle evidence selection
-        if(t.hasClass("evidence")){
+        else if(t.hasClass("evidence")){
             t.removeClass("evidence");
 
             analytics.send({

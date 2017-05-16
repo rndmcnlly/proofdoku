@@ -1,14 +1,18 @@
-var analytics = new function() {
+var analytics = (function() {
 
-	this.backend = function(obj) {
-		console.log('analytics', obj);
-	}
+    var backend = function (obj) { console.log('analytics', obj); }
 
-	this.send = function(obj){
-		this.backend(obj);
-	}
+    function send(obj) {
+        backend(obj);
+    }
 
-	this.set_backend = function(backend) {
-		this.backend = backend;
-	}
-}
+    function set_backend(b) {
+        backend = b;
+    }
+    
+    return {
+        send: send,
+        set_backend: set_backend
+    };
+
+}());

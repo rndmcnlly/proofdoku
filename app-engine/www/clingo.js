@@ -1,4 +1,4 @@
-var clingo = new function(){
+var clingo = (function(jQuery, analytics){
 
     var cache = {
         recent_keys: [],
@@ -7,7 +7,7 @@ var clingo = new function(){
     };
 
     //Google cloud function that runs clingo functions on remote server
-    this.solve = function(program, args, tag) {
+    function solve(program, args, tag) {
 
         console.assert(tag !== undefined);
 
@@ -19,7 +19,7 @@ var clingo = new function(){
             var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
             var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
             var fill_start = performance.now();
-            cache.items[key] = $.ajax({
+            cache.items[key] = jQuery.ajax({
                 type: 'POST',
                 url: url,
                 data: program,
@@ -53,4 +53,7 @@ var clingo = new function(){
 
         return cache.items[key];
     }
-}
+
+    return {solve: solve}
+
+}(jQuery, analytics));
