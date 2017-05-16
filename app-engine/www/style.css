@@ -202,7 +202,9 @@ table{
   background-color: gray;
 }
 
-
+.bad_cell{
+  background-color: red !important;
+}
 .sk-cube-grid {
   width: 40px;
   height: 40px;

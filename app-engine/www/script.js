@@ -133,7 +133,14 @@ function recomputeTacticsHints() {
                 $(this).addClass("is_tactics_hint");
             }else{
                 $(this).removeClass("is_tactics_hint");
+                $(this).removeClass("hint_sparkle");
                 //console.log($(this))
+            }
+
+            if(hints_board[i] == -1 && currentPhase == phases.tactics){
+                $(this).addClass("invalid_evidence")
+            }else{
+                $(this).removeClass("invalid_evidence")
             }
         });
         cellPar = par;
@@ -381,8 +388,14 @@ function tacticsClick(t){
     
     if(t.hasClass("known")){
         evid_count = 0;
+
+        if(t.hasClass("invalid_evidence")){
+            console.log("BAD CELL")
+            t.addClass("bad_cell");
+            setTimeout(function(){t.removeClass("bad_cell");}, 500);
+        }
         //toggle evidence selection
-        if(t.hasClass("evidence")){
+        else if(t.hasClass("evidence")){
             t.removeClass("evidence");
 
             analytics.send({
