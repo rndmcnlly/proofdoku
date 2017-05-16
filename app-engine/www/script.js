@@ -381,14 +381,8 @@ function tacticsClick(t){
     
     if(t.hasClass("known")){
         evid_count = 0;
-
-        if(t.hasClass("invalid_evidence")){
-            console.log("BAD CELL")
-            t.addClass("bad_cell");
-            setTimeout(function(){t.removeClass("bad_cell");}, 500);
-        }
         //toggle evidence selection
-        else if(t.hasClass("evidence")){
+        if(t.hasClass("evidence")){
             t.removeClass("evidence");
 
             analytics.send({
