@@ -1,4 +1,5 @@
 var analytics = (function() {
+    "use strict";
 
     var backend = function (obj) { console.log('analytics', obj); }
 

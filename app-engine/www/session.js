@@ -1,4 +1,5 @@
 var session = (function(core, analytics){
+	"use strict";
 
 
 	function Phase(updateFunc, clickFunc, n){
@@ -31,16 +32,12 @@ var session = (function(core, analytics){
 	}
 
 
-	function doStartGame(puzzle, callback){
-		currentPhase = phases.strategy;
-		var solved_puzzle = []
-		core.solvePuzzle(puzzle, function(s_puzzle){
-	        solved_puzzle = s_puzzle;
+	function doStartGame(puzzle){
+		return core.solvePuzzle(puzzle).then( solved_puzzle => {
+			currentPhase = phases.strategy;
 	        console.log("puzzle solved")
 	        currentPhase.update();
 	    });
-
-		callback(solved_puzzle);
 	}
 
 	function getPhase(){
@@ -48,9 +45,8 @@ var session = (function(core, analytics){
 	}
 
 	function getHints(){
+		return null;
 	}
-
-	function 
 
 	return{
 		getHints: getHints,

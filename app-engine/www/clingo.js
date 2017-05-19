@@ -1,4 +1,7 @@
-var clingo = (function(jQuery, analytics){
+var clingo = (function(analytics){
+    "use strict";
+
+    var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
 
     var cache = {
         recent_keys: [],
@@ -6,31 +9,34 @@ var clingo = (function(jQuery, analytics){
         max_items: 100
     };
 
-    //Google cloud function that runs clingo functions on remote server
-    function solve(program, args, tag) {
+    function solve_uncached(program, args, tag) {
+        return new Promise(resolve => {
+           var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
+           var xhr = new XMLHttpRequest();
+           xhr.open("POST", url);
+           xhr.setRequestHeader("Content-Type", "text/gringo");
+           xhr.send(program);
+           xhr.addEventListener("load", e => resolve(e.target.responseText));
+        });
+    }
 
-        console.assert(tag !== undefined);
+    function solve_cached(program, args, tag) {
 
         var key = JSON.stringify({tag: tag, program: program, args: args});
 
         if(!(key in cache.items)) {
 
             analytics.send({hitType: 'event', eventCategory: 'Cache', eventAction: 'miss', eventLabel: tag});
-            var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
-            var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
             var fill_start = performance.now();
-            cache.items[key] = jQuery.ajax({
-                type: 'POST',
-                url: url,
-                data: program,
-                processData: false,
-                contentType: 'text/gringo',
-                dataType: 'text'
-            }).done(function() {
+            var result = solve_uncached(program, args, tag);
+
+            result.then(() => {
                 var fill_end = performance.now();
                 var duration = fill_end - fill_start;
                 analytics.send({hitType: 'event', eventCategory: 'Cache', eventAction: 'fill', eventLabel: tag, eventValue: duration});
             });
+
+            cache.items[key] = result;
 
             cache.recent_keys.unshift(key); // put this key at the front of the list
 
@@ -54,6 +60,6 @@ var clingo = (function(jQuery, analytics){
         return cache.items[key];
     }
 
-    return {solve: solve}
+    return {solve: solve_cached};
 
-}(jQuery, analytics));
+}(analytics));

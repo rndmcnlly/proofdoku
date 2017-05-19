@@ -1,11 +1,4 @@
-
-/**TODO
- * remove conclusion class on lock in
- * fix the way update works so states update without cell clicks
- * update scores on lock in and phase swap
- * change phases to obj like in game engines narrative program
- */
-
+"use strict";
 
 //Object for encapsulating game phases
 function Phase(updateFunc, clickFunc, n){
@@ -14,11 +7,13 @@ function Phase(updateFunc, clickFunc, n){
     this.name = n;
 }
 
+var ignore = () => {}
+
 var phases = {
-    "start": new Phase(startUpdate, function(){}, "start"),
+    "start": new Phase(startUpdate, ignore, "start"),
     "strategy": new Phase(strategyUpdate, strategyClick, "strategy"),
     "tactics": new Phase(tacticsUpdate, tacticsClick, "tactics"),
-    "victory": new Phase(victoryUpdate, function(){}, "victory")
+    "victory": new Phase(victoryUpdate, ignore, "victory")
 };
 var currentPhase = phases.start;
 
@@ -37,7 +32,7 @@ var all_evidence = [];
 
 var solution_board;
 
-$(document).ready(function() {
+$(document).ready(() => {
     loadPuzzles();
     if(window.location.hash){
         var hash = window.location.hash.substring(1);
@@ -91,16 +86,16 @@ function recomputeStrategyHints() {
     $("#t").addClass("noClick");
     var board = buildBoardRepresentation("known"); //an array of all "known" cells
     
-    core.computeStrategyHints(board, function(hints_board) {
+    core.computeStrategyHints(board).then(hints_board => {
 
         //add hint class to cells from hints[]
-        $(".cell").each(function(){
-            var i = parseInt($(this).attr("data-index"))
+        $(".cell").each(function(_,cell){
+            var i = parseInt($(cell).attr("data-index"))
             if(hints_board[i]==1 && currentPhase == phases.strategy){
-                $(this).addClass("is_strategy_hint");
+                $(cell).addClass("is_strategy_hint");
             }else{
-                $(this).removeClass("hint_sparkle");
-                $(this).removeClass("is_strategy_hint");
+                $(cell).removeClass("hint_sparkle");
+                $(cell).removeClass("is_strategy_hint");
             }
         });
 
@@ -115,24 +110,24 @@ function recomputeTacticsHints() {
     var row = $(".conclusion").attr("data-row");
     var col = $(".conclusion").attr("data-col");
     
-    core.computeTacticsHints(board, row, col, function(hints_board, par) {
+    core.computeTacticsHints(board, row, col).then(([hints_board, par]) => {
 
-        $(".cell").each(function(){
-            var i = parseInt($(this).attr("data-index"))
+        $(".cell").each((_,cell) => {
+            var i = parseInt($(cell).attr("data-index"))
 
             //if premise
             if(hints_board[i] == 1 && currentPhase == phases.tactics){
-                $(this).addClass("is_tactics_hint");
+                $(cell).addClass("is_tactics_hint");
             }else{
-                $(this).removeClass("hint_sparkle");
-                $(this).removeClass("is_tactics_hint");
+                $(cell).removeClass("hint_sparkle");
+                $(cell).removeClass("is_tactics_hint");
             }
 
             //if unpremise
             if(hints_board[i] == -1 && currentPhase == phases.tactics){
-                $(this).addClass("invalid_evidence")
+                $(cell).addClass("invalid_evidence")
             }else{
-                $(this).removeClass("invalid_evidence")
+                $(cell).removeClass("invalid_evidence")
             }
         });
 
@@ -151,7 +146,7 @@ function recomputeInferences() {
 
     var evidence_set = buildBoardRepresentation("evidence")
 
-    core.computeInferences(evidence_set, function(inf_board) {
+    core.computeInferences(evidence_set).then(inf_board => {
         
         var conclusion = $(".conclusion").first();
         var ind = parseInt(conclusion.attr("data-index"));
@@ -171,9 +166,8 @@ function recomputeInferences() {
         }
 
         //set cell ambiguity for highlighting
-        $(".cell").each(function () {
-            var cell = $(this);
-            cell.attr("data-ambiguity", inf_board[cell.attr("data-index")].length);
+        $(".cell").each(function (_,cell) {
+            $(cell).attr("data-ambiguity", inf_board[$(cell).attr("data-index")].length);
         });
         
         $("#t").removeClass("noClick");
@@ -246,12 +240,12 @@ function continuePuzzle(last_state, start_state){
             puzzle = last_state;
 
             var i = 0;
-            $(".cell").each(function(){
-                $(this).text("");
-                $(this).removeClass("known");
+            $(".cell").each((_,cell) => {
+                $(cell).text("");
+                $(cell).removeClass("known");
                 if(puzzle[i]>0){
-                    $(this).text(puzzle[i]);
-                    $(this).addClass("known");
+                    $(cell).text(puzzle[i]);
+                    $(cell).addClass("known");
                 }
                 i++;
             });
@@ -264,7 +258,7 @@ function startGame(){
     currentPhase = phases.strategy;
     $("#t").addClass(currentPhase.name);
 
-    core.solvePuzzle(puzzle, function(s_puzzle){
+    core.solvePuzzle(puzzle).then(s_puzzle => {
         solved_puzzle = s_puzzle;
         console.log("puzzle solved")
         currentPhase.update();
@@ -294,12 +288,12 @@ function onSelect(){
     console.log(puzzle);
     $("#puzzle_name").text(clickedPuzzle.text());
     var i = 0;
-    $(".cell").each(function(){
-        $(this).text("");
-        $(this).removeClass("known");
+    $(".cell").each((_,cell) => {
+        $(cell).text("");
+        $(cell).removeClass("known");
         if(puzzle[i]>0){
-            $(this).text(puzzle[i]);
-            $(this).addClass("known");
+            $(cell).text(puzzle[i]);
+            $(cell).addClass("known");
         }
         i++;
     });
@@ -309,7 +303,6 @@ function onReturn(){
     currentPhase = phases.start;
     puzzle = puzzles["easy"][0];
     console.log(puzzle);
-    var i = 0;
     $("#t").remove();
     init();
     $("#return_to_puzzles").hide();
@@ -344,7 +337,7 @@ function strategyClick(t){
         t.addClass("conclusion");
         currentPhase = phases.tactics;
         //evid_count = 0;
-        callPar = 0;
+        cellPar = 0;
         recomputeTacticsHints();
         analytics.send({
             hitType: 'event',
@@ -374,7 +367,7 @@ function tacticsClick(t){
             analytics.send({hitType: 'event', eventCategory: 'Conclusion', eventAction: 'unselect'});
         }
 
-        callPar = 0;
+        cellPar = 0;
         t.removeClass("conclusion");
         currentPhase = phases.strategy;
         //console.log(all_evidence[parseInt(t.attr("data-index"))])
@@ -429,11 +422,10 @@ function tutorial(){
                     0,0,0, 0,0,0, 0,0,0,
                     0,0,0, 0,0,1, 0,0,0]
 
-    $(".cell").each(function(){
-        var cell = $(this);
-        var index = parseInt(cell.attr("data-index"))
+    $(".cell").each((_,cell) => {
+        var index = parseInt($(cell).attr("data-index"))
         if(part2_board[index] == 0){
-            cell.css("color", "blue");
+            $(cell).css("color", "blue");
         }
     })
 }
@@ -454,15 +446,14 @@ function strategyUpdate(){
     var won = true;
     evid_count = 0;
     cellPar = 0;
-    $(".cell").each(function(){
-        var cell = $(this);
-        var i = parseInt(cell.attr("data-index"))
+    $(".cell").each((_,cell) => {
+        var i = parseInt($(cell).attr("data-index"))
 
-        cell.text(solved_puzzle[i]);
-        if(!$(this).hasClass("known")){ //check if all cells have been proven
+        $(cell).text(solved_puzzle[i]);
+        if(!$(cell).hasClass("known")){ //check if all cells have been proven
             won = false
         }
-        cell.removeClass("evidence");
+        $(cell).removeClass("evidence");
     });
 
     if(won){ //all cells were proven (known)
@@ -482,14 +473,14 @@ function tacticsUpdate(){
     $(".description").text("Select evidence to prove conclusion.");
     var index = parseInt($(".conclusion").attr("data-index"));
 
-    $(".cell").each(function(){
-        var t = $(this);
+    $(".cell").each((_,cell) => {
+        var t = $(cell);
         if(!t.hasClass("known") && !t.hasClass("conclusion")){
             t.text("");
         }
         if(all_evidence[index] != null){
-            if(all_evidence[index][parseInt($(this).attr("data-index"))] != 0){
-                $(this).addClass("evidence");
+            if(all_evidence[index][parseInt(t.attr("data-index"))] != 0){
+                t.addClass("evidence");
                 evid_count++;
             }
         }
@@ -501,10 +492,10 @@ function tacticsUpdate(){
 
 //Victory update
 function victoryUpdate(){
-    $(".cell").each(function(){
-        var index = parseInt($(this).attr("data-index"))
+    $(".cell").each((_,cell) => {
+        var index = parseInt($(cell).attr("data-index"))
         if(puzzle[index]==0){
-            $(this).css("color", "red");
+            $(cell).css("color", "red");
         }
     })
     console.log(puzzle)
@@ -525,9 +516,9 @@ function updateScore(par){
 function cheat(){
     console.log(solution_board)
 
-    $(".cell").each(function(){
-        if($(this).hasClass("is_tactics_hint")){
-            $(this).addClass("evidence");
+    $(".cell").each((_,cell) => {
+        if($(cell).hasClass("is_tactics_hint")){
+            $(cell).addClass("evidence");
         }
     });
     currentPhase.update();
@@ -539,7 +530,7 @@ function prove(){
     total_evid_count += evid_count;
     t.removeClass("proven proven-optimal conclusion")
     t.addClass("known")
-    callPar = 0;
+    cellPar = 0;
     
     currentPhase = phases.strategy;
     $("#t").removeClass()
@@ -575,8 +566,8 @@ function getHint(){
 //everything else filled with 0.
 function buildBoardRepresentation(clazz){
     var board_set = [];
-    $(".cell").each(function(){
-        var it = $(this);
+    $(".cell").each((_,cell) => {
+        var it = $(cell);
         if(it.hasClass(clazz)){
             board_set.push(parseInt(it.text()));
         }else{
