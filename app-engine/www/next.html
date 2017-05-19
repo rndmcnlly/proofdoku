@@ -54,36 +54,33 @@ function updateDisplay() {
     console.log(phase);
 
     var known = session.getKnown();
+    var evidence = session.getEvidence();
+    var conclusion = session.getConclusion();
+    var hints = session.getHints();
+    var ambiguity = session.getAmbiguity();
+
     $(".cell").each((i,e) => {
-        $(e).removeClass("known");
+        $(e).removeClass("known evidence conclusion tactics_hints")
         if (known[i]) {
             $(e).text(known[i]);
             $(e).addClass("known");
         } else {
             $(e).text("");
         }
-    });
 
-    var evidence = session.getEvidence();
-    $(".cell").each((i,e) => {
-        $(e).removeClass("evidence");
         if (evidence[i]) {
             $(e).addClass("evidence");
         }
-    });
 
-    var conclusion = session.getConclusion();
-    $(".cell").each((i,e) => {
-        $(e).removeClass("conclusion");
         if (i == conclusion) {
             $(e).addClass("conclusion");
         }
-    });
 
-
-    var ambiguity = session.getAmbiguity();
-    $(".cell").each((i,e) => {
         $(e).attr("data-ambiguity", ambiguity[i]);
+
+        if(hints[i] == 1 && phase == "tactics"){
+            $(e).addClass("tactics_hints");
+        }
     });
 }
 

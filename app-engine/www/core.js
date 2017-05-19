@@ -102,11 +102,13 @@ var core = (function(analytics, clingo){
         });
     }
 
-    function computeTacticsHints(board, conclusion_row, conclusion_col) {
+    function computeTacticsHints(board, solved_board, conclusion_index) {
         return new Promise(callback => {
             var clues_str = convertPuzzleToFacts(board, "clue");
-            var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
-            var conclusion_str = ":- not conclusion("+conclusion_row+","+conclusion_col+").";
+            var fills_str = convertPuzzleToFacts(solved_board, "fill");
+            var row = Math.floor(conclusion_index/9)+1;
+            var col = Math.floor(conclusion_index%9)+1;
+            var conclusion_str = ":- not conclusion("+row+","+col+").";
             var unpremise_str = "unpremise(I,J) :- clued(I,J), not premise(I,J). #show premise/2. #show unpremise/2.";
 
             var program = arguments_code + clues_str + fills_str + conclusion_str + unpremise_str;

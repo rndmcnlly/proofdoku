@@ -107,10 +107,9 @@ function recomputeStrategyHints() {
 function recomputeTacticsHints() {
     $("#t").addClass("noClick");
     var board = buildBoardRepresentation("known"); //an array of all "known" cells
-    var row = $(".conclusion").attr("data-row");
-    var col = $(".conclusion").attr("data-col");
+    var index = $(".conclusion").attr("data-index");
     
-    core.computeTacticsHints(board, row, col).then(([hints_board, par]) => {
+    core.computeTacticsHints(board, solved_board, index).then(([hints_board, par]) => {
 
         $(".cell").each((_,cell) => {
             var i = parseInt($(cell).attr("data-index"))

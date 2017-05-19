@@ -5,9 +5,12 @@ var session = (function(core, analytics){
 	var original_board;
 	var solved_board;
 	var known_board;
+	var hint_board;
 	var ambiguity;
 	var evidence;
 	var conclusion;
+	var cell_par;
+	var total_par;
 
 	var i81 = [];
 	for (var i = 0; i < 81; i++) {
@@ -23,6 +26,7 @@ var session = (function(core, analytics){
 			known_board = board.slice(0)
 			ambiguity = i81.map(i => 0);
 			evidence = i81.map(i => 0);
+			hint_board = i81.map(i => 0);
 			conclusion = null;
 		});
 	}
@@ -32,10 +36,16 @@ var session = (function(core, analytics){
 
 			if (known_board[i] == 0) {
 				conclusion = i;
-				return core.computeInferences(evidence).then( amb => {
+				var inferences_ready = core.computeInferences(evidence).then( amb => {
 					ambiguity = amb.map(a => a.length);
 					current_phase = "tactics";
 				});
+				var hint_ready = core.computeTacticsHints(known_board, solved_board, conclusion).then(([_hint_board, par]) => {
+					hint_board = _hint_board;
+					cell_par = par;
+				});
+
+				return Promise.all([inferences_ready, hint_ready]);
  			} else {
 				return Promise.reject("can't use known cell as conclusion");
 			}
@@ -55,6 +65,8 @@ var session = (function(core, analytics){
 						} else {
 							current_phase = "strategy";
 						}
+						total_par += cell_par;
+
 						return Promise.resolve();
 					} else {
 						current_phase = "strategy";
@@ -85,7 +97,22 @@ var session = (function(core, analytics){
 
 		}
 	}
+	function getScores(){
+		if(current_phase == "strategy"){
+			return null
+		}else if(current_phase ==  "tactics"){
+			return{
+				par: cell_par,
+				count: sum(evidence.map(i => {(i>0)? 1:0}))
+			}
+		}
+	}
 
+	function sum(arr){
+		var s = 0;
+		arr.forEach( v=> {s+=v});
+		return s;
+	}
 
 	return{
 		getPhase: () => current_phase,
@@ -93,6 +120,8 @@ var session = (function(core, analytics){
 		getEvidence: () => evidence,
 		getConclusion: () => conclusion,
 		getAmbiguity: () => ambiguity,
+		getHints: () => hint_board,
+
 
 		doStart: doStart,
 		doClick: doClick,
