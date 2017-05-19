@@ -61,18 +61,20 @@ var session = (function(core, analytics){
 
 					if (unique) {
 						known_board[i] = solved_board[i];
+						total_par += cell_par;
 						if (known_board.indexOf(0) == -1) {
 							current_phase = "victory";
 						} else {
 							current_phase = "strategy";
 						}
-						total_par += cell_par;
-
-						return Promise.resolve();
+						
 					} else {
 						current_phase = "strategy";
-						return Promise.resolve();
 					}
+
+					return 	core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
+						hint_board = _hint_board;
+					});
 				} else {
 					return Promise.reject("can't use unknown cell as evidence");
 				}

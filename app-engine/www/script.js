@@ -86,7 +86,7 @@ function recomputeStrategyHints() {
     $("#t").addClass("noClick");
     var board = buildBoardRepresentation("known"); //an array of all "known" cells
     
-    core.computeStrategyHints(board).then(hints_board => {
+    core.computeStrategyHints(board, solved_puzzle).then(hints_board => {
 
         //add hint class to cells from hints[]
         $(".cell").each(function(_,cell){

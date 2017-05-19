@@ -71,10 +71,10 @@ var core = (function(analytics, clingo){
     }
 
     //take clue board and determine conclusion with least evidence required
-    function computeStrategyHints(board) {
+    function computeStrategyHints(known_board, solved_board) {
         return new Promise(callback => {
-            var clues_str = convertPuzzleToFacts(board, "clue");
-            var fills_str = convertPuzzleToFacts(solved_puzzle, "fill");
+            var clues_str = convertPuzzleToFacts(known_board, "clue");
+            var fills_str = convertPuzzleToFacts(solved_board, "fill");
             var program = arguments_code + clues_str + fills_str;
             var options = "--outf=2 --quiet=1 --trans-ext=all";
 
@@ -102,9 +102,9 @@ var core = (function(analytics, clingo){
         });
     }
 
-    function computeTacticsHints(board, solved_board, conclusion_index) {
+    function computeTacticsHints(known_board, solved_board, conclusion_index) {
         return new Promise(callback => {
-            var clues_str = convertPuzzleToFacts(board, "clue");
+            var clues_str = convertPuzzleToFacts(known_board, "clue");
             var fills_str = convertPuzzleToFacts(solved_board, "fill");
             var row = Math.floor(conclusion_index/9)+1;
             var col = Math.floor(conclusion_index%9)+1;

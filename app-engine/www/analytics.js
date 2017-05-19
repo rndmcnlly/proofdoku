@@ -1,7 +1,7 @@
 var analytics = (function() {
     "use strict";
 
-    var backend = function (obj) { console.log('analytics', obj); }
+    var backend = function (obj) { /*console.log('analytics', obj);*/ }
 
     function send(obj) {
         backend(obj);

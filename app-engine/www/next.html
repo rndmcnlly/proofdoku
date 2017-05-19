@@ -79,7 +79,10 @@ function updateDisplay() {
         $(e).attr("data-ambiguity", ambiguity[i]);
 
         if(hints[i] == 1 && phase == "tactics"){
-            $(e).addClass("tactics_hints");
+            $(e).addClass("hint");
+            
+        } else if (hints[i] == 1 && phase == "strategy"){
+            $(e).addClass("hint");
         }
     });
 
