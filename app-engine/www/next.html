@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="jquery-3.1.1.js"></script>
+        <script src="analytics.js"></script>
+        <script src="clingo.js"></script>
+        <script src="core.js"></script>
+        <script src="session.js"></script>
+
+        <link rel="stylesheet" type="text/css" href="style.css">
+        
+        <title>Proofdoku</title>
+        <script>
+"use strict";
+
+function snooze(ms) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve();
+    }, ms);
+  });
+}
+
+async function demo() {
+    let canned_board = [1, 0, 0, 3, 2, 9, 6, 0, 0, 0, 8, 9, 1, 6, 0, 0, 7, 0, 6, 0, 2, 0, 0, 0, 4, 0, 9, 0, 7, 8, 0, 1, 6, 0, 0, 0, 4, 0, 0, 7, 0, 0, 1, 6, 0, 3, 0, 0, 0, 0, 0, 0, 5, 8, 9, 0, 3, 0, 0, 1, 8, 0, 6, 0, 2, 1, 0, 9, 0, 0, 4, 0, 0, 0, 4, 2, 8, 3, 0, 0, 0];
+
+    await snooze(1000);
+
+    await session.doStart(canned_board);
+    updateDisplay();
+
+    await session.doClick(46);
+    updateDisplay();
+
+    await session.doClick(42);
+    updateDisplay();
+    await session.doClick(31);
+    updateDisplay();
+    await session.doClick(0);
+    updateDisplay();
+    await session.doClick(65);
+    updateDisplay();
+
+    await snooze(1000);
+    await session.doClick(46);
+    updateDisplay();
+}
+
+
+function updateDisplay() {
+    $("#t").removeClass("start strategy tactics victory");
+    var phase = session.getPhase();
+    $("#t").addClass(phase);
+    console.log(phase);
+
+    var known = session.getKnown();
+    $(".cell").each((i,e) => {
+        $(e).removeClass("known");
+        if (known[i]) {
+            $(e).text(known[i]);
+            $(e).addClass("known");
+        } else {
+            $(e).text("");
+        }
+    });
+
+    var evidence = session.getEvidence();
+    $(".cell").each((i,e) => {
+        $(e).removeClass("evidence");
+        if (evidence[i]) {
+            $(e).addClass("evidence");
+        }
+    });
+
+    var conclusion = session.getConclusion();
+    $(".cell").each((i,e) => {
+        $(e).removeClass("conclusion");
+        if (i == conclusion) {
+            $(e).addClass("conclusion");
+        }
+    });
+
+
+    var ambiguity = session.getAmbiguity();
+    $(".cell").each((i,e) => {
+        $(e).attr("data-ambiguity", ambiguity[i]);
+    });
+}
+
+$(document).ready(() => {
+
+
+    var table = $("<table>");
+    for (var i = 0; i < 9; i++) {
+        var tr = $("<tr>"); //9 rows
+        if((i+1)%3 == 0){
+            tr.addClass("bottom_border");
+        }
+    
+        for (var j = 0; j < 9; j++) {
+            var td = $("<td>"); //9 cols
+            td.addClass("cell");
+            if((j+1)%3 == 0){
+                td.addClass("right_border");
+            }
+
+            td.attr("data-index", i*9+j);
+
+            tr.append(td);  //append the cells
+        }
+        table.append(tr);   //append the rows
+    }
+    table.attr("id","t");
+
+
+    $("#center").append(table); //append table
+
+
+    $(".cell").click(function() {
+        var i = $(this).attr("data-index");
+        console.log(i);
+        session.doClick(i).then(updateDisplay);
+    });
+
+
+    demo();
+
+});
+        </script>
+        
+    </head>
+    <body>
+
+        
+        <div id="left">
+            <h1>proofdoku</h1>
+        </div>
+
+        <div id="center">
+        </div>
+        
+    </body>
+</html>
