@@ -63,10 +63,10 @@ $(document).ready(function() {
             init(); //generate the table and fill
             $(".cell").each(currentPhase.update);
             onStartClick();
-            $(".return_to_puzzles").hide();
-            $(".share_puzzle").hide();
-            $(".hint_button").hide();
-            $(".center").append("<p>copy the url to share this puzzle</p>");
+            $("#return_to_puzzles").hide();
+            $("#share_puzzle").hide();
+            $("#hint_button").hide();
+            $("#center").append("<p>copy the url to share this puzzle</p>");
         }
     }
     else{
@@ -75,15 +75,15 @@ $(document).ready(function() {
     }
     
 
-    $(".start_button").click(onStartClick);
+    //$(".start_button").click(onStartClick);
     $(document.body).on("click", ".cell", onCellClick);
-    $(document.body).on("click", ".puzzle_selector", onSelect);
+    //$(document.body).on("click", ".puzzle_selector", onSelect);
 
-    $(".puzzle_button").click(onPuzzleButton);
+    //$(".puzzle_button").click(onPuzzleButton);
     //$(".puzzle_selector").click(onSelect);
-    $(".return_to_puzzles").click(onReturn);
-    $(".share_puzzle").click(exportPuzzle);
-    $(".hint_button").click(getHint);
+    //$("return_to_puzzles").click(onReturn);
+    //$("#share_puzzle").click(exportPuzzle);
+    //$("#hint_button").click(getHint);
 });
 
 
@@ -213,12 +213,12 @@ function init(){
     }
     table.attr("id", "t"); //assign table id "t"
 
-    $(".center").append(table); //append table
+    $("#center").append(table); //append table
 
     $(".sk-cube-grid").hide();
-    $(".return_to_puzzles").hide();
-    $(".share_puzzle").hide();
-    $(".hint_button").hide();
+    $("#return_to_puzzles").hide();
+    $("#share_puzzle").hide();
+    $("#hint_button").hide();
     $(".cheat").hide();
     $(".continue").hide();
 
@@ -227,6 +227,7 @@ function init(){
 
 //--ON CLICK FUNCTIONS-------------------
 function onStartClick(){
+    $(this).blur();
     $(".ultimate_wrapper").hide("slow");
     $(".puzzle_list").hide();
     puzzle_string = JSON.stringify(puzzle);
@@ -270,9 +271,9 @@ function startGame(){
     });
     
     $(".evidenceScore").text("evidence: " + evid_count);
-    $(".return_to_puzzles").show("slow");
-    $(".share_puzzle").show("slow");
-    $(".hint_button").show("slow");
+    $("#return_to_puzzles").show("slow");
+    $("#share_puzzle").show("slow");
+    $("#hint_button").show("slow");
     $(".continue").hide();
 
     analytics.send({hitType: 'event', eventCategory: 'Game', eventAction: 'start'});
@@ -311,9 +312,9 @@ function onReturn(){
     var i = 0;
     $("#t").remove();
     init();
-    $(".return_to_puzzles").hide();
-    $(".share_puzzle").hide();
-    $(".hint_button").hide();
+    $("#return_to_puzzles").hide();
+    $("#share_puzzle").hide();
+    $("#hint_button").hide();
     $(".ultimate_wrapper").show();
     $(".cell").each(currentPhase.update);
 }
@@ -552,6 +553,7 @@ function showCheat(){
 }
 
 function exportPuzzle(){
+    $("#share_puzzle").blur();
     var baseUrl = document.location.href;
     console.log(baseUrl);
     var current_state = JSON.stringify(buildBoardRepresentation("known"));

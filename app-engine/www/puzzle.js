@@ -24,12 +24,15 @@ function loadPuzzles(){
 	for(var puzzle_catagory in puzzles){
 		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
 			var a = $("<li>");
-			a.addClass("puzzle_selector");
-			a.addClass("outline_pop");
-			a.attr("category", puzzle_catagory);
-			a.attr("index", i);
-			a.text(puzzle_catagory+" "+(i));
-			a.data("puzzle", puzzles[puzzle_catagory][i-1]);
+			var b = $("<button>");
+			b.addClass("puzzle_selector");
+			//a.addClass("outline_pop");
+			//a.attr("category", puzzle_catagory);
+			//a.attr("index", i);
+			b.text(puzzle_catagory+" "+(i));
+			b.data("puzzle", puzzles[puzzle_catagory][i-1]);
+			b.click(onSelect);
+			a.append(b);
 			$(".puzzle_list").append(a);
 		}
 	}
@@ -40,24 +43,30 @@ function loadPuzzles(){
 		var nytHard = data.hard.puzzle_data.puzzle;
 
 		var e = $("<li>");
-		e.addClass("puzzle_selector");
-		e.addClass("outline_pop");
-		e.text("nyt easy");
-		e.data("puzzle", nytEasy);
+		b = $("<button>");
+		b.addClass("puzzle_selector");
+		b.text("nyt easy");
+		b.data("puzzle", nytEasy);
+		b.click(onSelect);
+		e.append(b);
 		$(".puzzle_list").append(e);
 
 		var m = $("<li>");
-		m.addClass("puzzle_selector");
-		m.addClass("outline_pop");
-		m.text("nyt medium");
-		m.data("puzzle", nytMedium);
+		b = $("<button>");
+		b.addClass("puzzle_selector");
+		b.text("nyt medium");
+		b.data("puzzle", nytMedium);
+		b.click(onSelect);
+		m.append(b);
 		$(".puzzle_list").append(m);
 
 		var h = $("<li>");
-		h.addClass("puzzle_selector");
-		h.addClass("outline_pop");
-		h.text("nyt hard");
-		h.data("puzzle", nytHard);
+		b = $("<button>");
+		b.addClass("puzzle_selector");
+		b.text("nyt hard");
+		b.data("puzzle", nytHard);
+		b.click(onSelect);
+		h.append(b);
 		$(".puzzle_list").append(h);
 	});
 
@@ -65,10 +74,12 @@ function loadPuzzles(){
 		var usa_puzzle = data.board;
 
 		var u = $("<li>");
-		u.addClass("puzzle_selector");
-		u.addClass("outline_pop");
-		u.text("USA Today");
-		u.data("puzzle", usa_puzzle);
+		b = $("<button>");
+		b.addClass("puzzle_selector");
+		b.text("USA Today");
+		b.data("puzzle", usa_puzzle);
+		b.click(onSelect);
+		u.append(b);
 		$(".puzzle_list").append(u);
 	})
 

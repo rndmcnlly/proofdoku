@@ -32,35 +32,31 @@
           analytics.set_backend(function (obj) {ga('send', obj);});
         </script>
         
-        <div class="left">
+        <div id="left">
             <h1>proofd<span onClick="showCheat()">o</span>ku</h1>
             <p class="description">Welcome to proofdoku.</p>
             <div class="ultimate_wrapper">
-                <div class="start_button outline_pop">start</div>
+                <button id="start_button" onclick="onStartClick()">start</button>
                 <div class="puzzle_hvr">
-                    <div tabindex="0" class="puzzle_button">difficulty</div>
+                    <button tabindex="0" id="puzzle_button" onclick="onPuzzleButton()">select puzzle</button>
                 </div>
                 <ul class="puzzle_list">
                 </ul>
             </div>
-            <div class="return_to_puzzles outline_pop">return to puzzles</div>
-            <div class="hint_button outline_pop">hint</div>
-            <div class="share_puzzle outline_pop">share puzzle</div>
+            <button id="return_to_puzzles" onclick="onReturn()">return to puzzles</button>
+            <button id="hint_button" onclick="getHint()">hint</button>
+            <button id="share_puzzle" onclick="exportPuzzle()">share puzzle</button>
             <div class="cheat">
                 <button onclick="cheat()">cheat</button>
                 <button onclick="prove()">prove</button>
             </div>
-            <div class="continue">
-                <div class="yes">yes</div>
-                <div class="no">no</div>
-            </div>
         </div>
 
-        <div class="center">
+        <div id="center">
             <div id="puzzle_name">easy 1</div>
         </div>
         
-        <div class="right">
+        <div id="right">
             <div class="scores">
                 <p class = "evidenceScore"></p>
                 <hr>
