@@ -60,7 +60,7 @@ function updateDisplay() {
     var ambiguity = session.getAmbiguity();
 
     $(".cell").each((i,e) => {
-        $(e).removeClass("known evidence conclusion tactics_hints")
+        $(e).removeClass("known evidence conclusion hint hint_sparkle")
         if (known[i]) {
             $(e).text(known[i]);
             $(e).addClass("known");
@@ -80,7 +80,7 @@ function updateDisplay() {
 
         if(hints[i] == 1 && phase == "tactics"){
             $(e).addClass("hint");
-            
+
         } else if (hints[i] == 1 && phase == "strategy"){
             $(e).addClass("hint");
         }
@@ -117,6 +117,9 @@ $(document).ready(() => {
 
     $("#center").append(table); //append table
 
+    $("#hint_button").click(function() {
+        $(".hint").addClass("hint_sparkle")
+    });
 
     $(".cell").click(function() {
         var i = $(this).attr("data-index");
@@ -136,6 +139,8 @@ $(document).ready(() => {
         
         <div id="left">
             <h1>proofdoku</h1>
+            <p>Welcome to proofdoku.</p>
+            <button id="hint_button">hint</button>
         </div>
 
         <div id="center">

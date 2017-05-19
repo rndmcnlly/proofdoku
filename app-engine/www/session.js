@@ -72,7 +72,7 @@ var session = (function(core, analytics){
 						current_phase = "strategy";
 					}
 
-					return 	core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
+					return core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
 						hint_board = _hint_board;
 					});
 				} else {
