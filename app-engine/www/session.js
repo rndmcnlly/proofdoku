@@ -10,7 +10,7 @@ var session = (function(core, analytics){
 	var evidence;
 	var conclusion;
 	var cell_par;
-	var total_par;
+	var total_par = 0;
 
 	var i81 = [];
 	for (var i = 0; i < 81; i++) {
@@ -58,6 +58,7 @@ var session = (function(core, analytics){
 					evidence = i81.map(i => 0);
 					var unique = ambiguity[i] == 1;
 					ambiguity = i81.map(i => 0);
+
 					if (unique) {
 						known_board[i] = solved_board[i];
 						if (known_board.indexOf(0) == -1) {
@@ -99,7 +100,10 @@ var session = (function(core, analytics){
 	}
 	function getScores(){
 		if(current_phase == "strategy"){
-			return null
+			return{
+				par: total_par,
+				count: 0
+			}
 		}else if(current_phase ==  "tactics"){
 			return{
 				par: cell_par,
@@ -122,6 +126,7 @@ var session = (function(core, analytics){
 		getAmbiguity: () => ambiguity,
 		getHints: () => hint_board,
 
+		getScores: getScores,
 
 		doStart: doStart,
 		doClick: doClick,

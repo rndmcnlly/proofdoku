@@ -51,7 +51,7 @@ function updateDisplay() {
     $("#t").removeClass("start strategy tactics victory");
     var phase = session.getPhase();
     $("#t").addClass(phase);
-    console.log(phase);
+    //console.log(phase);
 
     var known = session.getKnown();
     var evidence = session.getEvidence();
@@ -82,10 +82,12 @@ function updateDisplay() {
             $(e).addClass("tactics_hints");
         }
     });
+
+    var scores = session.getScores();
+    $(".scores").text(scores.count+"/"+scores.par);
 }
 
 $(document).ready(() => {
-
 
     var table = $("<table>");
     for (var i = 0; i < 9; i++) {
@@ -115,7 +117,7 @@ $(document).ready(() => {
 
     $(".cell").click(function() {
         var i = $(this).attr("data-index");
-        console.log(i);
+        console.log("phase: "+session.getPhase()+ "\n"+ $(this).attr('class')+ " i="+i);
         session.doClick(i).then(updateDisplay);
     });
 
@@ -134,6 +136,10 @@ $(document).ready(() => {
         </div>
 
         <div id="center">
+        </div>
+
+        <div id="right">
+            <p class="scores">Hello.</p>
         </div>
         
     </body>
