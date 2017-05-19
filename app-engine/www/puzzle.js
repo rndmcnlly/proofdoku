@@ -26,9 +26,6 @@ function loadPuzzles(){
 			var a = $("<li>");
 			var b = $("<button>");
 			b.addClass("puzzle_selector");
-			//a.addClass("outline_pop");
-			//a.attr("category", puzzle_catagory);
-			//a.attr("index", i);
 			b.text(puzzle_catagory+" "+(i));
 			b.data("puzzle", puzzles[puzzle_catagory][i-1]);
 			b.click(onSelect);
