@@ -1,0 +1,10 @@
+{
+  "name": "proofdoku-app",
+  "version": "0.0.0",
+  "devDependencies":{
+    "nw-builder": "latest"
+  },
+  "scripts": {
+    "build": "node deploy.js"
+  }
+}

@@ -1,0 +1,5 @@
+In this directory, run this command to install build dependencies:
+$ npm install
+
+Each time the game is changed, run this to build self-contained executables:
+$ npm run build

@@ -9,7 +9,7 @@ var clingo = (function(analytics){
         max_items: 100
     };
 
-    function solve_uncached(program, args, tag) {
+    function solve_uncached_xhr(program, args, tag) {
         return new Promise(resolve => {
            var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
            var xhr = new XMLHttpRequest();
@@ -19,6 +19,28 @@ var clingo = (function(analytics){
            xhr.addEventListener("load", e => resolve(e.target.responseText));
         });
     }
+
+    function solve_unchached_spawn(program, args, tag) {
+        var os = require('os');
+        if (os.platform() == 'darwin') {
+            var binary = "clingo-binaries/clingo-osx64";
+        } else if(os.platform() == 'win32') {
+            var binary = "clingo-binaries/clingo-win64";
+        } else {
+            console.log("unhandled platform: " + os.platform());
+        }
+        return new Promise(resolve => {
+            var child_process = require('child_process');
+            var proc = child_process.spawn(binary + " " + args, [], {shell: true, stdio: ['pipe', 'pipe', 'ignore']})
+            proc.stdin.write(program);
+            proc.stdin.end();
+            var buffer = "";
+            proc.stdout.on('data', data => {buffer += data;});
+            proc.stdout.on('close', () => resolve(buffer)); 
+        });
+    }
+
+    var solve_uncached = (typeof require === "function") ? solve_unchached_spawn : solve_uncached_xhr;
 
     function solve_cached(program, args, tag) {
 
