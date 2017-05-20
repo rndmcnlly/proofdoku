@@ -3,10 +3,7 @@ api_version: 1
 threadsafe: true
 
 handlers:
- - url: /tasks/.*
-   login: admin
-   script: tasks.app
- 
+
  - url: /
    static_files: www/index.html
    upload: www/index.html
