@@ -1,8 +1,6 @@
 var clingo = (function(analytics){
     "use strict";
 
-    var endpoint = "https://us-central1-proofdoku-game.cloudfunctions.net/clingo";
-
     var cache = {
         recent_keys: [],
         items: {},
@@ -11,6 +9,7 @@ var clingo = (function(analytics){
 
     function solve_uncached_xhr(program, args, tag) {
         return new Promise(resolve => {
+           var endpoint = "http://clingo.proofdoku-game.appspot.com/clingo";
            var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
            var xhr = new XMLHttpRequest();
            xhr.open("POST", url);
