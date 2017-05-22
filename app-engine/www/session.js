@@ -70,7 +70,7 @@ var session = (function(core, analytics){
 					if (unique) {
 						known_board[i] = solved_board[i];
 						total_par += cell_par;
-						total_evid += ssum(evidence)
+						total_evid += nonZeroCount(evidence);
 						if (known_board.indexOf(0) == -1) { //everyhing is known/proven
 							current_phase = "victory";
 						} else {
@@ -96,7 +96,7 @@ var session = (function(core, analytics){
 				} else {
 					evidence[i] = known_board[i];
 				}
-				all_evidence[conclusion] = evidence; //store evidence to come back to
+				//all_evidence[conclusion] = evidence; //store evidence to come back to
 				//console.log(all_evidence[conclusion])
 				return core.computeInferences(evidence).then( amb => {
 					ambiguity = amb.map(a => a.length);
@@ -123,7 +123,7 @@ var session = (function(core, analytics){
 		}else if(current_phase ==  "tactics"){
 			return{
 				par: cell_par,
-				count: ssum(evidence)
+				count: nonZeroCount(evidence);
 			}
 		}
 	}
@@ -134,12 +134,12 @@ var session = (function(core, analytics){
 		return s;
 	}
 
-	function ssum(arr){
+	function nonZeroCount(arr){
 		var s = 0;
 		arr.forEach(function(v){
 			if(v != 0) s++;
 		});
-		return s
+		return s;
 	}
 
 	return{
