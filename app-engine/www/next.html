@@ -130,7 +130,6 @@ $(document).ready(() => {
     });
 
     var clicks_allowed = true;
-
     $(".cell").click(function() {
         if(clicks_allowed){
             $(".sk-cube-grid").show()
@@ -138,12 +137,13 @@ $(document).ready(() => {
             var i = $(this).attr("data-index");
             $(this).addClass("clicked");
             console.log("phase: "+session.getPhase()+ "\n"+ $(this).attr('class')+ " i="+i);
-            session.doClick(i)
-                .then(()=>{
+            var click_finished = () => {
                     clicks_allowed = true;
                     $(this).removeClass("clicked");
                     $(".sk-cube-grid").hide()
-                })
+            };
+            session.doClick(i)
+                .then(click_finished, click_finished)
                 .then(updateDisplay);
         }
 
