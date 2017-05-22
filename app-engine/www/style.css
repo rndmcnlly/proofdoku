@@ -138,7 +138,7 @@ table{
 }
 
 .strategy .cell:not(.known):hover {
-	background-color: #c9daf8 !important;
+	background-color: #c9daf8;
 }
 .hint-sparkle{
 	background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);

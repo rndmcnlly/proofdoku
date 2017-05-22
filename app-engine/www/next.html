@@ -133,6 +133,7 @@ $(document).ready(() => {
 
     $(".cell").click(function() {
         if(clicks_allowed){
+            $(".sk-cube-grid").show()
             clicks_allowed = false;
             var i = $(this).attr("data-index");
             $(this).addClass("clicked");
@@ -141,6 +142,7 @@ $(document).ready(() => {
                 .then(()=>{
                     clicks_allowed = true;
                     $(this).removeClass("clicked");
+                    $(".sk-cube-grid").hide()
                 })
                 .then(updateDisplay);
         }
