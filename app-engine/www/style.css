@@ -198,6 +198,12 @@ table{
 	background-color: gray;
 }
 
+.clicked{
+	background-color: white;
+}
+.clicked:hover{
+	background-color: white !important;
+}
 
 .sk-cube-grid {
 	width: 40px;

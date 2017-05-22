@@ -85,7 +85,7 @@ function updateDisplay() {
                 //$(e).text(known[i])
 
                 if (scores.count == scores.par){
-                    $(e).addClass("proven-optimal")
+                    $(e).addClass("proven-optimal");
                 }
             }
         }
@@ -123,17 +123,28 @@ $(document).ready(() => {
     }
     table.attr("id","t");
 
-
     $("#center").append(table); //append table
 
     $("#hint_button").click(function() {
         $(".hint").addClass("hint-sparkle")
     });
 
+    var clicks_allowed = true;
+
     $(".cell").click(function() {
-        var i = $(this).attr("data-index");
-        console.log("phase: "+session.getPhase()+ "\n"+ $(this).attr('class')+ " i="+i);
-        session.doClick(i).then(updateDisplay);
+        if(clicks_allowed){
+            clicks_allowed = false;
+            var i = $(this).attr("data-index");
+            $(this).addClass("clicked");
+            console.log("phase: "+session.getPhase()+ "\n"+ $(this).attr('class')+ " i="+i);
+            session.doClick(i)
+                .then(()=>{
+                    clicks_allowed = true;
+                    $(this).removeClass("clicked");
+                })
+                .then(updateDisplay);
+        }
+
     });
 
     $(".sk-cube-grid").hide()

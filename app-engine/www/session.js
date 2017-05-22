@@ -123,7 +123,7 @@ var session = (function(core, analytics){
 		}else if(current_phase ==  "tactics"){
 			return{
 				par: cell_par,
-				count: nonZeroCount(evidence);
+				count: nonZeroCount(evidence)
 			}
 		}
 	}
