@@ -8,16 +8,20 @@ var session = (function(core, analytics){
 	var hint_board;
 	var ambiguity;
 	var evidence;
-	var all_evidence;
+	var all_evidence = [];
 	var conclusion;
 	var cell_par;
 	var total_par = 0;
+	var total_evid = 0;
 
 	var i81 = [];
 	for (var i = 0; i < 81; i++) {
 		i81.push(i);
 	}
 
+	for (var i = 0; i < 81; i++) {
+		all_evidence[i] = i81.map(i => 0);
+	}
 
 	function doStart(board) {
 		return core.solvePuzzle(board).then( solution => {
@@ -40,6 +44,7 @@ var session = (function(core, analytics){
 
 			if (known_board[i] == 0) { //selecting unknown/unproven cell for conclusion
 				conclusion = i;
+				evidence = all_evidence[conclusion]; //load previous evidence
 				var inferences_ready = core.computeInferences(evidence).then( amb => {
 					ambiguity = amb.map(a => a.length);
 					current_phase = "tactics";
@@ -60,13 +65,12 @@ var session = (function(core, analytics){
 			if (known_board[i] == 0) { //selecting unknown/unproven cell
 				if (conclusion == i) { //selecting conclusion
 					conclusion = null;
-					evidence = i81.map(i => 0);
+					
 					var unique = ambiguity[i] == 1;
-					ambiguity = i81.map(i => 0);
-
 					if (unique) {
 						known_board[i] = solved_board[i];
 						total_par += cell_par;
+						total_evid += ssum(evidence)
 						if (known_board.indexOf(0) == -1) { //everyhing is known/proven
 							current_phase = "victory";
 						} else {
@@ -77,6 +81,8 @@ var session = (function(core, analytics){
 						current_phase = "strategy";
 					}
 
+					evidence = i81.map(i => 0);
+					ambiguity = i81.map(i => 0);
 					return core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
 						hint_board = _hint_board;
 					});
@@ -90,6 +96,8 @@ var session = (function(core, analytics){
 				} else {
 					evidence[i] = known_board[i];
 				}
+				all_evidence[conclusion] = evidence; //store evidence to come back to
+				//console.log(all_evidence[conclusion])
 				return core.computeInferences(evidence).then( amb => {
 					ambiguity = amb.map(a => a.length);
 				});
@@ -110,7 +118,7 @@ var session = (function(core, analytics){
 		if(current_phase == "strategy"){
 			return{
 				par: total_par,
-				count: 0
+				count: total_evid
 			}
 		}else if(current_phase ==  "tactics"){
 			return{
@@ -128,8 +136,8 @@ var session = (function(core, analytics){
 
 	function ssum(arr){
 		var s = 0;
-		arr.forEach(function(e){
-			if(e != 0) s++;
+		arr.forEach(function(v){
+			if(v != 0) s++;
 		});
 		return s
 	}
