@@ -8,6 +8,7 @@ var session = (function(core, analytics){
 	var hint_board;
 	var ambiguity;
 	var evidence;
+	var all_evidence;
 	var conclusion;
 	var cell_par;
 	var total_par = 0;
@@ -23,6 +24,8 @@ var session = (function(core, analytics){
 			current_phase = "strategy";
 			original_board = board.slice(0);
 			solved_board = solution;
+			cell_par = 0;
+			total_par = 0;
 			known_board = board.slice(0)
 			ambiguity = i81.map(i => 0);
 			evidence = i81.map(i => 0);
@@ -32,9 +35,10 @@ var session = (function(core, analytics){
 	}
 
 	function doClick(i) {
-		if (current_phase == "strategy") {
+		/*****STRATEGY PHASE****/
+		if (current_phase == "strategy") { 
 
-			if (known_board[i] == 0) {
+			if (known_board[i] == 0) { //selecting unknown/unproven cell for conclusion
 				conclusion = i;
 				var inferences_ready = core.computeInferences(evidence).then( amb => {
 					ambiguity = amb.map(a => a.length);
@@ -50,10 +54,11 @@ var session = (function(core, analytics){
 				return Promise.reject("can't use known cell as conclusion");
 			}
 
+		/*****TACTICS PHASE****/
 		} else if (current_phase == "tactics") {
 
-			if (known_board[i] == 0) {
-				if (conclusion == i) {
+			if (known_board[i] == 0) { //selecting unknown/unproven cell
+				if (conclusion == i) { //selecting conclusion
 					conclusion = null;
 					evidence = i81.map(i => 0);
 					var unique = ambiguity[i] == 1;
@@ -62,7 +67,7 @@ var session = (function(core, analytics){
 					if (unique) {
 						known_board[i] = solved_board[i];
 						total_par += cell_par;
-						if (known_board.indexOf(0) == -1) {
+						if (known_board.indexOf(0) == -1) { //everyhing is known/proven
 							current_phase = "victory";
 						} else {
 							current_phase = "strategy";
@@ -79,7 +84,7 @@ var session = (function(core, analytics){
 					return Promise.reject("can't use unknown cell as evidence");
 				}
 				
-			} else {
+			} else { //selecting known cell, toggle evidence
 				if (evidence[i] > 0) {
 					evidence[i] = 0;
 				} else {
@@ -90,6 +95,7 @@ var session = (function(core, analytics){
 				});
 			}
 
+		/*****VICTORY PHASE****/
 		} else if (current_phase == "victory") {
 
 			return doStart(original_board).then(updateDisplay);
@@ -109,7 +115,7 @@ var session = (function(core, analytics){
 		}else if(current_phase ==  "tactics"){
 			return{
 				par: cell_par,
-				count: sum(evidence.map(i => {(i>0)? 1:0}))
+				count: ssum(evidence)
 			}
 		}
 	}
@@ -118,6 +124,14 @@ var session = (function(core, analytics){
 		var s = 0;
 		arr.forEach( v=> {s+=v});
 		return s;
+	}
+
+	function ssum(arr){
+		var s = 0;
+		arr.forEach(function(e){
+			if(e != 0) s++;
+		});
+		return s
 	}
 
 	return{

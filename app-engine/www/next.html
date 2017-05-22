@@ -59,8 +59,11 @@ function updateDisplay() {
     var hints = session.getHints();
     var ambiguity = session.getAmbiguity();
 
+    var scores = session.getScores();
+    $(".scores").text(scores.count+"/"+scores.par);
+
     $(".cell").each((i,e) => {
-        $(e).removeClass("known evidence conclusion hint hint_sparkle")
+        $(e).removeClass("known evidence conclusion hint proven proven-optimal hint-sparkle")
         if (known[i]) {
             $(e).text(known[i]);
             $(e).addClass("known");
@@ -72,11 +75,20 @@ function updateDisplay() {
             $(e).addClass("evidence");
         }
 
+        $(e).attr("data-ambiguity", ambiguity[i]);
+
         if (i == conclusion) {
             $(e).addClass("conclusion");
-        }
 
-        $(e).attr("data-ambiguity", ambiguity[i]);
+            if (ambiguity[i] == 1){
+                $(e).addClass("proven");
+                //$(e).text(known[i])
+                
+                if (scores.count == scores.par){
+                    $(e).addClass("proven-optimal")
+                }
+            }
+        }
 
         if(hints[i] == 1 && phase == "tactics"){
             $(e).addClass("hint");
@@ -85,9 +97,6 @@ function updateDisplay() {
             $(e).addClass("hint");
         }
     });
-
-    var scores = session.getScores();
-    $(".scores").text(scores.count+"/"+scores.par);
 }
 
 $(document).ready(() => {
@@ -118,7 +127,7 @@ $(document).ready(() => {
     $("#center").append(table); //append table
 
     $("#hint_button").click(function() {
-        $(".hint").addClass("hint_sparkle")
+        $(".hint").addClass("hint-sparkle")
     });
 
     $(".cell").click(function() {
