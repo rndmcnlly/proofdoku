@@ -20,6 +20,7 @@ class Clingo(webapp2.RequestHandler):
 
         self.response.headers.add_header('Access-Control-Allow-Origin',  '*')
 
+        tag = self.request.params.get('tag',None)
         args = self.request.params['args']
         program = self.request.body
         key = json.dumps(dict(args=args,program=program))
@@ -28,7 +29,7 @@ class Clingo(webapp2.RequestHandler):
 
         if cache_result is None:
 
-            url = self.gcf_endpoint + "?" + urllib.urlencode(dict(args=args))
+            url = self.gcf_endpoint + "?" + urllib.urlencode(dict(args=args,tag=tag))
             headers = {'Content-Type': 'text/gringo'}
             fetch_result = urlfetch.fetch(
                     url=url,
