@@ -30,7 +30,12 @@ class Clingo(webapp2.RequestHandler):
 
             url = self.gcf_endpoint + "?" + urllib.urlencode(dict(args=args))
             headers = {'Content-Type': 'text/gringo'}
-            fetch_result = urlfetch.fetch(url=url,payload=program,headers=headers,method=urlfetch.POST).content
+            fetch_result = urlfetch.fetch(
+                    url=url,
+                    payload=program,
+                    headers=headers,
+                    method=urlfetch.POST,
+                    deadline=60).content
             memcache.set(key, fetch_result)
             self.response.write(fetch_result)
 
