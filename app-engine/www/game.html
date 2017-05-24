@@ -99,8 +99,41 @@ function updateDisplay() {
             $(e).addClass("hint");
         }
     });
+    
+    if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString()){
+        console.log("TUTORIAL START");
+        tutorial();
+    }
+    
 }
+function tutorial(){
+    $(".description").text("Welcome to the tutorial");
+    var part1_board = [ 0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,1,1,1,0,0,0,
+                    0,0,0,1,0,1,0,0,0,
+                    0,0,0,1,1,1,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0]
 
+    var part2_board = [ 0,0,0, 1,0,0, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 1,0,0, 0,1,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    1,0,0, 0,0,1, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,0,1, 0,0,0]
+
+    $(".cell").each((i,cell) => {
+        if(part1_board[i] == 0){
+            $(cell).text("")
+        }
+    })
+}
 $(document).ready(() => {
     var table = $("<table>");
     for (var i = 0; i < 9; i++) {
@@ -204,7 +237,7 @@ $(document).ready(() => {
         
         <div id="left">
             <h1>proofdoku</h1>
-            <p>Welcome to proofdoku.</p>
+            <p class="description">Welcome to proofdoku.</p>
             <div class="menu_buttons">
                 <button id="start_button">start</button>
                 <div class="puzzle_hvr">

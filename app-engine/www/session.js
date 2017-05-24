@@ -163,6 +163,7 @@ var session = (function(core, analytics){
 		getConclusion: () => conclusion,
 		getAmbiguity: () => ambiguity,
 		getHints: () => hint_board,
+		getOriginalBoard: () => original_board,
 
 		getScores: getScores,
 
