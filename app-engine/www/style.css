@@ -316,3 +316,14 @@ table{
 	-webkit-transform: translateY(5px);
 	transform: translateY(5px);
 }
+
+
+
+
+.cell{
+    transition: all 0.2s ease-out;
+}
+.cell :hover {
+    transition: all 0.5s ease-in;
+
+    }

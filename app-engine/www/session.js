@@ -19,9 +19,7 @@ var session = (function(core, analytics){
 		i81.push(i);
 	}
 
-	for (var i = 0; i < 81; i++) {
-		all_evidence[i] = i81.map(i => 0);
-	}
+	
 
 	function doStart(board) {
 		return core.solvePuzzle(board).then( solution => {
@@ -30,11 +28,16 @@ var session = (function(core, analytics){
 			solved_board = solution;
 			cell_par = 0;
 			total_par = 0;
+			total_evid = 0;
 			known_board = board.slice(0)
 			ambiguity = i81.map(i => 0);
 			evidence = i81.map(i => 0);
 			hint_board = i81.map(i => 0);
 			conclusion = null;
+			for (var i = 0; i < 81; i++) {
+				all_evidence[i] = i81.map(i => 0);
+			}
+			console.log(all_evidence);
 		});
 	}
 
@@ -117,6 +120,7 @@ var session = (function(core, analytics){
 
 	function doReset(){
 		current_phase = "start";
+
 	}
 
 	function getScores(){
