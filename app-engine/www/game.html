@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="jquery-3.1.1.js"></script>
+        <script src="analytics.js"></script>
+        <script src="clingo.js"></script>
+        <script src="core.js"></script>
+        <script src="session.js"></script>
+        <script src="puzzle.js"></script>
+
+        <link rel="stylesheet" type="text/css" href="style.css">
+        
+        <title>Proofdoku</title>
+        <script>
+"use strict";
+
+function snooze(ms) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve();
+    }, ms);
+  });
+}
+
+async function demo() {
+    let canned_board = [1, 0, 0, 3, 2, 9, 6, 0, 0, 0, 8, 9, 1, 6, 0, 0, 7, 0, 6, 0, 2, 0, 0, 0, 4, 0, 9, 0, 7, 8, 0, 1, 6, 0, 0, 0, 4, 0, 0, 7, 0, 0, 1, 6, 0, 3, 0, 0, 0, 0, 0, 0, 5, 8, 9, 0, 3, 0, 0, 1, 8, 0, 6, 0, 2, 1, 0, 9, 0, 0, 4, 0, 0, 0, 4, 2, 8, 3, 0, 0, 0];
+
+    await snooze(1000);
+
+    await session.doStart(canned_board);
+    updateDisplay();
+
+    await session.doClick(46);
+    updateDisplay();
+
+    await session.doClick(42);
+    updateDisplay();
+    await session.doClick(31);
+    updateDisplay();
+    await session.doClick(0);
+    updateDisplay();
+    await session.doClick(65);
+    updateDisplay();
+
+    await snooze(1000);
+    await session.doClick(46);
+    updateDisplay();
+}
+
+
+function updateDisplay() {
+    $("#t").removeClass("start strategy tactics victory");
+    var phase = session.getPhase();
+    $("#t").addClass(phase);
+    //console.log(phase);
+
+    var known = session.getKnown();
+    var evidence = session.getEvidence();
+    var conclusion = session.getConclusion();
+    var hints = session.getHints();
+    var ambiguity = session.getAmbiguity();
+
+    var scores = session.getScores();
+    console.log(scores);
+    $(".scores").text(scores.count+"/"+scores.par);
+
+    $(".cell").each((i,e) => {
+        $(e).removeClass("known evidence conclusion hint proven proven-optimal hint-sparkle")
+        if (known[i]) {
+            $(e).text(known[i]);
+            $(e).addClass("known");
+        } else {
+            $(e).text("");
+        }
+
+        if (evidence[i]) {
+            $(e).addClass("evidence");
+        }
+
+        $(e).attr("data-ambiguity", ambiguity[i]);
+
+        if (i == conclusion) {
+            $(e).addClass("conclusion");
+
+            if (ambiguity[i] == 1){
+                $(e).addClass("proven");
+                //$(e).text(known[i])
+
+                if (scores.count == scores.par){
+                    $(e).addClass("proven-optimal");
+                }
+            }
+        }
+
+        if(hints[i] == 1 && phase == "tactics"){
+            $(e).addClass("hint");
+
+        } else if (hints[i] == 1 && phase == "strategy"){
+            $(e).addClass("hint");
+        }
+    });
+}
+
+$(document).ready(() => {
+    var table = $("<table>");
+    for (var i = 0; i < 9; i++) {
+        var tr = $("<tr>"); //9 rows
+        if((i+1)%3 == 0){
+            tr.addClass("bottom_border");
+        }
+    
+        for (var j = 0; j < 9; j++) {
+            var td = $("<td>"); //9 cols
+            td.addClass("cell");
+            if((j+1)%3 == 0){
+                td.addClass("right_border");
+            }
+
+            td.attr("data-index", i*9+j);
+
+            tr.append(td);  //append the cells
+        }
+        table.append(tr);   //append the rows
+    }
+    table.attr("id","t");
+
+    $("#center").append(table); //append table
+    loadPuzzles();
+
+    $("#start_button").click(async function(){
+        console.log("start");
+        let puzzle = selected_puzzle;
+        await session.doStart(puzzle);
+        updateDisplay()
+        $("#hint_button").show();
+
+        $(".ultimate_wrapper").hide();
+    });
+
+    $("#puzzle_button").click(function(){
+        $(".puzzle_list").toggle();
+    });
+
+    var selected_puzzle = puzzles["easy"][0];
+    $(document.body).on("click", ".puzzle_selector", selectPuzzle);
+    function selectPuzzle(){
+        selected_puzzle = $(this).data("puzzle");
+        var i = 0;
+        $(".cell").each((_,cell) => {
+            $(cell).text("");
+            $(cell).removeClass("known");
+            if(selected_puzzle[i]>0){
+                $(cell).text(selected_puzzle[i]);
+                $(cell).addClass("known");
+            }
+            i++;
+        });
+    }
+
+    $("#hint_button").click(function() {
+        $(".hint").addClass("hint-sparkle")
+    });
+
+    var clicks_allowed = true;
+    $(".cell").click(function() {
+        if(clicks_allowed){
+            $(".sk-cube-grid").show()
+            clicks_allowed = false;
+            var i = $(this).attr("data-index");
+            $(this).addClass("clicked");
+            console.log("phase: "+session.getPhase()+ "\n"+ $(this).attr('class')+ " i="+i);
+            var click_finished = () => {
+                    clicks_allowed = true;
+                    $(this).removeClass("clicked");
+                    $(".sk-cube-grid").hide()
+            };
+            session.doClick(i)
+                .then(click_finished, click_finished)
+                .then(updateDisplay);
+        }
+
+    });
+
+    $(".sk-cube-grid").hide();
+    $("#hint_button").hide();
+    });
+        </script>
+        
+    </head>
+    <body>
+
+        
+        <div id="left">
+            <h1>proofdoku</h1>
+            <p>Welcome to proofdoku.</p>
+            <div class="ultimate_wrapper">
+                <button id="start_button">start</button>
+                <div class="puzzle_hvr">
+                    <button id="puzzle_button">select puzzle</button>
+                </div>
+                <ul class="puzzle_list"></ul>
+            </div>
+            <button id="hint_button">hint</button>
+
+        </div>
+
+        <div id="center">
+        </div>
+
+        <div id="right">
+            <p class="scores">Hello.</p>
+            <div class="sk-cube-grid">
+              <div class="sk-cube sk-cube1"></div>
+              <div class="sk-cube sk-cube2"></div>
+              <div class="sk-cube sk-cube3"></div>
+              <div class="sk-cube sk-cube4"></div>
+              <div class="sk-cube sk-cube5"></div>
+              <div class="sk-cube sk-cube6"></div>
+              <div class="sk-cube sk-cube7"></div>
+              <div class="sk-cube sk-cube8"></div>
+              <div class="sk-cube sk-cube9"></div>
+            </div>
+        </div>
+        
+    </body>
+</html>

@@ -21,19 +21,6 @@ var puzzles = {
 
 function loadPuzzles(){
 
-	for(var puzzle_catagory in puzzles){
-		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
-			var a = $("<li>");
-			var b = $("<button>");
-			b.addClass("puzzle_selector");
-			b.text(puzzle_catagory+" "+(i));
-			b.data("puzzle", puzzles[puzzle_catagory][i-1]);
-			b.click(onSelect);
-			a.append(b);
-			$(".puzzle_list").append(a);
-		}
-	}
-
 	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/nyt.json", function(data) {
 		var nytEasy = data.easy.puzzle_data.puzzle;
 		var nytMedium = data.medium.puzzle_data.puzzle;
@@ -44,7 +31,6 @@ function loadPuzzles(){
 		b.addClass("puzzle_selector");
 		b.text("nyt easy");
 		b.data("puzzle", nytEasy);
-		b.click(onSelect);
 		e.append(b);
 		$(".puzzle_list").append(e);
 
@@ -53,7 +39,6 @@ function loadPuzzles(){
 		b.addClass("puzzle_selector");
 		b.text("nyt medium");
 		b.data("puzzle", nytMedium);
-		b.click(onSelect);
 		m.append(b);
 		$(".puzzle_list").append(m);
 
@@ -62,12 +47,11 @@ function loadPuzzles(){
 		b.addClass("puzzle_selector");
 		b.text("nyt hard");
 		b.data("puzzle", nytHard);
-		b.click(onSelect);
 		h.append(b);
 		$(".puzzle_list").append(h);
 	});
 
-	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json", function(data){
+$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",function(data){
 		var usa_puzzle = data.board;
 
 		var u = $("<li>");
@@ -75,14 +59,34 @@ function loadPuzzles(){
 		b.addClass("puzzle_selector");
 		b.text("USA Today");
 		b.data("puzzle", usa_puzzle);
-		b.click(onSelect);
 		u.append(b);
 		$(".puzzle_list").append(u);
-	})
+	});
+
+	for(var puzzle_catagory in puzzles){
+		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
+			var a = $("<li>");
+			var b = $("<button>");
+			b.addClass("puzzle_selector");
+			b.text(puzzle_catagory+" "+(i));
+			b.data("puzzle", puzzles[puzzle_catagory][i-1]);
+			a.append(b);
+			$(".puzzle_list").append(a);
+		}
+	}
+
+	var i = 0;
+    $(".cell").each((_,cell) => {
+        $(cell).text("");
+        $(cell).removeClass("known");
+        if(puzzles["easy"][0][i]>0){
+            $(cell).text(puzzles["easy"][0][i]);
+            $(cell).addClass("known");
+        }
+        i++;
+    });
 
 	$(".puzzle_list").hide();
 }
-
-
 //This is an almost completed puzzle array for testing:
 //[1, 4, 0, 3, 2, 9, 6, 8, 0, 0, 8, 9, 1, 6, 4, 2, 7, 3, 6, 3, 2, 8, 5, 7, 4, 1, 9, 2, 7, 8, 5, 1, 6, 9, 3, 4, 4, 9, 5, 7, 3, 8, 1, 6, 2, 3, 1, 6, 9, 4, 2, 7, 5, 8, 9, 5, 3, 4, 7, 1, 8, 2, 6, 8, 2, 1, 6, 9, 5, 3, 4, 7, 7, 6, 4, 2, 8, 3, 5, 9, 1]

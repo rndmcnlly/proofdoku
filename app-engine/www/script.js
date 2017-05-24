@@ -33,7 +33,6 @@ var all_evidence = [];
 var solution_board;
 
 $(document).ready(() => {
-    loadPuzzles();
     if(window.location.hash){
         var hash = window.location.hash.substring(1);
         var usr_puzzle = new Array();
@@ -72,6 +71,9 @@ $(document).ready(() => {
 
     //$(".start_button").click(onStartClick);
     $(document.body).on("click", ".cell", onCellClick);
+    $(document.body).on("click", ".puzzle_selector", onSelect);
+
+    loadPuzzles();
     //$(document.body).on("click", ".puzzle_selector", onSelect);
 
     //$(".puzzle_button").click(onPuzzleButton);
@@ -196,10 +198,6 @@ function init(){
             td.attr("data-col", j+1);
             td.attr("data-index", i*9+j);
             
-            if(puzzle[i*9+j]!=0){
-                td.text(puzzle[i*9+j]);
-            }
-            
             tr.append(td);  //append the cells
         }
     table.append(tr);   //append the rows
@@ -304,6 +302,16 @@ function onReturn(){
     console.log(puzzle);
     $("#t").remove();
     init();
+    var i = 0;
+    $(".cell").each((_,cell) => {
+        $(cell).text("");
+        $(cell).removeClass("known");
+        if(puzzles["easy"][0][i]>0){
+            $(cell).text(puzzles["easy"][0][i]);
+            $(cell).addClass("known");
+        }
+        i++;
+    });
     $("#return_to_puzzles").hide();
     $("#share_puzzle").hide();
     $("#hint_button").hide();
