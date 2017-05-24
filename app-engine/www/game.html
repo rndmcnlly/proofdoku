@@ -133,8 +133,9 @@ $(document).ready(() => {
         await session.doStart(puzzle);
         updateDisplay()
         $("#hint_button").show();
+        $("#return_button").show();
 
-        $(".ultimate_wrapper").hide();
+        $(".menu_buttons").hide();
     });
 
     $("#puzzle_button").click(function(){
@@ -145,20 +146,24 @@ $(document).ready(() => {
     $(document.body).on("click", ".puzzle_selector", selectPuzzle);
     function selectPuzzle(){
         selected_puzzle = $(this).data("puzzle");
-        var i = 0;
-        $(".cell").each((_,cell) => {
+        $(".cell").each((i,cell) => {
             $(cell).text("");
             $(cell).removeClass("known");
             if(selected_puzzle[i]>0){
                 $(cell).text(selected_puzzle[i]);
                 $(cell).addClass("known");
             }
-            i++;
         });
     }
 
     $("#hint_button").click(function() {
         $(".hint").addClass("hint-sparkle")
+    });
+
+    $("#return_button").click(function(){
+        $("#return_button").hide();
+        $("#hint_button").hide();
+        $(".menu_buttons").show();
     });
 
     var clicks_allowed = true;
@@ -183,6 +188,7 @@ $(document).ready(() => {
 
     $(".sk-cube-grid").hide();
     $("#hint_button").hide();
+    $("#return_button").hide();
     });
         </script>
         
@@ -193,13 +199,14 @@ $(document).ready(() => {
         <div id="left">
             <h1>proofdoku</h1>
             <p>Welcome to proofdoku.</p>
-            <div class="ultimate_wrapper">
+            <div class="menu_buttons">
                 <button id="start_button">start</button>
                 <div class="puzzle_hvr">
                     <button id="puzzle_button">select puzzle</button>
                 </div>
                 <ul class="puzzle_list"></ul>
             </div>
+            <button id="return_button">return to puzzles</button>
             <button id="hint_button">hint</button>
 
         </div>
