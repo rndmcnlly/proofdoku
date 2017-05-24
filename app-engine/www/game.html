@@ -128,12 +128,13 @@ $(document).ready(() => {
     loadPuzzles();
 
     $("#start_button").click(async function(){
-        console.log("start");
+        clicks_allowed = true;
         let puzzle = selected_puzzle;
         await session.doStart(puzzle);
         updateDisplay()
         $("#hint_button").show();
         $("#return_button").show();
+        $(".scores").show();
 
         $(".menu_buttons").hide();
     });
@@ -161,12 +162,16 @@ $(document).ready(() => {
     });
 
     $("#return_button").click(function(){
+        session.doReset();
+        clicks_allowed = false;
+        updateDisplay();
         $("#return_button").hide();
         $("#hint_button").hide();
+        $(".scores").hide();
         $(".menu_buttons").show();
     });
 
-    var clicks_allowed = true;
+    var clicks_allowed = false;
     $(".cell").click(function() {
         if(clicks_allowed){
             $(".sk-cube-grid").show()
@@ -189,6 +194,7 @@ $(document).ready(() => {
     $(".sk-cube-grid").hide();
     $("#hint_button").hide();
     $("#return_button").hide();
+    $(".scores").hide();
     });
         </script>
         

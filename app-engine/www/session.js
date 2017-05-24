@@ -110,10 +110,15 @@ var session = (function(core, analytics){
 
 		} else {
 
-			throw new Error();
+			//throw new Error();
 
 		}
 	}
+
+	function doReset(){
+		current_phase = "start";
+	}
+
 	function getScores(){
 		if(current_phase == "strategy"){
 			return{
@@ -124,6 +129,11 @@ var session = (function(core, analytics){
 			return{
 				par: cell_par,
 				count: nonZeroCount(evidence)
+			}
+		}else{
+			return{
+				par: 0,
+				count: 0
 			}
 		}
 	}
@@ -154,6 +164,7 @@ var session = (function(core, analytics){
 
 		doStart: doStart,
 		doClick: doClick,
+		doReset: doReset,
 	};
 
 }(core, analytics));

@@ -75,15 +75,13 @@ $.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",f
 		}
 	}
 
-	var i = 0;
-    $(".cell").each((_,cell) => {
+    $(".cell").each((i,cell) => {
         $(cell).text("");
         $(cell).removeClass("known");
         if(puzzles["easy"][0][i]>0){
             $(cell).text(puzzles["easy"][0][i]);
             $(cell).addClass("known");
         }
-        i++;
     });
 
 	$(".puzzle_list").hide();
