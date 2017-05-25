@@ -47,7 +47,7 @@ async function demo() {
     updateDisplay();
 }
 
-
+var tutorial_part = 0;
 function updateDisplay() {
     $("#t").removeClass("start strategy tactics victory");
     var phase = session.getPhase();
@@ -63,6 +63,13 @@ function updateDisplay() {
     var scores = session.getScores();
     console.log(scores);
     $(".scores").text(scores.count+"/"+scores.par);
+
+    if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString()){
+        console.log("TUTORIAL START");
+        hints = tutorial(tutorial_part);
+        known = hints;
+        //tutorial_part++;
+    }
 
     $(".cell").each((i,e) => {
         $(e).removeClass("known evidence conclusion hint proven proven-optimal hint-sparkle")
@@ -92,47 +99,51 @@ function updateDisplay() {
             }
         }
 
-        if(hints[i] == 1 && phase == "tactics"){
+        if(hints[i] != 0 && phase == "tactics"){
             $(e).addClass("hint");
 
-        } else if (hints[i] == 1 && phase == "strategy"){
+        } else if (hints[i] != 0 && phase == "strategy"){
             $(e).addClass("hint");
         }
     });
     
-    if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString()){
-        console.log("TUTORIAL START");
-        tutorial();
-    }
-    
 }
-function tutorial(){
-    $(".description").text("Welcome to the tutorial");
-    var part1_board = [ 0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,1,1,1,0,0,0,
-                    0,0,0,1,0,1,0,0,0,
-                    0,0,0,1,1,1,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0]
+function tutorial(part){
+    var board = [];
+    if(part == 0){
+        $(".description").text("Welcome to proofdoku.");
+        $(".description").after("<p>Try selecting the cell in the middle of the board.</p>")        
 
-    var part2_board = [ 0,0,0, 1,0,0, 0,0,0,
-                    0,0,0, 0,0,0, 0,0,0,
-                    0,0,0, 0,0,0, 0,0,0,
-                    0,0,0, 1,0,0, 0,1,0,
-                    0,0,0, 0,0,0, 0,0,0,
-                    1,0,0, 0,0,1, 0,0,0,
-                    0,0,0, 0,0,0, 0,0,0,
-                    0,0,0, 0,0,0, 0,0,0,
-                    0,0,0, 0,0,1, 0,0,0]
+        board = [ 0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,
+                0,0,0, 5,1,6, 0,0,0,
+                0,0,0, 7,0,8, 0,0,0,
+                0,0,0, 9,4,2,0,0,0,
+                0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0]
 
-    $(".cell").each((i,cell) => {
-        if(part1_board[i] == 0){
-            $(cell).text("")
-        }
-    })
+    }else if (part == 1){
+
+        board = [ 0,0,0, 1,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 1,0,0, 0,1,0,
+                0,0,0, 0,0,0, 0,0,0,
+                1,0,0, 0,0,1, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,1, 0,0,0]
+    }
+
+    //TODO: set tutorial boards as hint board to highlight the cells we want players to click
+    if(session.getPhase() == "tactics"){
+        $(".description").text("Great!")
+        $(".description").after("<p>Now, select surrounding cells to prove your conclusion.</p>");
+
+    }
+    return board;
 }
 $(document).ready(() => {
     var table = $("<table>");
@@ -169,11 +180,11 @@ $(document).ready(() => {
         $("#return_button").show();
         $(".scores").show();
 
-        $(".menu_buttons").hide();
+        $(".menu_buttons").hide("slow");
     });
 
     $("#puzzle_button").click(function(){
-        $(".puzzle_list").toggle();
+        $(".puzzle_list").toggle(300);
     });
 
     var selected_puzzle = puzzles["easy"][0];
@@ -201,7 +212,7 @@ $(document).ready(() => {
         $("#return_button").hide();
         $("#hint_button").hide();
         $(".scores").hide();
-        $(".menu_buttons").show();
+        $(".menu_buttons").show("slow");
     });
 
     var clicks_allowed = false;
