@@ -21,14 +21,14 @@ var session = (function(core, analytics){
 
 	
 
-	function doStart(board) {
+	function doStart(board, score, par) {
 		return core.solvePuzzle(board).then( solution => {
 			current_phase = "strategy";
 			original_board = board.slice(0);
 			solved_board = solution;
 			cell_par = 0;
-			total_par = 0;
-			total_evid = 0;
+			total_par = par;
+			total_evid = score;
 			known_board = board.slice(0)
 			ambiguity = i81.map(i => 0);
 			evidence = i81.map(i => 0);

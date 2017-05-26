@@ -146,6 +146,8 @@ function tutorial(part){
     return board;
 }
 $(document).ready(() => {
+    var version = "0.0.1";
+
     var table = $("<table>");
     for (var i = 0; i < 9; i++) {
         var tr = $("<tr>"); //9 rows
@@ -175,12 +177,17 @@ $(document).ready(() => {
     $("#start_button").click(async function(){
         clicks_allowed = true;
         let puzzle = selected_puzzle;
+        var user_score, user_par = 0;
 
         var puzzle_string = JSON.stringify(puzzle);
         if(localStorage.getItem(puzzle_string) != null && localStorage.getItem(puzzle_string) != puzzle_string){
             if(confirm("Would you like to continue where you left off?")){
                 var new_puzzle = localStorage.getItem(puzzle_string);
-                puzzle = JSON.parse(new_puzzle);
+                new_puzzle = JSON.parse(new_puzzle);
+                puzzle = new_puzzle.puzzle;
+                user_score = new_puzzle.score;
+                user_par = new_puzzle.par;
+                console.log(user_par+", "+user_score);
 
                 $(".cell").each((i,cell) => {
                     $(cell).text("");
@@ -193,7 +200,7 @@ $(document).ready(() => {
             }
         }
 
-        await session.doStart(puzzle);
+        await session.doStart(puzzle, user_score, user_par);
         updateDisplay();
         $("#hint_button").show();
         $("#return_button").show();
@@ -257,14 +264,27 @@ $(document).ready(() => {
                 .then(updateDisplay);
         }
 
-        localStorage.setItem(JSON.stringify(selected_puzzle), JSON.stringify(session.getKnown()));
-
+        if(session.getPhase() == "strategy"){
+            var puzzle_state = {
+                puzzle: session.getKnown(),
+                score: session.getScores().par,
+                par: session.getScores().par,
+            }
+            localStorage.setItem(JSON.stringify(selected_puzzle), JSON.stringify(puzzle_state));
+            console.log(localStorage.getItem(JSON.stringify(selected_puzzle)));
+        }
     });
 
     $(".sk-cube-grid").hide();
     $("#hint_button").hide();
     $("#return_button").hide();
     $(".scores").hide();
+
+    if(localStorage.getItem("version") != version){
+        console.log("new version, removing cache");
+        localStorage.clear();
+        localStorage.setItem("version", version);
+    }
     });
         </script>
         
