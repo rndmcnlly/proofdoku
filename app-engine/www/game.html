@@ -106,7 +106,7 @@ function updateDisplay() {
             $(e).addClass("hint");
         }
     });
-    
+
 }
 function tutorial(part){
     var board = [];
@@ -171,11 +171,30 @@ $(document).ready(() => {
     $("#center").append(table); //append table
     loadPuzzles();
 
+    //start button is clicked
     $("#start_button").click(async function(){
         clicks_allowed = true;
         let puzzle = selected_puzzle;
+
+        var puzzle_string = JSON.stringify(puzzle);
+        if(localStorage.getItem(puzzle_string) != null && localStorage.getItem(puzzle_string) != puzzle_string){
+            if(confirm("Would you like to continue where you left off?")){
+                var new_puzzle = localStorage.getItem(puzzle_string);
+                puzzle = JSON.parse(new_puzzle);
+
+                $(".cell").each((i,cell) => {
+                    $(cell).text("");
+                    $(cell).removeClass("known");
+                    if(puzzle[i]>0){
+                        $(cell).text(puzzle[i]);
+                        $(cell).addClass("known");
+                    }
+                });
+            }
+        }
+
         await session.doStart(puzzle);
-        updateDisplay()
+        updateDisplay();
         $("#hint_button").show();
         $("#return_button").show();
         $(".scores").show();
@@ -183,10 +202,12 @@ $(document).ready(() => {
         $(".menu_buttons").hide("slow");
     });
 
+    //select puzzle is clicked
     $("#puzzle_button").click(function(){
         $(".puzzle_list").toggle(300);
     });
 
+    //individual puzzle is clicked
     var selected_puzzle = puzzles["easy"][0];
     $(document.body).on("click", ".puzzle_selector", selectPuzzle);
     function selectPuzzle(){
@@ -201,10 +222,12 @@ $(document).ready(() => {
         });
     }
 
+    //hint button is clicked
     $("#hint_button").click(function() {
         $(".hint").addClass("hint-sparkle")
     });
 
+    //return to puzzles button is clicked
     $("#return_button").click(function(){
         session.doReset();
         clicks_allowed = false;
@@ -215,6 +238,7 @@ $(document).ready(() => {
         $(".menu_buttons").show("slow");
     });
 
+    //cell in table is clicked
     var clicks_allowed = false;
     $(".cell").click(function() {
         if(clicks_allowed){
@@ -232,6 +256,8 @@ $(document).ready(() => {
                 .then(click_finished, click_finished)
                 .then(updateDisplay);
         }
+
+        localStorage.setItem(JSON.stringify(selected_puzzle), JSON.stringify(session.getKnown()));
 
     });
 
