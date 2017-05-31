@@ -177,7 +177,9 @@ $(document).ready(() => {
     $("#start_button").click(async function(){
         clicks_allowed = true;
         let puzzle = selected_puzzle;
-        var user_score, user_par = 0;
+        var user_score = 0;
+        var user_par = 0;
+        console.log(user_par+", "+user_score);
 
         var puzzle_string = JSON.stringify(puzzle);
         if(localStorage.getItem(puzzle_string) != null && localStorage.getItem(puzzle_string) != puzzle_string){
