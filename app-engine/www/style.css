@@ -6,7 +6,7 @@ body, button{
 }
 p, h1{
 	color: white;
-	margin: 0 0 0 0;
+	margin: 0 0 20px 0;
 	
 }
 button {
@@ -80,6 +80,10 @@ button:hover:before, button:focus:before, button:active:before {
 }
 #bottom-links li a{ color: white; }
 #bottom-links li a:hover{ text-decoration:none; }
+
+.description{
+	margin-bottom: 30px;
+}
 
 .menu_buttons{
 	margin-top: 80px;

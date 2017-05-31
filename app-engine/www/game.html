@@ -50,9 +50,12 @@ async function demo() {
 var tutorial_part = 0;
 function updateDisplay() {
     $("#t").removeClass("start strategy tactics victory");
+    $(".description").empty();
     var phase = session.getPhase();
     $("#t").addClass(phase);
     //console.log(phase);
+
+    $(".description")
 
     var known = session.getKnown();
     var evidence = session.getEvidence();
@@ -64,6 +67,7 @@ function updateDisplay() {
     console.log(scores);
     $(".scores").text(scores.count+"/"+scores.par);
 
+    // Check if tutorial board
     if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString()){
         console.log("TUTORIAL START");
         hints = tutorial(tutorial_part);
@@ -92,7 +96,6 @@ function updateDisplay() {
             if (ambiguity[i] == 1){
                 $(e).addClass("proven");
                 //$(e).text(known[i])
-
                 if (scores.count == scores.par){
                     $(e).addClass("proven-optimal");
                 }
@@ -111,8 +114,8 @@ function updateDisplay() {
 function tutorial(part){
     var board = [];
     if(part == 0){
-        $(".description").text("Welcome to proofdoku.");
-        $(".description").after("<p>Try selecting the cell in the middle of the board.</p>")        
+        $(".description").append("<p>Welcome to proofdoku.</p>");
+        $(".description").append("<p>Try selecting the cell in the middle of the board.</p>")        
 
         board = [ 0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,
@@ -139,8 +142,8 @@ function tutorial(part){
 
     //TODO: set tutorial boards as hint board to highlight the cells we want players to click
     if(session.getPhase() == "tactics"){
-        $(".description").text("Great!")
-        $(".description").after("<p>Now, select surrounding cells to prove your conclusion.</p>");
+        $(".description").append("<p>Great!</p>")
+        $(".description").append("<p>Now, select surrounding cells to prove your conclusion.</p>");
 
     }
     return board;
@@ -296,7 +299,9 @@ $(document).ready(() => {
         
         <div id="left">
             <h1>proofdoku</h1>
-            <p class="description">Welcome to proofdoku.</p>
+            <div class="description">
+                <p>Welcome to proofdoku.</p>
+            </div>
             <div class="menu_buttons">
                 <button id="start_button">start</button>
                 <div class="puzzle_hvr">
