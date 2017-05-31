@@ -51,7 +51,7 @@ function loadPuzzles(){
 		b.data("puzzle", nytHard);
 		h.append(b);
 		$(".puzzle_list").append(h);
-	});
+	}).fail();
 
 $.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",function(data){
 		var usa_puzzle = data.board;
@@ -63,7 +63,7 @@ $.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",f
 		b.data("puzzle", usa_puzzle);
 		u.append(b);
 		$(".puzzle_list").append(u);
-	});
+	}).fail();
 
 	for(var puzzle_catagory in puzzles){
 		for(var i = 1; i <= puzzles[puzzle_catagory].length; i++){
