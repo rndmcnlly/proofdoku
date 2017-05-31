@@ -23,7 +23,6 @@ button {
 	vertical-align: middle;
 
 	display: inline-block;
-	-webkit-transform: perspective(1px) translateZ(0);
 	transform: perspective(1px) translateZ(0);
 	box-shadow: 0 0 1px transparent;
 	position: relative;
@@ -36,9 +35,7 @@ button:before {
 	right: 0;
 	bottom: 0;
 	left: 0;
-	-webkit-transition-duration: 0.3s;
 	transition-duration: 0.3s;
-	-webkit-transition-property: top, right, bottom, left;
 	transition-property: top, right, bottom, left;
 }
 button:hover:before, button:focus:before, button:active:before {
@@ -93,25 +90,7 @@ button:hover:before, button:focus:before, button:active:before {
 	background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
 	background-size: 1800% 1800%;
 
-	-webkit-animation: rainbow 8s ease infinite;
-	-z-animation: rainbow 8s ease infinite;
-	-o-animation: rainbow 8s ease infinite;
 	animation: rainbow 8s ease infinite;
-}
-@-webkit-keyframes rainbow {
-	0%{background-position:0% 82%}
-	50%{background-position:100% 19%}
-	100%{background-position:0% 82%}
-}
-@-moz-keyframes rainbow {
-	0%{background-position:0% 82%}
-	50%{background-position:100% 19%}
-	100%{background-position:0% 82%}
-}
-@-o-keyframes rainbow {
-	0%{background-position:0% 82%}
-	50%{background-position:100% 19%}
-	100%{background-position:0% 82%}
 }
 @keyframes rainbow { 
 	0%{background-position:0% 82%}
@@ -220,53 +199,31 @@ table{
 	height: 33%;
 	background-color: white;
 	float: left;
-	-webkit-animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out;
-			animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out; 
+	animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out; 
 }
 .sk-cube-grid .sk-cube1 {
-	-webkit-animation-delay: 0.2s;
-			animation-delay: 0.2s; }
+	animation-delay: 0.2s; }
 .sk-cube-grid .sk-cube2 {
-	-webkit-animation-delay: 0.3s;
-			animation-delay: 0.3s; }
+	animation-delay: 0.3s; }
 .sk-cube-grid .sk-cube3 {
-	-webkit-animation-delay: 0.4s;
-			animation-delay: 0.4s; }
+	animation-delay: 0.4s; }
 .sk-cube-grid .sk-cube4 {
-	-webkit-animation-delay: 0.1s;
-			animation-delay: 0.1s; }
+	animation-delay: 0.1s; }
 .sk-cube-grid .sk-cube5 {
-	-webkit-animation-delay: 0.2s;
-			animation-delay: 0.2s; }
+	animation-delay: 0.2s; }
 .sk-cube-grid .sk-cube6 {
-	-webkit-animation-delay: 0.3s;
-			animation-delay: 0.3s; }
+	animation-delay: 0.3s; }
 .sk-cube-grid .sk-cube7 {
-	-webkit-animation-delay: 0s;
-			animation-delay: 0s; }
+	animation-delay: 0s; }
 .sk-cube-grid .sk-cube8 {
-	-webkit-animation-delay: 0.1s;
-			animation-delay: 0.1s; }
+	animation-delay: 0.1s; }
 .sk-cube-grid .sk-cube9 {
-	-webkit-animation-delay: 0.2s;
-			animation-delay: 0.2s; }
-
-@-webkit-keyframes sk-cubeGridScaleDelay {
-	0%, 70%, 100% {
-	-webkit-transform: scale3D(1, 1, 1);
-			transform: scale3D(1, 1, 1);
-	} 35% {
-	-webkit-transform: scale3D(0, 0, 1);
-			transform: scale3D(0, 0, 1); 
-	}
-}
+	animation-delay: 0.2s; }
 
 @keyframes sk-cubeGridScaleDelay {
 	0%, 70%, 100% {
-	-webkit-transform: scale3D(1, 1, 1);
 			transform: scale3D(1, 1, 1);
 	} 35% {
-	-webkit-transform: scale3D(0, 0, 1);
 			transform: scale3D(0, 0, 1);
 	} 
 }
@@ -279,12 +236,8 @@ table{
 	clear: both;
 	list-style: none;
 	text-align: center;
-	-webkit-column-count: 2;
-	moz-column-count: 2;
 	column-count: 2;
-	-webkit-column-gap: 10px;
 	column-gap: 10px;
-	-moz-column-gap: 10px;
 }
 .puzzle_selector {
 	width: 7em;
@@ -296,7 +249,6 @@ table{
 	height: 47px;
 	display: inline-block;
 	vertical-align: middle;
-	-webkit-transform: perspective(1px) translateZ(0);
 	transform: perspective(1px) translateZ(0);
 	box-shadow: 0 0 1px transparent;
 	position: relative;
@@ -307,9 +259,7 @@ table{
 	z-index: -1;
 	content: '';
 	border-style: solid;
-	-webkit-transition-duration: 0.3s;
 	transition-duration: 0.3s;
-	-webkit-transition-property: transform;
 	transition-property: transform;
 	left: calc(50% - 10px);
 	bottom: 0;
@@ -317,17 +267,11 @@ table{
 	border-color: #e1e1e1 transparent transparent transparent;
 }
 .puzzle_hvr:hover:before, .puzzle_hvr:focus:before, .puzzle_hvr:active:before {
-	-webkit-transform: translateY(5px);
 	transform: translateY(5px);
 }
-
-
-
-
 .cell{
     transition: all 0.2s ease-out;
 }
 .cell :hover {
     transition: all 0.5s ease-in;
-
-    }
+}
