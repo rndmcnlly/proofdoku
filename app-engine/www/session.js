@@ -19,10 +19,9 @@ var session = (function(core, analytics){
 		i81.push(i);
 	}
 
-	
-
 	function doStart(board, score, par) {
-		return core.solvePuzzle(board).then( solution => {
+		var hint_ready = null;
+		var solve_ready = core.solvePuzzle(board).then( solution => {
 			current_phase = "strategy";
 			original_board = board.slice(0);
 			solved_board = solution;
@@ -37,8 +36,13 @@ var session = (function(core, analytics){
 			for (var i = 0; i < 81; i++) {
 				all_evidence[i] = i81.map(i => 0);
 			}
-			console.log(all_evidence);
+
+			hint_ready = core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
+				hint_board = _hint_board;
+				console.log(hint_board)
+			});
 		});
+		return Promise.all([solve_ready, hint_ready]);
 	}
 
 	function doClick(i) {
@@ -142,6 +146,13 @@ var session = (function(core, analytics){
 		}
 	}
 
+	function setCell(i, v){
+		known_board[i] = v;
+	}
+	function clearEvidence(conclusion_index){
+		all_evidence[conclusion_index] = i81.map(i => 0);
+	}
+
 	function sum(arr){
 		var s = 0;
 		arr.forEach( v=> {s+=v});
@@ -166,6 +177,9 @@ var session = (function(core, analytics){
 		getOriginalBoard: () => original_board,
 
 		getScores: getScores,
+
+		setCell: setCell,
+		clearEvidence: clearEvidence,
 
 		doStart: doStart,
 		doClick: doClick,
