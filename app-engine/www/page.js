@@ -272,6 +272,7 @@ $(document).ready(() => {
     $(document.body).on("click", ".puzzle_selector", selectPuzzle);
     function selectPuzzle(){
         selected_puzzle = $(this).data("puzzle");
+        $("#puzzle_name").text($(this).text());
         $(".cell").each((i,cell) => {
             $(cell).text("");
             $(cell).removeClass("known");
