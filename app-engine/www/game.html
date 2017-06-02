@@ -55,23 +55,24 @@ function updateDisplay() {
     $("#t").addClass(phase);
     //console.log(phase);
 
-    $(".description")
-
     var known = session.getKnown();
     var evidence = session.getEvidence();
     var conclusion = session.getConclusion();
     var hints = session.getHints();
     var ambiguity = session.getAmbiguity();
 
+    var isTutorial = false;
+
     var scores = session.getScores();
     console.log(scores);
     $(".scores").text(scores.count+"/"+scores.par);
 
-    // Check if tutorial board
-    if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString()){
-        console.log("TUTORIAL START");
-        hints = tutorial(tutorial_part);
-        known = hints;
+    //Check if tutorial board
+    if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString() && tutorial_part <= 1){
+        isTutorial = true;
+        var tutorial_boards = tutorial(tutorial_part);
+        known = tutorial_boards[0];
+        hints = tutorial_boards[1];
         //tutorial_part++;
     }
 
@@ -96,57 +97,118 @@ function updateDisplay() {
             if (ambiguity[i] == 1){
                 $(e).addClass("proven");
                 //$(e).text(known[i])
+                if(isTutorial){
+                    tutorial_part++;
+                    $(".description").append("<p>Now click on your flashing conclusion to lock in the proof.</p>")
+                }
+
                 if (scores.count == scores.par){
                     $(e).addClass("proven-optimal");
                 }
             }
         }
 
-        if(hints[i] != 0 && phase == "tactics"){
+        if(hints[i] != 0 && phase == "strategy"){
             $(e).addClass("hint");
-
-        } else if (hints[i] != 0 && phase == "strategy"){
+        }else if(hints[i]>0 && phase == "tactics"){
             $(e).addClass("hint");
         }
+
+        //if(isTutorial) $(".hint").addClass("hint-sparkle");
     });
 
 }
 function tutorial(part){
-    var board = [];
+    console.log("Tutorial part: "+part)
+    var known_board = [];
+    var hint_board = [];
     if(part == 0){
-        $(".description").append("<p>Welcome to proofdoku.</p>");
-        $(".description").append("<p>Try selecting the cell in the middle of the board.</p>")        
+        known_board = [ 0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0, 5,1,6, 0,0,0,
+                    0,0,0, 7,0,8, 0,0,0,
+                    0,0,0, 9,4,2,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0];
 
-        board = [ 0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,
-                0,0,0, 5,1,6, 0,0,0,
-                0,0,0, 7,0,8, 0,0,0,
-                0,0,0, 9,4,2,0,0,0,
-                0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0]
+        hint_board = [ 0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,1,0, 0,0,0,
+                    0,0,0, 0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0];
+        if(session.getPhase() == "strategy"){
+            $(".description").append("<p>Welcome to proofdoku.</p>");
+            $(".description").append("<p>Proofdoku uses the same rules as sudoku: every row, column, and 3x3 block must contain the numbers 1-9.</p>");
+            $(".description").append("<p>In proofdoku, you click cells to create proofs for a selected conclusion, rather than typing in each number.</p>");
+            $(".description").append("<p>First you must select an unknown cell to prove, try selecting the cell in the center of the board.</p>");
+
+        } else if(session.getPhase() == "tactics"){
+            $(".description").append("<p>Great! This cell is now the conclusion to your proof.</p>")
+            $(".description").append("<p>The 3x3 block contains every number except a 3, so we know this cell must contain a 3.</p>")
+            $(".description").append("<p>You need to select cells that prove this case. Try selecting all the surrounding cells in the block.</p>");
+        }
+
+        return [known_board, hint_board]
 
     }else if (part == 1){
+        known_board = [ 0,0,0, 3,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 5,0,0, 0,3,0,
+                0,0,0, 0,0,0, 0,0,0,
+                3,0,0, 0,0,2, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,3, 0,0,0];
 
-        board = [ 0,0,0, 1,0,0, 0,0,0,
+        hint_board = [ 0,0,0, 1,0,0, 0,0,0,
                 0,0,0, 0,0,0, 0,0,0,
                 0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 1,0,0, 0,1,0,
+                0,0,0, 0,0,0, 0,1,0,
                 0,0,0, 0,0,0, 0,0,0,
-                1,0,0, 0,0,1, 0,0,0,
+                1,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,1, 0,0,0];
+        if(session.getPhase() == "strategy"){
+            session.setCell(40, 0);
+            session.clearEvidence(40);
+            $(".description").append("<p>Nice. Let's try proving that same cell again.</p>")
+            $(".description").append("<p>Click the center cell.</p>")
+
+        } else if(session.getPhase() == "tactics"){
+            $(".description").append("<p>The goal of proodoku is to prove cells using as little evidence as possible. That last proof took 8 pieces of evidence, try to do it with less this time.")
+            $(".description").append("<p></p>")
+        }
+
+        return [known_board, hint_board];
+    }else if (part == 2){
+        known_board = [1,4,0, 3,2,9, 6,8,5,
+        0,8,9, 1,6,4, 2,7,3,
+        6,3,2, 8,5,7, 4,1,9,
+        2,7,8, 5,1,6, 9,3,4,
+        4,9,5, 7,3,8, 1,6,2,
+        3,1,6, 9,4,2, 7,5,8,
+        9,5,3, 4,7,1, 8,2,6,
+        8,2,1, 6,9,5, 3,4,7,
+        7,6,4, 2,8,3, 5,9,1];
+
+        hint_board = [ 0,0,0, 1,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,1,0,
+                0,0,0, 0,0,0, 0,0,0,
+                1,0,0, 0,0,0, 0,0,0,
                 0,0,0, 0,0,0, 0,0,0,
                 0,0,0, 0,0,0, 0,0,0,
                 0,0,0, 0,0,1, 0,0,0]
     }
-
-    //TODO: set tutorial boards as hint board to highlight the cells we want players to click
-    if(session.getPhase() == "tactics"){
-        $(".description").append("<p>Great!</p>")
-        $(".description").append("<p>Now, select surrounding cells to prove your conclusion.</p>");
-
-    }
-    return board;
 }
 $(document).ready(() => {
     var version = "0.0.1";
