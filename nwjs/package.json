@@ -5,6 +5,7 @@
     "nw-builder": "latest"
   },
   "scripts": {
-    "build": "node deploy.js"
+    "build_win": "node deploy_win.js",
+    "build_mac": "node deploy_mac.js"
   }
 }

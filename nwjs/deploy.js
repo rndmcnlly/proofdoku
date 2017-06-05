@@ -4,9 +4,10 @@ var nw = new NwBuilder({
         '../app-engine/www/*',
         'clingo-binaries/*'
     ],
-    platforms: ['osx64', 'win64'],
+    //platforms: ['osx64', 'win64'],
+    platforms: ['win64'],
 });
 
 nw.on('log',  console.log);
 
-nw.build()
+nw.build();
