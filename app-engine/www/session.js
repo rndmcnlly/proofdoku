@@ -20,29 +20,29 @@ var session = (function(core, analytics){
 	}
 
 	function doStart(board, score, par) {
-		var hint_ready = null;
-		var solve_ready = core.solvePuzzle(board).then( solution => {
-			current_phase = "strategy";
-			original_board = board.slice(0);
-			solved_board = solution;
-			cell_par = 0;
-			total_par = par;
-			total_evid = score;
-			known_board = board.slice(0)
-			ambiguity = i81.map(i => 0);
-			evidence = i81.map(i => 0);
-			hint_board = i81.map(i => 0);
-			conclusion = null;
-			for (var i = 0; i < 81; i++) {
-				all_evidence[i] = i81.map(i => 0);
-			}
+		return new Promise(function(resolve) {
+			core.solvePuzzle(board).then( solution => {
+				current_phase = "strategy";
+				original_board = board.slice(0);
+				solved_board = solution;
+				cell_par = 0;
+				total_par = par;
+				total_evid = score;
+				known_board = board.slice(0)
+				ambiguity = i81.map(i => 0);
+				evidence = i81.map(i => 0);
+				hint_board = i81.map(i => 0);
+				conclusion = null;
+				for (var i = 0; i < 81; i++) {
+					all_evidence[i] = i81.map(i => 0);
+				}
 
-			hint_ready = core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
-				hint_board = _hint_board;
-				console.log(hint_board)
+				core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
+					hint_board = _hint_board;
+					resolve();
+				});
 			});
 		});
-		return Promise.all([solve_ready, hint_ready]);
 	}
 
 	function doClick(i) {
