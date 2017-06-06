@@ -123,22 +123,34 @@ table{
 .strategy .cell:not(.known):hover {
 	background-color: #c9daf8;
 }
-.hint-sparkle{
+
+.strategy .hint-sparkle{
 	background: linear-gradient(333deg, #3c78d8, #94afdb, #3c78d8);
 	background-size: 600% 600%;
-
-	animation: AnimationName 5s ease infinite;
+	animation: gradientSwipe 5s ease infinite;
 }
-@keyframes AnimationName { 
+.strategy .hint-sparkle:hover {
+	background: linear-gradient(333deg, #c9daf8, #94afdb, #c9daf8);
+	background-size: 600% 600%;
+	animation: gradientSwipe 5s ease infinite;
+}
+.tactics .hint-sparkle{
+	background: linear-gradient(333deg, #c9daf8, #3c78d8, #c9daf8);
+	background-size: 600% 600%;
+	animation: gradientSwipe 5s ease infinite;
+}
+.tactics .hint-sparkle:hover {
+	background: linear-gradient(333deg, gray, #3c78d8, gray);
+	background-size: 600% 600%;
+	animation: gradientSwipe 5s ease infinite;
+}
+
+@keyframes gradientSwipe { 
 	0%{background-position:0% 0%}
 	50%{background-position:100% 100%}
 	100%{background-position:0% 0%}
 }
-.hint-sparkle:hover {
-	background: linear-gradient(333deg, #c9daf8, #94afdb, #c9daf8);
-	background-size: 600% 600%;
-	animation: AnimationName 5s ease infinite;
-}
+
 
 .tactics .conclusion{
 	border: thick solid white;
@@ -146,34 +158,34 @@ table{
 }
 
 .tactics .proven{
-	background: linear-gradient(333deg, #94afdb, silver, #94afdb);
+	background: linear-gradient(333deg, #94afdb, #3cd89c, #94afdb);
 	background-size: 600% 600%;
 
-	animation: AnimationName 1.5s ease infinite;
+	animation: gradientSwipe 1s ease infinite;
 }
 .tactics .proven-optimal{
-	background: linear-gradient(333deg, #94afdb, green, #94afdb);
+	background: linear-gradient(333deg, #94afdb, #3cd89c, #94afdb);
+	border: thick solid #3cd89c;
 	background-size: 600% 600%;
 
-	animation: AnimationName 1.5s ease infinite;
+	animation: gradientSwipe 1s ease infinite;
 }
-
-.tactics .evidence{
-	background-color:black !important;
-}
-
 
 .tactics .cell { background-color: #c9daf8; }
 .tactics .cell[data-ambiguity="9"] { background-color: #c9daf8 }
 .tactics .cell[data-ambiguity="8"] { background-color: #a4c2f4 }
 .tactics .cell[data-ambiguity="7"] { background-color: #6d9eeb }
 .tactics .cell[data-ambiguity="6"] { background-color: #3c78d8 }
-.tactics .cell[data-ambiguity="5"] { background-color: #3c78d8 }
-.tactics .cell[data-ambiguity="4"] { background-color: #1155cc }
-.tactics .cell[data-ambiguity="3"] { background-color: #1c4587 }
+.tactics .cell[data-ambiguity="5"] { background-color: #1155cc }
+.tactics .cell[data-ambiguity="4"] { background-color: #1c4587 }
+.tactics .cell[data-ambiguity="3"] { background-color: #15366a }
 .tactics .cell[data-ambiguity="2"] { background-color: #112b56 } 
 .tactics .cell[data-ambiguity="1"] { background-color: #0c2144 }
 
+.tactics .evidence{
+	background-color:black !important;
+	/*color: #3cd89c !important;*/
+}
 .known{
 	color: white;
 	/*background-color: #3c78d8;*/
