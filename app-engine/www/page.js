@@ -71,10 +71,6 @@ function updateDisplay() {
             $(e).text("");
         }
 
-        if (evidence[i]) {
-            $(e).addClass("evidence");
-        }
-
         $(e).attr("data-ambiguity", ambiguity[i]);
 
         if (i == conclusion) {
@@ -99,15 +95,28 @@ function updateDisplay() {
         }else if(hints[i]>0 && phase == "tactics"){
             $(e).addClass("hint");
         }
+        if(isTutorial) $(".hint").addClass("hint-sparkle");
 
-        //if(isTutorial) $(".hint").addClass("hint-sparkle");
+
+        if (evidence[i]) {
+            $(e).addClass("evidence");
+            $(e).removeClass("hint-sparkle hint")
+        }
     });
 
 }
 function tutorial(part){
     console.log("Tutorial part: "+part)
     var known_board = [];
-    var hint_board = [];
+    var hint_board = [ 0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0, 0,0,0, 0,0,0,
+                    0,0,0, 0,1,0, 0,0,0,
+                    0,0,0, 0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0,
+                    0,0,0,0,0,0,0,0,0];
     if(part == 0){
         known_board = [ 0,0,0,0,0,0,0,0,0,
                     0,0,0,0,0,0,0,0,0,
@@ -119,15 +128,6 @@ function tutorial(part){
                     0,0,0,0,0,0,0,0,0,
                     0,0,0,0,0,0,0,0,0];
 
-        hint_board = [ 0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0, 0,0,0, 0,0,0,
-                    0,0,0, 0,1,0, 0,0,0,
-                    0,0,0, 0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0,
-                    0,0,0,0,0,0,0,0,0];
         if(session.getPhase() == "strategy"){
             $(".description").append("<p>Welcome to proofdoku.</p>");
             $(".description").append("<p>Proofdoku uses the same rules as sudoku: every row, column, and 3x3 block must contain the numbers 1-9.</p>");
@@ -138,6 +138,7 @@ function tutorial(part){
             $(".description").append("<p>Great! This cell is now the conclusion to your proof.</p>")
             $(".description").append("<p>The 3x3 block contains every number except a 3, so we know this cell must contain a 3.</p>")
             $(".description").append("<p>You need to select cells that prove this case. Try selecting all the surrounding cells in the block.</p>");
+            hint_board = known_board;
         }
 
         return [known_board, hint_board]
@@ -153,15 +154,6 @@ function tutorial(part){
                 0,0,0, 0,0,0, 0,0,0,
                 0,0,0, 0,0,3, 0,0,0];
 
-        hint_board = [ 0,0,0, 1,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,1,0,
-                0,0,0, 0,0,0, 0,0,0,
-                1,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,1, 0,0,0];
         if(session.getPhase() == "strategy"){
             session.setCell(40, 0);
             session.clearEvidence(40);
@@ -171,6 +163,15 @@ function tutorial(part){
         } else if(session.getPhase() == "tactics"){
             $(".description").append("<p>The goal of proodoku is to prove cells using as little evidence as possible. That last proof took 8 pieces of evidence, try to do it with less this time.")
             $(".description").append("<p></p>")
+            hint_board = [ 0,0,0, 1,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,1,0,
+                0,0,0, 0,0,0, 0,0,0,
+                1,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,0, 0,0,0,
+                0,0,0, 0,0,1, 0,0,0]
         }
 
         return [known_board, hint_board];
@@ -184,16 +185,6 @@ function tutorial(part){
         9,5,3, 4,7,1, 8,2,6,
         8,2,1, 6,9,5, 3,4,7,
         7,6,4, 2,8,3, 5,9,1];
-
-        hint_board = [ 0,0,0, 1,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,1,0,
-                0,0,0, 0,0,0, 0,0,0,
-                1,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,0, 0,0,0,
-                0,0,0, 0,0,1, 0,0,0]
     }
 }
 $(document).ready(() => {

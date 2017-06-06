@@ -157,9 +157,11 @@ table{
 
 	animation: AnimationName 1.5s ease infinite;
 }
+
 .tactics .evidence{
 	background-color:black !important;
 }
+
 
 .tactics .cell { background-color: #c9daf8; }
 .tactics .cell[data-ambiguity="9"] { background-color: #c9daf8 }
