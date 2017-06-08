@@ -189,6 +189,7 @@ function tutorial(part){
 }
 $(document).ready(() => {
     var version = "0.0.1";
+    var clicks_allowed = false;
 
     var table = $("<table>");
     for (var i = 0; i < 9; i++) {
@@ -213,10 +214,51 @@ $(document).ready(() => {
     table.attr("id","t");
 
     $("#center").append(table); //append table
-    loadPuzzles();
+    
+    $(".sk-cube-grid").hide();
+    $("#hint_button").hide();
+    $("#return_button").hide();
+    $("#share_button").hide();
+
+    var new_puzzle = []
+    if(window.location.hash){
+        var hash = window.location.hash.substring(1);
+        var ind = 0;
+        for(var i=0; i<hash.length; i++){
+            if(!isNaN(parseInt(hash[i]))){
+                new_puzzle[ind] = parseInt(hash[i]);
+                ind++;
+            }else if(hash[i] == "."){
+                new_puzzle[ind] = 0;
+                ind++;
+            }
+        }
+        if(new_puzzle.length != 81){
+            alert("Invalid puzzle");
+            var baseUrl = window.location.href.split('#')[0];
+            window.location.replace(baseUrl);
+            console.log(new_puzzle);
+        }else{
+            clicks_allowed = true;
+            //session.doStart(new_puzzle,0,0).then(updateDisplay);
+            $(".menu_buttons").hide();
+            $(".scores").show();
+            loadIntoTable(new_puzzle).then(async function(){
+                await session.doStart(new_puzzle, 0, 0);
+                updateDisplay();
+            });
+            //updateDisplay();
+            $("#puzzle_name").text("new puzzle");
+            $("#center").append("<p>copy the url to share this puzzle</p>");
+        }
+    }else{
+        loadPuzzles();
+        $(".scores").hide();
+    }
+
 
     //start button is clicked
-    $("#start_button").click(async function(){
+    $("#start_button").click(async function() {
         clicks_allowed = true;
         let puzzle = selected_puzzle;
         var user_score = 0;
@@ -233,14 +275,7 @@ $(document).ready(() => {
                 user_par = new_puzzle.par;
                 console.log(user_par+", "+user_score);
 
-                $(".cell").each((i,cell) => {
-                    $(cell).text("");
-                    $(cell).removeClass("known");
-                    if(puzzle[i]>0){
-                        $(cell).text(puzzle[i]);
-                        $(cell).addClass("known");
-                    }
-                });
+                loadIntoTable(puzzle);
             }
         }
 
@@ -248,30 +283,24 @@ $(document).ready(() => {
         updateDisplay();
         $("#hint_button").show();
         $("#return_button").show();
+        $("#share_button").show();
         $(".scores").show();
 
         $(".menu_buttons").hide("slow");
     });
 
     //select puzzle is clicked
-    $("#puzzle_button").click(function(){
+    $("#puzzle_button").click(function() {
         $(".puzzle_list").toggle(300);
     });
 
     //individual puzzle is clicked
     var selected_puzzle = puzzles["easy"][0];
     $(document.body).on("click", ".puzzle_selector", selectPuzzle);
-    function selectPuzzle(){
+    function selectPuzzle() {
         selected_puzzle = $(this).data("puzzle");
         $("#puzzle_name").text($(this).text());
-        $(".cell").each((i,cell) => {
-            $(cell).text("");
-            $(cell).removeClass("known");
-            if(selected_puzzle[i]>0){
-                $(cell).text(selected_puzzle[i]);
-                $(cell).addClass("known");
-            }
-        });
+        loadIntoTable(selected_puzzle);
     }
 
     //hint button is clicked
@@ -290,8 +319,17 @@ $(document).ready(() => {
         $(".menu_buttons").show("slow");
     });
 
+    $("#share_button").click(function() {
+        var baseUrl = document.location.href;
+        console.log(baseUrl);
+        var current_state = JSON.stringify(session.getKnown());
+        current_state = current_state.replace(/,/g, "");
+        current_state = current_state.slice(1, -1);
+        console.log(current_state);
+        window.open(baseUrl + "#" +current_state);
+    })
+
     //cell in table is clicked
-    var clicks_allowed = false;
     $(".cell").click(function() {
         if(clicks_allowed){
             $(".sk-cube-grid").show()
@@ -319,11 +357,6 @@ $(document).ready(() => {
             console.log(localStorage.getItem(JSON.stringify(selected_puzzle)));
         }
     });
-
-    $(".sk-cube-grid").hide();
-    $("#hint_button").hide();
-    $("#return_button").hide();
-    $(".scores").hide();
 
     if(localStorage.getItem("version") != version){
         console.log("new version, removing cache");

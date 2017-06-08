@@ -53,7 +53,7 @@ function loadPuzzles(){
 		$(".puzzle_list").append(h);
 	}).fail();
 
-$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",function(data){
+	$.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",function(data){
 		var usa_puzzle = data.board;
 
 		var u = $("<li>");
@@ -76,17 +76,24 @@ $.getJSON("https://storage.googleapis.com/proofdoku-game.appspot.com/usa.json",f
 			$(".puzzle_list").append(a);
 		}
 	}
-
-    $(".cell").each((i,cell) => {
-        $(cell).text("");
-        $(cell).removeClass("known");
-        if(puzzles["easy"][0][i]>0){
-            $(cell).text(puzzles["easy"][0][i]);
-            $(cell).addClass("known");
-        }
-    });
+	
+	loadIntoTable(puzzles["easy"][0]);
 
 	$(".puzzle_list").hide();
+}
+
+function loadIntoTable(puzzle){
+	return new Promise(function(resolve){
+		$(".cell").each((i,cell) => {
+			$(cell).text("");
+			$(cell).removeClass("known");
+			if(puzzle[i]>0){
+			    $(cell).text(puzzle[i]);
+			    $(cell).addClass("known");
+			}
+		});
+		resolve();
+	});
 }
 //This is an almost completed puzzle array for testing:
 //[1, 4, 0, 3, 2, 9, 6, 8, 0, 0, 8, 9, 1, 6, 4, 2, 7, 3, 6, 3, 2, 8, 5, 7, 4, 1, 9, 2, 7, 8, 5, 1, 6, 9, 3, 4, 4, 9, 5, 7, 3, 8, 1, 6, 2, 3, 1, 6, 9, 4, 2, 7, 5, 8, 9, 5, 3, 4, 7, 1, 8, 2, 6, 8, 2, 1, 6, 9, 5, 3, 4, 7, 7, 6, 4, 2, 8, 3, 5, 9, 1]
