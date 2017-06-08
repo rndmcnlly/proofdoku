@@ -315,7 +315,9 @@ $(document).ready(() => {
         updateDisplay();
         $("#return_button").hide();
         $("#hint_button").hide();
+        $("#share_button").hide();
         $(".scores").hide();
+        
         $(".menu_buttons").show("slow");
     });
 
