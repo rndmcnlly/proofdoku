@@ -54,12 +54,29 @@ function updateDisplay() {
     $(".scores").text(scores.count+"/"+scores.par);
 
     //Check if tutorial board
-    if(session.getOriginalBoard().toString() == puzzles["tutorial"][0].toString() && tutorial_part <= 1){
-        isTutorial = true;
+    if($("#puzzle_name") != "tutorial 1") isTutorial = true;
+    
+    if(isTutorial && tutorial_part <= 1){
+        $("#hint_button").hide();
         var tutorial_boards = tutorial(tutorial_part);
         known = tutorial_boards[0];
         hints = tutorial_boards[1];
-        //tutorial_part++;
+    }else if(isTutorial){
+        $("#hint_button").show();
+        $(".description").append("<p>This board is almost finished. Try proving these last two on your own. You can click the hint button if you get stuck.</p>")
+        $(".description").append("<p>You can click the hint button if you get stuck.</p>")
+
+    }
+
+    //Check for vicotry
+    if(phase == "victory"){
+        if(isTutorial){
+            $(".description").append("<p>Congratulations on finishing the tutorial!</p>")
+            $(".description").append("<p>Now try one of the other puzzles by clicking the button below.</p>")
+        }else{
+            $(".description").append("<p>QED.</p>")
+            $(".description").append("<p>You finished this puzzle witha score of "+$(".scores").text()+".</p>")
+        }
     }
 
     $(".cell").each((i,e) => {
@@ -86,6 +103,9 @@ function updateDisplay() {
 
                 if (scores.count == scores.par){
                     $(e).addClass("proven-optimal");
+                    if(isTutorial && tutorial_part <= 1){
+                         $(".description").append("<p>Notice that this time the boarder is also green. This means you found the optimal proof.</p>")
+                    }
                 }
             }
         }
@@ -95,7 +115,7 @@ function updateDisplay() {
         }else if(hints[i]>0 && phase == "tactics"){
             $(e).addClass("hint");
         }
-        if(isTutorial) $(".hint").addClass("hint-sparkle");
+        if(isTutorial && tutorial_part <= 1) $(".hint").addClass("hint-sparkle");
 
 
         if (evidence[i]) {
@@ -175,16 +195,6 @@ function tutorial(part){
         }
 
         return [known_board, hint_board];
-    }else if (part == 2){
-        known_board = [1,4,0, 3,2,9, 6,8,5,
-        0,8,9, 1,6,4, 2,7,3,
-        6,3,2, 8,5,7, 4,1,9,
-        2,7,8, 5,1,6, 9,3,4,
-        4,9,5, 7,3,8, 1,6,2,
-        3,1,6, 9,4,2, 7,5,8,
-        9,5,3, 4,7,1, 8,2,6,
-        8,2,1, 6,9,5, 3,4,7,
-        7,6,4, 2,8,3, 5,9,1];
     }
 }
 $(document).ready(() => {
@@ -313,11 +323,12 @@ $(document).ready(() => {
         session.doReset();
         clicks_allowed = false;
         updateDisplay();
+        $("#description").empty();
         $("#return_button").hide();
         $("#hint_button").hide();
         $("#share_button").hide();
         $(".scores").hide();
-        
+
         $(".menu_buttons").show("slow");
     });
 
