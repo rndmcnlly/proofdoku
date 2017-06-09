@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css?family=Inconsolata');
+
 body, button{
 	margin-top:5%;
 	background-color: #3c78d8;
 	color: white;
-	font-family: consolas;
+	font-family: consolas, 'Inconsolata', monospace;
+	text-rendering: normal;
 }
+
 p, h1{
 	color: white;
 	margin: 0 0 20px 0;
@@ -107,11 +111,9 @@ table{
 	height: 2em;
 	border: thin solid white;
 	text-align: center;
-	font-family: consolas;
 	font-size: 120%;
 	color: transparent;
-	/*color: #c9daf8;
-	/*background-color: #6d9eeb;*/  
+
 }
 .bottom_border{
 	border-bottom: 3px solid white;
@@ -184,12 +186,9 @@ table{
 
 .tactics .evidence{
 	background-color:black !important;
-	/*color: #3cd89c !important;*/
 }
 .known{
 	color: white;
-	/*background-color: #3c78d8;*/
-	font-weight: bolder;
 }
 .tactics .known:hover {
 	background-color: gray;
