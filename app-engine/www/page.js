@@ -54,7 +54,7 @@ function updateDisplay() {
     $(".scores").text(scores.count+"/"+scores.par);
 
     //Check if tutorial board
-    if($("#puzzle_name") != "tutorial 1") isTutorial = true;
+    if($("#puzzle_name").text() == "tutorial 1") isTutorial = true;
     
     if(isTutorial && tutorial_part <= 1){
         $("#hint_button").hide();
@@ -65,7 +65,8 @@ function updateDisplay() {
         $("#hint_button").show();
         $(".description").append("<p>This board is almost finished. Try proving these last two on your own. You can click the hint button if you get stuck.</p>")
         $(".description").append("<p>You can click the hint button if you get stuck.</p>")
-
+    }else{
+        $(".description").empty();
     }
 
     //Check for vicotry
