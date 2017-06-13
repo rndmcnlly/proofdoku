@@ -52,7 +52,7 @@ button:hover:before, button:focus:before, button:active:before {
 
 #left{
 	float: left;
-	width: 25%;
+	width: 16em;
 	margin-left:10%;
 	margin-right: 10px;
 	height: 100%;
@@ -250,7 +250,7 @@ table{
 	list-style: none;
 	text-align: center;
 	column-count: 2;
-	column-gap: 10px;
+	column-gap: 1em;
 }
 .puzzle_selector {
 	width: 7em;
