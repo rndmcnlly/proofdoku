@@ -76,7 +76,7 @@ var core = (function(analytics, clingo){
             var clues_str = convertPuzzleToFacts(known_board, "clue");
             var fills_str = convertPuzzleToFacts(solved_board, "fill");
             var program = arguments_code + clues_str + fills_str;
-            var options = "--outf=2 --quiet=1 --trans-ext=all";
+            var options = "--outf=2 --quiet=1 --trans-ext=all --opt-mode=optN";
 
             clingo.solve(program, options, "strategy_hints").then(msg => {
                 var hint_board = [];
