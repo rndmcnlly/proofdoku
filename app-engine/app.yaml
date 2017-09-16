@@ -8,6 +8,12 @@ handlers:
    static_files: www/index.html
    upload: www/index.html
 
+ - url: /clingo
+   script: clingo.app
+
+ - url: /tasks/.*
+   script: tasks.app
+
  - url: /(.*)
    static_files: www/\1
    upload: www/(.*)

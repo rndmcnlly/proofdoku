@@ -9,7 +9,7 @@ var clingo = (function(analytics){
 
     function solve_uncached_xhr(program, args, tag) {
         return new Promise(resolve => {
-           var endpoint = "http://clingo.proofdoku-game.appspot.com/clingo";
+           var endpoint = "/clingo";
            var url = endpoint + "?tag=" + tag + "&args=" + encodeURIComponent(args);
            var xhr = new XMLHttpRequest();
            xhr.open("POST", url);
