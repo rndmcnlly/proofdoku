@@ -102,17 +102,17 @@ var core = (function(analytics, clingo){
         });
     }
 
-    function computeTacticsHints(known_board, solved_board, conclusion_index) {
+    function computeTacticsHints(known_board, solved_board, evidence_set, conclusion_index) {
         return new Promise(callback => {
             var clues_str = convertPuzzleToFacts(known_board, "clue");
             var fills_str = convertPuzzleToFacts(solved_board, "fill");
+            var premise_tag_str = convertPuzzleToFacts(evidence_set, "premise_tag");
             var row = Math.floor(conclusion_index/9)+1;
             var col = Math.floor(conclusion_index%9)+1;
-            var conclusion_str = ":- not conclusion("+row+","+col+").";
-            var unpremise_str = "unpremise(I,J) :- clued(I,J), not premise(I,J). #show premise/2. #show unpremise/2.";
+            var conclusion_str = ":- not conclusion("+row+","+col+"). premise(I,J) :- premise_tag(I,J,V). #show premise/2.";
 
-            var program = arguments_code + clues_str + fills_str + conclusion_str + unpremise_str;
-            var options = `--enum-mode=cautious --opt-mode=optN --outf=2`;
+            var program = arguments_code + clues_str + fills_str + premise_tag_str + conclusion_str;
+            var options = `--enum-mode=brave --opt-mode=optN --outf=2`;
 
             clingo.solve(program, options, "tactics_hints").then(msg => {
                 var hint_board = [];
@@ -121,7 +121,6 @@ var core = (function(analytics, clingo){
                 }
 
                 var results = JSON.parse(msg);
-                console.log(results);
                 var witnesses = results["Call"][0]["Witnesses"];
                 var witness = witnesses[witnesses.length-1]["Value"];
                 var par = witnesses[witnesses.length-1]["Costs"][0];
@@ -132,14 +131,6 @@ var core = (function(analytics, clingo){
                         var col = parseInt(m[2]);
                         hint_board[(row-1)*9+(col-1)] = 1;
                     }
-
-                    var unm = witness[i].match(/unpremise\((\d),(\d)\)/);
-                    if(unm){
-                        var row = parseInt(unm[1]);
-                        var col = parseInt(unm[2]);
-                        hint_board[(row-1)*9+(col-1)] = -1;
-                    }
-
                 }
 
                 callback([hint_board, par]);

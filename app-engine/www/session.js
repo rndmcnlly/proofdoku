@@ -36,13 +36,23 @@ var session = (function(core, analytics){
 				for (var i = 0; i < 81; i++) {
 					all_evidence[i] = i81.map(i => 0);
 				}
-
-				core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
-					hint_board = _hint_board;
-					resolve();
-				});
+				resolve();
 			});
 		});
+	}
+
+	function doHint() {
+		if (current_phase == "strategy") {
+			return core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
+				hint_board = _hint_board;
+			});	
+		} else {
+
+			return core.computeTacticsHints(known_board, solved_board, evidence, conclusion).then(([_hint_board, par]) => {
+				hint_board = _hint_board;
+				cell_par = par;
+			});
+		}
 	}
 
 	function doClick(i) {
@@ -56,7 +66,7 @@ var session = (function(core, analytics){
 					ambiguity = amb.map(a => a.length);
 					current_phase = "tactics";
 				});
-				var hint_ready = core.computeTacticsHints(known_board, solved_board, conclusion).then(([_hint_board, par]) => {
+				var hint_ready = core.computeTacticsHints(known_board, solved_board, evidence, conclusion).then(([_hint_board, par]) => {
 					hint_board = _hint_board;
 					cell_par = par;
 				});
@@ -90,9 +100,8 @@ var session = (function(core, analytics){
 
 					evidence = i81.map(i => 0);
 					ambiguity = i81.map(i => 0);
-					return core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
-						hint_board = _hint_board;
-					});
+					hint_board = i81.map(i => 0);
+					return Promise.resolve();
 				} else {
 					return Promise.reject("can't use unknown cell as evidence");
 				}
@@ -103,8 +112,7 @@ var session = (function(core, analytics){
 				} else {
 					evidence[i] = known_board[i];
 				}
-				//all_evidence[conclusion] = evidence; //store evidence to come back to
-				//console.log(all_evidence[conclusion])
+				hint_board = i81.map(i => 0);
 				return core.computeInferences(evidence).then( amb => {
 					ambiguity = amb.map(a => a.length);
 				});
@@ -182,6 +190,7 @@ var session = (function(core, analytics){
 		clearEvidence: clearEvidence,
 
 		doStart: doStart,
+		doHint: doHint,
 		doClick: doClick,
 		doReset: doReset,
 	};

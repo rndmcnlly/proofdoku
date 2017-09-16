@@ -316,7 +316,22 @@ $(document).ready(() => {
 
     //hint button is clicked
     $("#hint_button").click(function() {
-        $(".hint").addClass("hint-sparkle")
+        if(clicks_allowed){
+            $(".sk-cube-grid").show()
+            clicks_allowed = false;
+            $(this).addClass("clicked");
+            var click_finished = () => {
+                    clicks_allowed = true;
+                    $(this).removeClass("clicked");
+                    $(".sk-cube-grid").hide()
+            };
+            session.doHint()
+                .then(click_finished, click_finished)
+                .then(updateDisplay)
+		.then(() => {
+        		$(".hint").addClass("hint-sparkle")
+		});
+        }
     });
 
     //return to puzzles button is clicked
