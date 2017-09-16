@@ -83,16 +83,13 @@ function loadPuzzles(){
 }
 
 function loadIntoTable(puzzle){
-	return new Promise(function(resolve){
-		$(".cell").each((i,cell) => {
-			$(cell).text("");
-			$(cell).removeClass("known");
-			if(puzzle[i]>0){
-			    $(cell).text(puzzle[i]);
-			    $(cell).addClass("known");
-			}
-		});
-		resolve();
+	$(".cell").each((i,cell) => {
+		$(cell).text("");
+		$(cell).removeClass("known");
+		if(puzzle[i]>0){
+		    $(cell).text(puzzle[i]);
+		    $(cell).addClass("known");
+		}
 	});
 }
 //This is an almost completed puzzle array for testing:

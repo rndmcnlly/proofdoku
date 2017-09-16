@@ -251,16 +251,12 @@ $(document).ready(() => {
             console.log(new_puzzle);
         }else{
             clicks_allowed = true;
-            //session.doStart(new_puzzle,0,0).then(updateDisplay);
             $(".menu_buttons").hide();
             $(".scores").show();
-            loadIntoTable(new_puzzle).then(async function(){
-                await session.doStart(new_puzzle, 0, 0);
-                updateDisplay();
-            });
-            //updateDisplay();
             $("#puzzle_name").text("new puzzle");
             $("#center").append("<p>copy the url to share this puzzle</p>");
+	    loadIntoTable(new_puzzle);
+	    session.doStart(new_puzzle,0,0).then(updateDisplay);
         }
     }else{
         loadPuzzles();
