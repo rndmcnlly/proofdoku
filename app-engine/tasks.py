@@ -33,21 +33,24 @@ def usa_scrape():
 
     import time
     import json
-    from xml.dom.minidom import parse, parseString
     import urllib2
 
-    endpoint = "http://www.uclick.com/puzzles/ussud/data/ussud{}.xml".format(time.strftime("%y%m%d"))
+    endpoint = "https://www.usatoday.com/services/games/sudoku/{}/?callback=gamedata".format(time.strftime("%y/%m/%d"))
 
     url = urllib2.urlopen(endpoint)
-    doc = parse(url)
+    text = url.read()
     url.close()
 
-    layout = doc.getElementsByTagName("layout")[0]
-    lines = [ch.getAttribute("v") for ch in layout.childNodes if ch.nodeType != ch.TEXT_NODE]
+    assert text.startswith("gamedata(")
+    data = json.loads(text.lstrip("gamedata(").rstrip(")"))
+
+
+    layout = data['Layout']
+    lines = [t[1] for t in sorted(layout.items())]
     board = map(int,''.join(lines).replace('-','0'))
 
-    date = doc.getElementsByTagName("Date")[0].getAttribute("v")
-    difficulty = int(doc.getElementsByTagName("Difficulty")[0].getAttribute("v"))
+    date = data['Date']
+    difficulty = int(data['Difficulty'])
 
     return json.dumps(dict(board=board,date=date,difficulty=difficulty))
 
@@ -71,15 +74,10 @@ class PuzzleScrape(webapp2.RequestHandler):
 
         try:
 
-            gcs_file = cloudstorage.open(
-                path,
-                'w',
-                content_type='application/json',
-            )
-
             contents = SCRAPER_MAPPING[site]()
             self.response.write(contents)
 
+            gcs_file = cloudstorage.open(path,'w', content_type='application/json')
             gcs_file.write(contents)
             gcs_file.close()
             
