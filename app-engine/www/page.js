@@ -389,3 +389,19 @@ $(document).ready(() => {
         localStorage.setItem("version", version);
     }
     });
+
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+ga('create', 'UA-96905084-1', 'auto');
+ga('send', 'pageview');
+window.onerror = function (message, file, line, col, error) {
+  ga('send', 'exception', {
+      'exDescription': message,
+      'exFatal': false
+  });
+  return false;
+};
+analytics.set_backend(function (obj) {ga('send', obj);});
