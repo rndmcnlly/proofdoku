@@ -224,7 +224,7 @@ $(document).ready(() => {
     }
     table.attr("id","t");
 
-    $("#center").append(table); //append table
+    $("#board").append(table); //append table
     
     $(".sk-cube-grid").hide();
     $("#hint_button").hide();
@@ -254,7 +254,7 @@ $(document).ready(() => {
             $(".menu_buttons").hide();
             $(".scores").show();
             $("#puzzle_name").text("new puzzle");
-            $("#center").append("<p>copy the url to share this puzzle</p>");
+            $("#board").append("<p>copy the url to share this puzzle</p>");
 	    loadIntoTable(new_puzzle);
 	    session.doStart(new_puzzle,0,0).then(updateDisplay);
         }

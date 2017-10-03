@@ -1,13 +1,9 @@
 @import url('https://fonts.googleapis.com/css?family=Inconsolata');
 
-
-/*MOBILE VIEW*/
 body, button{
-	margin-top:5%;
 	background-color: #3c78d8;
 	color: white;
 	font-family: consolas, 'Inconsolata', monospace;
-	text-rendering: normal;
 }
 
 p, h1{
@@ -21,14 +17,11 @@ button {
 	padding: none;
 
 	margin: 5px;
-	float: left;
-	width: auto;
 	height: 2em;
 	text-align: center;
 	line-height: 2em;
 	vertical-align: middle;
 
-	display: inline-block;
 	transform: perspective(1px) translateZ(0);
 	box-shadow: 0 0 1px transparent;
 	position: relative;
@@ -52,46 +45,24 @@ button:hover:before, button:focus:before, button:active:before {
 	cursor: pointer;
 }
 
-#left{
-	float: left;
-	width: 16em;
-	margin-left:10%;
-	margin-right: 10px;
-	height: 100%;
-}
-
-#center{
-	/*float: left;*/
+#welcome{
 	display: inline-block;
-	margin: 0 auto;
-	position: relative;
-}
-#right{
-	float: left;
-	/margin-left: 20px;
+	width: 16em;
 }
 
-#footer{
-	position: absolute;
-	bottom: 0;
+#board{
+	display: inline-block;
+}
+#notes{
+	display: inline-block;
 }
 
 #bottom-links li{
 	font-size: 12px;
-	display: inline;
 	list-style-type: none;
-	padding-right: 30px;
 }
 #bottom-links li a{ color: white; }
 #bottom-links li a:hover{ text-decoration:none; }
-
-.description{
-	margin-bottom: 30px;
-}
-
-.menu_buttons{
-	margin-top: 80px;
-}
 
 .victory{
 	background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
@@ -104,7 +75,6 @@ button:hover:before, button:focus:before, button:active:before {
 	50%{background-position:100% 19%}
 	100%{background-position:0% 82%}
 }
-
 table{
 	border: 3px solid white;
 	border-collapse: collapse;
@@ -205,9 +175,9 @@ table{
 }
 
 .sk-cube-grid {
-	width: 40px;
-	height: 40px;
-	margin: 100px auto;
+	width: 2em;
+	height: 2em;
+	margin: 10px;
 }
 
 .sk-cube-grid .sk-cube {
@@ -290,10 +260,4 @@ table{
 }
 .cell :hover {
     transition: all 0.5s ease-in;
-}
-
-
-/*DESKTOP VIEW*/
-@media only screen and (min-width: 768px){
-
 }
