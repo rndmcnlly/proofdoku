@@ -79,7 +79,7 @@ function loadPuzzles(){
 	
 	loadIntoTable(puzzles["easy"][0]);
 
-	//$(".puzzle_list").hide();
+	$(".puzzle_list").hide();
 }
 
 function loadIntoTable(puzzle){

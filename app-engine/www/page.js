@@ -286,8 +286,11 @@ $(document).ready(() => {
                 loadIntoTable(puzzle);
             }
         }
-
+        clicks_allowed = false;
+        $(".sk-cube-grid").show();
         await session.doStart(puzzle, user_score, user_par);
+        $(".sk-cube-grid").hide();
+        clicks_allowed = true;
         updateDisplay();
         $("#hint_button").show();
         $("#return_button").show();
@@ -316,7 +319,7 @@ $(document).ready(() => {
     //hint button is clicked
     $("#hint_button").click(function() {
         if(clicks_allowed){
-            $(".sk-cube-grid").show()
+            $(".sk-cube-grid").show();
             clicks_allowed = false;
             $(this).addClass("clicked");
             var click_finished = () => {
