@@ -20,6 +20,7 @@ var session = (function(core, analytics){
 	}
 
 	function doStart(board, score, par) {
+        analytics.send({hitType: 'event', eventCategory: 'Session', eventAction: 'doStart'});
 		return new Promise(function(resolve) {
 			core.solvePuzzle(board).then( solution => {
 				current_phase = "strategy";
@@ -42,6 +43,7 @@ var session = (function(core, analytics){
 	}
 
 	function doHint() {
+        analytics.send({hitType: 'event', eventCategory: 'Session', eventAction: 'doHint', eventLabel: current_phase});
 		if (current_phase == "strategy") {
 			return core.computeStrategyHints(known_board, solved_board).then(_hint_board => {
 				hint_board = _hint_board;
@@ -56,6 +58,7 @@ var session = (function(core, analytics){
 	}
 
 	function doClick(i) {
+        analytics.send({hitType: 'event', eventCategory: 'Session', eventAction: 'doClick', eventLabel: current_phase});
 		/*****STRATEGY PHASE****/
 		if (current_phase == "strategy") { 
 
@@ -131,6 +134,7 @@ var session = (function(core, analytics){
 	}
 
 	function doReset(){
+        analytics.send({hitType: 'event', eventCategory: 'Session', eventAction: 'doReset'});
 		current_phase = "start";
 
 	}

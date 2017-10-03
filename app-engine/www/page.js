@@ -266,6 +266,7 @@ $(document).ready(() => {
 
     //start button is clicked
     $("#start_button").click(async function() {
+        analytics.send({hitType: 'event', eventCategory: 'Page', eventAction: 'start', eventLabel: selected_puzzle_name});
         clicks_allowed = true;
         let puzzle = selected_puzzle;
         var user_score = 0;
@@ -303,10 +304,12 @@ $(document).ready(() => {
 
     //individual puzzle is clicked
     var selected_puzzle = puzzles["easy"][0];
+    var selected_puzzle_name = "easy 1";
     $(document.body).on("click", ".puzzle_selector", selectPuzzle);
     function selectPuzzle() {
         selected_puzzle = $(this).data("puzzle");
         $("#puzzle_name").text($(this).text());
+        selected_puzzle_name = $(this).text();
         loadIntoTable(selected_puzzle);
     }
 
@@ -351,6 +354,7 @@ $(document).ready(() => {
         current_state = current_state.replace(/,/g, "");
         current_state = current_state.slice(1, -1);
         console.log(current_state);
+        analytics.send({hitType: 'event', eventCategory: 'Page', eventAction: 'share'});
         window.open(baseUrl + "#" +current_state);
     })
 
@@ -404,4 +408,7 @@ window.onerror = function (message, file, line, col, error) {
   });
   return false;
 };
-analytics.set_backend(function (obj) {ga('send', obj);});
+analytics.set_backend(function (obj) {
+    console.log('analytics', obj);
+    ga('send', obj);
+});
