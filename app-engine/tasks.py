@@ -25,7 +25,7 @@ def nyt_scrape():
     page = url.read()
     url.close()
 
-    b64literal = re.search(r"window\.preload = \"([a-zA-Z0-9]+={0,2})\";", page).group(1)
+    b64literal = re.search(r"window\.preload = \'([a-zA-Z0-9]+={0,2})\'", page).group(1)
     text = base64.b64decode(b64literal)
     return text
 
