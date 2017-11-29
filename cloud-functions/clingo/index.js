@@ -11,6 +11,7 @@ exports.clingo = function(request, response) {
 	var command = "./clingo " + request.query.args;
 	var clingo = child_process.spawn( command, [], {stdio: ['pipe', 'pipe', 'ignore'], shell: true});
 
-	request.pipe(clingo.stdin);
+    clingo.stdin.write(request.rawBody);
+    clingo.stdin.end();
 	clingo.stdout.pipe(response);
 }
