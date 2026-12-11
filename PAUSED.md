@@ -13,6 +13,8 @@ the last puzzles each scraper fetched successfully.
 | `gs://proofdoku-game.appspot.com/nyt.json` | Frozen at the 2025-03-04 NYT puzzles (easy, medium, hard) |
 | `gs://proofdoku-game.appspot.com/usa.json` | Frozen at the 2022-01-13 USA Today puzzle |
 | `www/puzzle.js` | Reads both JSON files from Cloud Storage, plus built-in puzzles |
+| Cloud Function `clingo` | Node.js 22 (1st gen), hardened 2026-12-10: no shell, allowlisted flags, no `#script`/`#include` |
+| `proofdoku-game@appspot.gserviceaccount.com` | No project roles (`roles/editor` removed 2026-12-10); the game does not need any |
 
 ## Why
 
